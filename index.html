@@ -215,6 +215,21 @@ input[type=range]{width:100%;margin-top:8px;accent-color:var(--blue);height:22px
   .flip{height:430px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.flip .in{transition:none}}
+#biz .sub{font-size:20px;font-weight:700;margin:30px 0 12px;color:inherit}
+.ifil{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 12px}
+.ifil button{background:#fff;color:#333A47;border-radius:10px;padding:9px 15px;font-size:14.5px;font-weight:500}
+.ifil button[aria-pressed=true]{background:var(--blue);color:#fff}
+.ideas{background:#fff;border-radius:var(--r);overflow:hidden}
+.idea{border-bottom:1px solid var(--line)} .idea:last-child{border-bottom:0} .idea[hidden]{display:none}
+.idea summary{display:grid;grid-template-columns:96px minmax(0,1fr) minmax(0,1.5fr) 14px;gap:16px;align-items:start;padding:15px 18px;cursor:pointer;list-style:none}
+.idea summary::-webkit-details-marker{display:none}
+.idea summary:hover,.idea[open] summary{background:#FAFBFD}
+.idea summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);margin-top:5px}
+.idea[open] summary::after{transform:rotate(225deg);margin-top:9px}
+.idea .pill{justify-self:start} .idea b{font-size:16px;line-height:1.3} .if{font-size:14px;color:#3A4150;line-height:1.45}
+.ib{display:grid;grid-template-columns:1.4fr 1fr 1.2fr;gap:20px;padding:4px 18px 20px;background:#FAFBFD}
+#biz .ib h4{font-size:13.5px;font-weight:600;color:var(--mute);margin:0} #biz .ib p{font-size:14.5px;margin:4px 0 0;line-height:1.5}
+@media(max-width:860px){.idea summary{grid-template-columns:minmax(0,1fr) 14px;gap:8px 12px}.idea summary .pill{grid-column:1}.idea b,.if{grid-column:1}.idea summary::after{grid-column:2;grid-row:1}.ib{grid-template-columns:1fr;gap:14px}}
 </style>
 </head>
 <body>
@@ -230,12 +245,13 @@ input[type=range]{width:100%;margin-top:8px;accent-color:var(--blue);height:22px
   <a href="#test"><i></i>Тест креатива</a>
   <a href="#struct"><i></i>Структура кабинета</a>
   <a href="#leads"><i></i>Качество лидов</a>
+  <a href="#biz"><i></i>Маркетинг и продажи</a>
   <a href="#rights"><i></i>Права и предохранители</a>
   <a href="#metrics"><i></i>Как это оцифровано</a>
   <a href="#learn"><i></i>Самообучение</a>
   <a href="#road"><i></i>Этапы внедрения</a>
   <a href="#ask"><i></i>Решения за вами</a>
-  <div class="foot">Это проект. В коде агента пока ничего не изменено.</div>
+  <div class="foot">Это проект. Уже сделано: API v27, этапы сделок без отправки в Meta, привязка оплат по номеру телефона.</div>
 </nav>
 
 <main>
@@ -466,6 +482,47 @@ input[type=range]{width:100%;margin-top:8px;accent-color:var(--blue);height:22px
   </div>
 </section>
 
+<section id="biz">
+  <h2>Маркетинг и продажи: 12 улучшений</h2>
+  <p class="lead">Реклама приводит заявку, а деньги решаются дальше: кто позвонил, что предложил, вернулся ли к человеку. Нажмите на строку, чтобы увидеть, как это будет работать.</p>
+  <div class="ifil" role="group" aria-label="Фильтр улучшений"><button type="button" data-f="Все" aria-pressed="true">Все</button><button type="button" data-f="Продажи" aria-pressed="false">Продажи</button><button type="button" data-f="Аудитория" aria-pressed="false">Аудитория</button><button type="button" data-f="Оффер" aria-pressed="false">Оффер</button><button type="button" data-f="Деньги" aria-pressed="false">Деньги</button></div>
+  <div class="ideas">
+    <details class="idea" data-g="Продажи"><summary><span class="pill p-blu">Продажи</span><b>Очередь заявок по шансу на оплату</b><span class="if">17% заявок дают 44% оплат: у этих людей уже доступна рассрочка. Они покупают в 3,7% случаев, остальные в 1%.</span></summary>
+      <div class="ib"><div><h4>Как работает</h4><p>Каждая заявка получает балл в первую минуту: рассрочка, верный ли номер, из какого ролика пришла. Высокий балл звонит первым и сильному менеджеру. Остальные тоже обзваниваются, но позже.</p></div><div><h4>Чем меряем</h4><p>Доля оплат у верхней пятой части заявок, время до их первого звонка</p></div><div><h4>Что есть и что нужно</h4><p>Рассрочка уже проверяется у каждой заявки. Нужно добавить балл в распределитель и согласие РОПа.</p></div></div></details>
+    <details class="idea" data-g="Продажи"><summary><span class="pill p-blu">Продажи</span><b>Заявку нельзя закрыть без попыток</b><span class="if">Каждая шестая заявка с причиной «не взял трубку» закрыта после одного звонка или совсем без звонка. Только 14% дневных заявок получили звонок за 15 минут.</span></summary>
+      <div class="ib"><div><h4>Как работает</h4><p>Система видит число попыток. Закрыть «не взял трубку» можно после пяти попыток за три дня в разное время. Если звонка нет 30 минут, сигнал получает РОП.</p></div><div><h4>Чем меряем</h4><p>Доля заявок без звонка, доля дозвона, оплаты с повторных попыток</p></div><div><h4>Что есть и что нужно</h4><p>Регламент «3 дня по 3 раза» уже есть в CRM. Нужен контроль. Звонки с личных телефонов и WhatsApp в расчёт не попали.</p></div></div></details>
+    <details class="idea" data-g="Продажи"><summary><span class="pill p-blu">Продажи</span><b>Возврат тех, кто сказал «потом»</b><span class="if">За 60 дней 2 600 человек ответили «учиться хочу, но позже», ещё 1 997 пропали после разговора.</span></summary>
+      <div class="ib"><div><h4>Как работает</h4><p>Менеджер ставит срок: через месяц, после зарплаты, после праздников. В этот срок человек получает личное сообщение с поводом, а менеджер задачу.</p></div><div><h4>Чем меряем</h4><p>Оплаты из возвращённых сделок. Если вернётся 1%, это около 46 оплат за 60 дней, допущение для проверки</p></div><div><h4>Что есть и что нужно</h4><p>Номера и причины уже в CRM. Тексты и каждая отправка только с вашего «да».</p></div></div></details>
+    <details class="idea" data-g="Продажи"><summary><span class="pill p-blu">Продажи</span><b>Разбор сильных и слабых звонков</b><span class="if">У менеджеров с 350+ заявками в оплату приходит от 0,6% до 2,8%. Разница больше чем в 4 раза.</span></summary>
+      <div class="ib"><div><h4>Как работает</h4><p>Система сравнивает менеджеров на заявках одинакового качества, чтобы не наказать за плохие лиды. Затем находит, что лучшие говорят иначе, и даёт каждому одну вещь на неделю.</p></div><div><h4>Чем меряем</h4><p>Разрыв между лучшими и средними, оценка звонка по чек-листу</p></div><div><h4>Что есть и что нужно</h4><p>Расшифровка звонков в системе есть, но по кнопке. Нужен бюджет на регулярный разбор выборки.</p></div></div></details>
+    <details class="idea" data-g="Аудитория"><summary><span class="pill p-grn">Аудитория</span><b>Портрет покупателя по оплатам</b><span class="if">72% покупателей с известным возрастом от 25 до 40 лет. Возраст заполнен только у четверти заявок.</span></summary>
+      <div class="ib"><div><h4>Как работает</h4><p>Раз в неделю система строит портрет по тем, кто заплатил: возраст, регион, уровень, цель. Показывает, кого реклама приводит, а кто платит, и где это расходится.</p></div><div><h4>Чем меряем</h4><p>Заполненность полей, оплаты на 100 заявок в каждом сегменте</p></div><div><h4>Что есть и что нужно</h4><p>Менеджерам нужно заполнять возраст, регион и цель. Без этого портрет неполный.</p></div></div></details>
+    <details class="idea" data-g="Аудитория"><summary><span class="pill p-grn">Аудитория</span><b>Словарь клиента</b><span class="if">Сейчас боли в роликах формулирует команда. Настоящие слова клиентов лежат в записях разговоров.</span></summary>
+      <div class="ib"><div><h4>Как работает</h4><p>Из разговоров собираются цели, страхи и возражения дословно, с частотой. Каждую неделю выходит пять тем для роликов, каждая с цитатой и без имён.</p></div><div><h4>Чем меряем</h4><p>Сколько тем дошло до ролика, цена оплаты таких роликов против остальных</p></div><div><h4>Что есть и что нужно</h4><p>Записи звонков есть. Доска идей для креативов в системе есть, темы попадут туда.</p></div></div></details>
+    <details class="idea" data-g="Аудитория"><summary><span class="pill p-grn">Аудитория</span><b>Отдельный путь для чужого спроса</b><span class="if">За 60 дней 633 заявки на детей до 14 лет и 424 с просьбой об офлайне. Их закрывают как отказ.</span></summary>
+      <div class="ib"><div><h4>Как работает</h4><p>Сначала ролик и форма сразу говорят «онлайн, для взрослых». Остаток спроса считается отдельно. Если он держится три месяца, это довод за детский курс или партнёра.</p></div><div><h4>Чем меряем</h4><p>Доля таких заявок, доход от партнёра или пробной группы</p></div><div><h4>Что есть и что нужно</h4><p>Нужно ваше решение: отсекать этот спрос или зарабатывать на нём.</p></div></div></details>
+    <details class="idea" data-g="Оффер"><summary><span class="pill p-org">Оффер</span><b>Проверка предложений вместо скидок</b><span class="if">«Дорого» назвали только 1,4% отказавшихся. «Предложение не подошло» говорят в пять раз чаще, 7,6%.</span></summary>
+      <div class="ib"><div><h4>Как работает</h4><p>Проверяется одно предложение за раз: гарантия, удобное время, рассрочка в первом кадре, результат к сроку. Победитель выбирается по прибыли с заявки.</p></div><div><h4>Чем меряем</h4><p>Прибыль на одну заявку, а не цена заявки</p></div><div><h4>Что есть и что нужно</h4><p>Причину «не подошло» нужно разбить на 4—5 точных. Сейчас не видно, что именно не подошло.</p></div></div></details>
+    <details class="idea" data-g="Оффер"><summary><span class="pill p-org">Оффер</span><b>Прогрев между заявкой и звонком</b><span class="if">Сделки из Telegram-бота закрываются в 4,9% случаев, из формы в 1,5%. Часть разницы в том, что в бот приходят более тёплые люди.</span></summary>
+      <div class="ib"><div><h4>Как работает</h4><p>После формы человек получает минуту видео от учителя, историю похожего ученика и выбор времени звонка. Менеджер звонит, когда его ждут.</p></div><div><h4>Чем меряем</h4><p>Доля дозвона и оплат у тех, кто прошёл прогрев, против тех, кто нет</p></div><div><h4>Что есть и что нужно</h4><p>Бот уже встречает людей после формы. Нужны два видео и выбор времени.</p></div></div></details>
+    <details class="idea" data-g="Оффер"><summary><span class="pill p-org">Оффер</span><b>Рекомендации и отзывы в нужный момент</b><span class="if">Отдельного учёта рекомендаций в системе не нашлось. Сколько учеников приводят друзья, не видно.</span></summary>
+      <div class="ib"><div><h4>Как работает</h4><p>Система ловит момент успеха: высокая оценка, сданный уровень, хороший отзыв об уроке. Тогда просит историю на видео или номер друга и даёт бонус обоим.</p></div><div><h4>Чем меряем</h4><p>Оплаты по рекомендации, число новых отзывов для рекламы за месяц</p></div><div><h4>Что есть и что нужно</h4><p>Оценки и отзывы об уроках уже в системе. Нужен размер бонуса.</p></div></div></details>
+    <details class="idea" data-g="Деньги"><summary><span class="pill p-red">Деньги</span><b>Предельная цена клиента по сегментам</b><span class="if">Себестоимость обучения не посчитана. Поэтому неизвестно, сколько можно платить за клиента и где реклама зарабатывает.</span></summary>
+      <div class="ib"><div><h4>Как работает</h4><p>Для каждого тарифа считается прибыль с ученика с учётом продлений. Из неё получается потолок цены оплаты. Агент тратит больше там, где запас больше.</p></div><div><h4>Чем меряем</h4><p>Прибыль с ученика к цене его привлечения, по тарифам</p></div><div><h4>Что есть и что нужно</h4><p>Нужна себестоимость от финансиста: учитель, ассистент, комиссия рассрочки.</p></div></div></details>
+    <details class="idea" data-g="Деньги"><summary><span class="pill p-red">Деньги</span><b>Советник: одно узкое место в неделю</b><span class="if">Данных много, а решать приходится самому. Через неделю уже не видно, помогло ли решение.</span></summary>
+      <div class="ib"><div><h4>Как работает</h4><p>Раз в неделю система называет одно место, где теряется больше всего денег: заявки, дозвон, разговор, предложение или места в группах. Даёт одно действие и сумму. Через 14 дней проверяет прошлый совет.</p></div><div><h4>Чем меряем</h4><p>Сколько советов выполнено и сколько подтвердилось деньгами</p></div><div><h4>Что есть и что нужно</h4><p>Рекомендации по правилам уже есть в дашборде. Нужны выбор одного главного и проверка результата.</p></div></div></details>
+  </div>
+  <p class="note">Цифры из amoCRM: 19 109 заявок из форм Facebook и 279 оплат за 60 дней, созданные с 13.10 по 12.12.2026. Звонки за две недели, 28.11—12.12, по заявкам с 9 до 20 часов. Сравнение менеджеров за 30 дней. Это связи в данных, а не доказанные причины, поэтому каждое улучшение проверяется на части заявок.</p>
+  <h3 class="sub">С чего начать</h3>
+  <div class="grid g3">
+    <div class="ask" style="background:var(--blue)"><h3>1. Контроль попыток</h3><p>Самое дешёвое. Заявки уже оплачены, теряются на звонке.</p></div>
+    <div class="ask" style="background:var(--blue)"><h3>2. Очередь по шансу</h3><p>Данные о рассрочке уже приходят с каждой заявкой.</p></div>
+    <div class="ask" style="background:var(--blue)"><h3>3. Возврат «потом»</h3><p>4 597 человек за 60 дней, за которых реклама уже заплатила.</p></div>
+  </div>
+  <h3 class="sub">Шесть правил продаж через таргет</h3>
+  <table class="tbl"><tbody><tr><td><b>Решайте по цене оплаты</b></td><td>Цена заявки у роликов почти одинакова, а цена оплаты отличалась в 7,7 раза.</td></tr><tr><td><b>Сначала обработка, потом бюджет</b></td><td>Если заявкам не дозваниваются, новый бюджет покупает те же потери.</td></tr><tr><td><b>Отсекайте лишних в первом кадре</b></td><td>«Онлайн», «для взрослых», «платно». Заявок станет меньше, разговоров по делу больше.</td></tr><tr><td><b>Не начинайте со скидки</b></td><td>Цену как причину отказа называют редко. Скидка режет прибыль у всех, кто купил бы и так.</td></tr><tr><td><b>Меняйте одно за раз</b></td><td>Новый ролик, форма и предложение в одну неделю не дают понять, что сработало.</td></tr><tr><td><b>Считайте места в группах</b></td><td>Перед ростом бюджета проверьте, сколько учеников школа примет без потери качества.</td></tr></tbody></table>
+</section>
+
 <section id="rights">
   <h2>Права и предохранители</h2>
   <p class="lead">Чтобы вы могли не заходить неделю, у агента должны быть права. Чтобы это было безопасно, у прав есть границы.</p>
@@ -669,6 +726,7 @@ function showStage(i){$$('#tabs button').forEach((b,j)=>b.setAttribute('aria-pre
 showStage(0);
 
 /* меню */
+$$('.ifil button').forEach(b=>b.onclick=()=>{$$('.ifil button').forEach(x=>x.setAttribute('aria-pressed',x===b));$$('.idea').forEach(d=>d.hidden=b.dataset.f!=='Все'&&d.dataset.g!==b.dataset.f);});
 const links=$$('.nav a'),secs=links.map(a=>$(a.getAttribute('href')));
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));}}),{rootMargin:'-30% 0px -60% 0px'});
 secs.forEach(s=>io.observe(s));links[0].classList.add('on');
