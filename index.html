@@ -122,7 +122,7 @@ h3{font-size:21px;line-height:1.2;font-weight:700}
 .sim label,.calc label{display:block;font-size:17px;font-weight:600;margin-top:13px}.sim label b,.calc label b{float:right;font-variant-numeric:tabular-nums}
 input[type=range]{width:100%;height:26px;margin:4px 0 0;accent-color:var(--blue);display:block}
 .pre{display:flex;gap:6px;flex-wrap:wrap}.pre button{padding:9px 14px;border-radius:var(--r);background:var(--pale);font-size:16px;font-weight:600}
-.pre button:hover{background:#D7E1FF}
+.pre button:hover{background:#D7E1FF}.pre button[aria-pressed=true]{background:var(--navy);color:#fff}
 .ver{border-radius:var(--r);padding:30px 32px;color:#fff;background:var(--blue);transition:background .3s;display:flex;flex-direction:column;min-height:370px}
 .ver .v{font-family:var(--disp);font-size:clamp(52px,5.6vw,92px);font-weight:800;line-height:.86;margin-top:8px}
 .ver p{font-size:19px;margin-top:14px}.ver dl{display:flex;gap:44px;margin-top:22px}.ver dt{font-size:15.5px}.ver dd{font-family:var(--disp);font-size:42px;font-weight:800;line-height:1}
@@ -182,6 +182,45 @@ input[type=range]{width:100%;height:26px;margin:4px 0 0;accent-color:var(--blue)
 .gate{font-size:18px}.gate b{display:block;font-size:16px;font-weight:600;opacity:.78;margin-bottom:2px}.gate+.gate{margin-top:20px}
 .asks{display:grid;grid-template-columns:repeat(3,1fr);gap:34px 44px}.asks li{border-top:4px solid var(--navy);padding-top:14px}.asks h3{font-family:var(--disp);font-size:38px;font-weight:800;line-height:.95}.asks p{margin-top:10px;font-size:18px}
 
+/* случаи */
+.case{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0}.case svg{width:100%;height:150px;display:block;margin-bottom:20px}
+.case .d{font-family:var(--disp);font-size:clamp(34px,3vw,48px);font-weight:800;line-height:.95}
+.case .then{color:var(--mute)}.case .now{background:var(--blue);color:#fff;border-radius:var(--r);padding:16px 18px;margin-top:18px;flex:1}.case .now b{display:block}
+
+/* день агента */
+.run{display:grid;grid-template-columns:minmax(260px,.72fr) 1.4fr;gap:clamp(28px,5vw,90px);align-items:start}
+.clk{font-family:var(--disp);font-weight:800;font-size:clamp(104px,14vw,230px);line-height:.8;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.lim{display:flex;gap:8px;margin:26px 0 8px}.lim u{width:34px;height:34px;border-radius:5px;background:#2A3878;transition:background .4s}.lim u.on{background:var(--blue)}
+.go{background:var(--yel);color:var(--navy);border-radius:var(--r);padding:11px 18px;font-weight:700;margin-top:26px}
+.log button{display:grid;grid-template-columns:74px 1fr;gap:14px;width:100%;padding:8.5px 12px;font-size:18px;line-height:1.3;border-radius:var(--r);opacity:.3;transition:opacity .35s,background .35s}
+.log button span{font-variant-numeric:tabular-nums;opacity:.75}.log button.ok{opacity:1}.log button.cur{background:#22306B}.log button.act.ok{background:var(--blue);font-weight:700}
+
+/* расчёт на квадратах */
+.gain{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(28px,5vw,84px);align-items:center}
+.gain canvas{width:100%;height:min(54vh,480px);display:block}.gain .big{font-size:clamp(84px,10vw,168px)}
+.gres{display:flex;gap:22px;align-items:center;margin-top:26px;min-height:120px}.gres p{font-size:19px;font-weight:600;line-height:1.3}
+.gain label{display:block;font-size:17px;font-weight:600;margin-top:16px}.gain label b{float:right}
+
+/* чат и образцы */
+.ph{min-height:585px;display:flex;flex-direction:column;justify-content:flex-end}
+.ph>*{animation:pop .4s cubic-bezier(.2,.9,.3,1.2) both}@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.96)}}
+.bub+.bub{margin-top:8px}.me1{align-self:flex-end;background:var(--blue);color:#fff;border-radius:16px 16px 3px 16px;padding:10px 16px;margin-top:8px;font-size:16.5px;font-weight:600}
+.kbd{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:1fr}.kbd button{background:var(--yel);border-radius:8px;padding:11px 4px;text-align:center}
+.typ{display:flex;gap:5px;width:66px}.typ i{width:9px;height:9px;border-radius:2px;background:var(--mute);animation:ty 1s infinite}.typ i:nth-child(2){animation-delay:.15s}.typ i:nth-child(3){animation-delay:.3s}@keyframes ty{0%,60%,100%{opacity:.25}30%{opacity:1}}
+.art{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:38px}.art>div{background:#fff;border-radius:var(--r);padding:24px 26px}
+.art h3{font-family:var(--disp);font-size:36px;font-weight:800;line-height:1;margin-bottom:10px}.art dl{display:grid;grid-template-columns:130px 1fr;font-size:17px;line-height:1.35}.art dt{padding-right:12px!important}.art dt,.art dd{padding:8px 0;border-top:1px solid var(--line)}.art dt{color:var(--mute)}
+
+/* появление: каждая анимация показывает смысл слайда */
+.js .vs .s{clip-path:inset(0 100% 0 0)}.js .seen .vs .s{clip-path:inset(0 0 0 0);transition:clip-path .7s cubic-bezier(.6,0,.2,1) calc(var(--i)*.16s + .3s)}
+.js .day u{opacity:0;transform:translateY(-120px)}.js .seen .day u{opacity:1;transform:none;transition:transform .55s cubic-bezier(.3,0,.3,1) calc(var(--i)*.035s),opacity .2s calc(var(--i)*.035s)}
+.js .lev .m i{transform:scaleX(0);transform-origin:left}.js .seen .lev .m i{transform:none;transition:transform .9s cubic-bezier(.2,.7,.2,1) calc(var(--i)*.14s + .2s)}
+.js .camp div{clip-path:inset(0 100% 0 0 round 6px)}.js .seen .camp div{clip-path:inset(0 0 0 0 round 6px);transition:clip-path .8s cubic-bezier(.6,0,.2,1) calc(var(--i)*.28s)}
+.js .asks li{border-image:linear-gradient(var(--navy),var(--navy)) 1;border-image-width:0}.js .asks li::before{content:"";display:block;height:4px;margin:-18px 0 14px;background:var(--navy);transform:scaleX(0);transform-origin:left}.js .asks li{border-top-color:transparent}.js .seen .asks li::before{transform:none;transition:transform .8s cubic-bezier(.6,0,.2,1) calc(var(--i)*.13s)}
+.js .case .g{opacity:0}.js .seen .case .g{opacity:1;transition:opacity .3s calc(var(--i)*.018s + .3s)}
+.js .case .st{transform:scale(1.8) rotate(-8deg);opacity:0;transform-box:fill-box;transform-origin:center}.js .seen .case .st{transform:rotate(-8deg);opacity:1;transition:transform .35s cubic-bezier(.5,0,.2,1) .9s,opacity .15s .9s}
+.reel::after{content:"";position:absolute;left:0;right:0;height:3px;background:var(--yel);top:-3px}.seen .reel::after{animation:scan 2.2s cubic-bezier(.5,0,.5,1) .3s 1 both}@keyframes scan{from{top:0}to{top:101%}}
+.pan>*,.why>*,.dayp ul,.ip>*{animation:sw .35s both}@keyframes sw{from{opacity:0;transform:translateX(14px)}}
+
 @media(max-width:1100px){
   .pass{grid-template-columns:260px 1fr}.why{grid-column:1/-1;min-height:0}
   .track{grid-auto-flow:row;grid-template-columns:repeat(3,1fr)}.track>*{border-radius:0!important}
@@ -193,6 +232,7 @@ input[type=range]{width:100%;height:26px;margin:4px 0 0;accent-color:var(--blue)
   .say{width:auto;right:var(--px);justify-content:flex-start;padding-top:74px;bottom:auto}.say h1{font-size:clamp(50px,15.5vw,76px)}.say h2{font-size:clamp(42px,12.6vw,64px)}
   .say .lead{font-size:16.5px;margin-top:12px;line-height:1.38}.say .src{display:none}.key{margin-top:14px;font-size:14.5px;gap:6px 14px}
   .hd{grid-template-columns:1fr}.hd .lead{margin:0}
+  .run,.gain,.art{grid-template-columns:1fr}.case .then{min-height:0}.clk{font-size:112px}.run>div:first-child{display:grid;grid-template-columns:auto 1fr;gap:0 20px;align-items:end}.run .clk{grid-column:1/-1}.go{margin:14px 0 0;justify-self:end}.log button{grid-template-columns:56px 1fr;font-size:16.5px;padding:8px}.gain canvas{height:300px}.gain>div:first-child{order:2}.art dl{grid-template-columns:112px 1fr}.ph{min-height:610px}.fs{display:none!important}
   .c2,.c3,.c4,.dayp,.pan,.sim,.calc,.ide,.rts,.start,.asks,.camp{grid-template-columns:1fr}
   .c4.fuse{grid-template-columns:1fr 1fr}
   .vs{grid-template-columns:1fr 1fr}.vs .t{grid-column:1/-1;padding-bottom:0}.vs .o,.vs .s{border-top:0;padding-top:4px;font-size:18px}.vs .h:first-child{display:none}
@@ -206,13 +246,13 @@ input[type=range]{width:100%;height:26px;margin:4px 0 0;accent-color:var(--blue)
   .il button{grid-template-columns:92px 1fr;padding:11px 10px}.il button i{font-size:29px}.il button b{font-size:17.5px}
   .ip{position:static;min-height:0;padding:22px}.il .ip{margin:4px 0 10px}
   .kpi{grid-template-columns:1fr 1fr}.kpi>div:nth-child(3n+1){grid-column:1/-1;padding-bottom:0}.kpi .a,.kpi .g{border-top:0;font-size:29px;padding-top:6px}.kpi .h:first-child{display:none}
-  .ctl{position:fixed;right:12px;bottom:12px;margin:0;background:var(--navy);color:#fff}.ctl button{width:46px;height:46px}
+  .ctl{position:fixed;right:12px;bottom:12px;margin:0;background:var(--navy);color:#fff;box-shadow:0 0 0 1.5px rgba(255,255,255,.4)}.ctl button{width:46px;height:46px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 @media print{.bar,.ctl{display:none}}
 </style>
 </head>
-<body>
+<body><script>document.documentElement.classList.add('js')</script>
 
 <header class="bar" id="bar">
   <strong>AI-таргетолог 2.0</strong>
@@ -223,7 +263,7 @@ input[type=range]{width:100%;height:26px;margin:4px 0 0;accent-color:var(--blue)
     <a href="#rights" data-c="3"><i><u></u></i>Контроль</a>
     <a href="#road" data-c="4"><i><u></u></i>План</a>
   </nav>
-  <div class="ctl"><button id="prev" aria-label="Назад"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span id="num"></span><button id="next" aria-label="Дальше"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  <div class="ctl"><button id="prev" aria-label="Назад"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span id="num"></span><button id="next" aria-label="Дальше"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><button class="fs" id="fs" aria-label="На весь экран" title="На весь экран, клавиша F"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></div>
 </header>
 
 <main>
@@ -299,6 +339,19 @@ input[type=range]{width:100%;height:26px;margin:4px 0 0;accent-color:var(--blue)
   </table></div><p class="src">Столбец «Версия 2» описывает проект. Он станет фактом по мере прохождения этапов. Переход на API v27 и поиск оплат по номеру уже сделаны.</p></details>
 </section>
 
+<section class="slide w" id="cases" data-ch="1">
+  <div class="hd"><h2>Три случая, которые уже были</h2><p class="lead">Не теория. Каждый случай произошёл в нашем кабинете, и под каждый у агента есть правило.</p></div>
+  <div class="body cols c3">
+    <div class="case"><svg viewBox="0 0 340 150" aria-hidden="true"><rect x="10" y="8" width="76" height="134" rx="8" fill="#2450E6"/><rect x="20" y="20" width="44" height="14" rx="2" fill="#fff"/><rect x="104" y="8" width="76" height="134" rx="8" fill="#2450E6"/><rect x="114" y="20" width="44" height="14" rx="2" fill="#fff"/><rect x="198" y="8" width="76" height="134" rx="8" fill="#C6D2F7"/><rect x="208" y="20" width="44" height="14" rx="2" fill="#56607F"/><g class="st"><rect x="184" y="58" width="104" height="40" rx="4" fill="#D92D2A"/><text x="236" y="86" text-anchor="middle" font-family="Sofia Sans Extra Condensed" font-weight="800" font-size="28" fill="#fff">Не наш</text></g></svg>
+      <div class="d">12 декабря: ушли чужие ролики</div><p class="then">В кабинет Ilm Markazi попали ролики другого проекта. Заметил это человек.</p><div class="now"><b>Теперь</b>Агент ищет логотип и название школы. Нет подтверждения — ролик не запускается.</div></div>
+    <div class="case"><svg viewBox="0 0 340 150" aria-hidden="true"><rect class="g" style="--i:0" x="10" y="56" width="12" height="64" rx="1.500" fill="#2450E6" /><rect class="g" style="--i:3" x="26" y="38" width="12" height="82" rx="1.500" fill="#2450E6" /><rect class="g" style="--i:6" x="42" y="49" width="12" height="71" rx="1.500" fill="#2450E6" /><rect class="g" style="--i:9" x="58" y="30" width="12" height="90" rx="1.500" fill="#2450E6" /><rect class="g" style="--i:12" x="74" y="44" width="12" height="76" rx="1.500" fill="#2450E6" /><rect class="g" style="--i:15" x="90" y="60" width="12" height="60" rx="1.500" fill="#2450E6" /><rect class="g" style="--i:18" x="106" y="68" width="12" height="52" rx="1.500" fill="#2450E6" /><rect class="g" style="--i:21" x="122" y="41" width="12" height="79" rx="1.500" fill="#2450E6" /><rect class="g" style="--i:24" x="138" y="32" width="12" height="88" rx="1.500" fill="#2450E6" /><rect class="g" style="--i:27" x="154" y="50" width="12" height="70" rx="1.500" fill="#2450E6" /><rect class="g" style="--i:30" x="170" y="36" width="12" height="84" rx="1.500" fill="#2450E6" /><rect class="g" style="--i:33" x="186" y="115" width="12" height="5" rx="1.500" fill="#D92D2A"/><rect class="g" style="--i:36" x="202" y="115" width="12" height="5" rx="1.500" fill="#D92D2A"/><rect class="g" style="--i:39" x="218" y="115" width="12" height="5" rx="1.500" fill="#D92D2A"/><rect class="g" style="--i:42" x="234" y="115" width="12" height="5" rx="1.500" fill="#D92D2A"/><rect class="g" style="--i:45" x="250" y="115" width="12" height="5" rx="1.500" fill="#D92D2A"/><rect class="g" style="--i:48" x="266" y="115" width="12" height="5" rx="1.500" fill="#D92D2A"/><rect class="g" style="--i:51" x="282" y="115" width="12" height="5" rx="1.500" fill="#D92D2A"/><rect class="g" style="--i:54" x="298" y="115" width="12" height="5" rx="1.500" fill="#D92D2A"/><rect class="g" style="--i:57" x="314" y="115" width="12" height="5" rx="1.500" fill="#D92D2A"/><text x="188" y="142" font-family="Sofia Sans" font-size="14" font-weight="600" fill="#D92D2A">данных нет</text><text x="10" y="142" font-family="Sofia Sans" font-size="14" fill="#56607F">до 29 ноября</text></svg>
+      <div class="d">29 ноября: данные оборвались</div><p class="then">Копия сделок перестала обновляться. Отчёт по ней вышел неверным, и никто не получил сигнала.</p><div class="now"><b>Теперь</b>Данные старше суток — агент ничего не меняет и сразу пишет вам.</div></div>
+    <div class="case"><svg viewBox="0 0 340 150" aria-hidden="true"><rect class="g" style="--i:0" x="10" y="20" width="9" height="9" rx="1.500" fill="#D92D2A"/><rect class="g" style="--i:1" x="22" y="20" width="9" height="9" rx="1.500" fill="#D92D2A"/><rect class="g" style="--i:2" x="34" y="20" width="9" height="9" rx="1.500" fill="#D92D2A"/><rect class="g" style="--i:3" x="46" y="20" width="9" height="9" rx="1.500" fill="#D92D2A"/><rect class="g" style="--i:4" x="58" y="20" width="9" height="9" rx="1.500" fill="#D92D2A"/><rect class="g" style="--i:5" x="70" y="20" width="9" height="9" rx="1.500" fill="#D92D2A"/><rect class="g" style="--i:6" x="82" y="20" width="9" height="9" rx="1.500" fill="#D92D2A"/><rect class="g" style="--i:7" x="94" y="20" width="9" height="9" rx="1.500" fill="#D92D2A"/><rect class="g" style="--i:8" x="106" y="20" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:9" x="118" y="20" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:10" x="10" y="32" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:11" x="22" y="32" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:12" x="34" y="32" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:13" x="46" y="32" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:14" x="58" y="32" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:15" x="70" y="32" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:16" x="82" y="32" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:17" x="94" y="32" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:18" x="106" y="32" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:19" x="118" y="32" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:20" x="10" y="44" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:21" x="22" y="44" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:22" x="34" y="44" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:23" x="46" y="44" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:24" x="58" y="44" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:25" x="70" y="44" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:26" x="82" y="44" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:27" x="94" y="44" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:28" x="106" y="44" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:29" x="118" y="44" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:30" x="10" y="56" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:31" x="22" y="56" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:32" x="34" y="56" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:33" x="46" y="56" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:34" x="58" y="56" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:35" x="70" y="56" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:36" x="82" y="56" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:37" x="94" y="56" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:38" x="106" y="56" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:39" x="118" y="56" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:40" x="10" y="68" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:41" x="22" y="68" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:42" x="34" y="68" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:43" x="46" y="68" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:44" x="58" y="68" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:45" x="70" y="68" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:46" x="82" y="68" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:47" x="94" y="68" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:48" x="106" y="68" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:49" x="118" y="68" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:50" x="10" y="80" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:51" x="22" y="80" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:52" x="34" y="80" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:53" x="46" y="80" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:54" x="58" y="80" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:55" x="70" y="80" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:56" x="82" y="80" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:57" x="94" y="80" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:58" x="106" y="80" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:59" x="118" y="80" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:60" x="10" y="92" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:61" x="22" y="92" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:62" x="34" y="92" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:63" x="46" y="92" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:64" x="58" y="92" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:65" x="70" y="92" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:66" x="82" y="92" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:67" x="94" y="92" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:68" x="106" y="92" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:69" x="118" y="92" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:70" x="10" y="104" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:71" x="22" y="104" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:72" x="34" y="104" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:73" x="46" y="104" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:74" x="58" y="104" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:75" x="70" y="104" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:76" x="82" y="104" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:77" x="94" y="104" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:78" x="106" y="104" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:79" x="118" y="104" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:80" x="10" y="116" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:81" x="22" y="116" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:82" x="34" y="116" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:83" x="46" y="116" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:84" x="58" y="116" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:85" x="70" y="116" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:86" x="82" y="116" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:87" x="94" y="116" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:88" x="106" y="116" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:89" x="118" y="116" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:90" x="10" y="128" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:91" x="22" y="128" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:92" x="34" y="128" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:93" x="46" y="128" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:94" x="58" y="128" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:95" x="70" y="128" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:96" x="82" y="128" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:97" x="94" y="128" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:98" x="106" y="128" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:99" x="118" y="128" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:0" x="180" y="20" width="9" height="9" rx="1.500" fill="#D92D2A"/><rect class="g" style="--i:1" x="192" y="20" width="9" height="9" rx="1.500" fill="#D92D2A"/><rect class="g" style="--i:2" x="204" y="20" width="9" height="9" rx="1.500" fill="#D92D2A"/><rect class="g" style="--i:3" x="216" y="20" width="9" height="9" rx="1.500" fill="#D92D2A"/><rect class="g" style="--i:4" x="228" y="20" width="9" height="9" rx="1.500" fill="#D92D2A"/><rect class="g" style="--i:5" x="240" y="20" width="9" height="9" rx="1.500" fill="#D92D2A"/><rect class="g" style="--i:6" x="252" y="20" width="9" height="9" rx="1.500" fill="#D92D2A"/><rect class="g" style="--i:7" x="264" y="20" width="9" height="9" rx="1.500" fill="#D92D2A"/><rect class="g" style="--i:8" x="276" y="20" width="9" height="9" rx="1.500" fill="#D92D2A"/><rect class="g" style="--i:9" x="288" y="20" width="9" height="9" rx="1.500" fill="#D92D2A"/><rect class="g" style="--i:10" x="180" y="32" width="9" height="9" rx="1.500" fill="#D92D2A"/><rect class="g" style="--i:11" x="192" y="32" width="9" height="9" rx="1.500" fill="#D92D2A"/><rect class="g" style="--i:12" x="204" y="32" width="9" height="9" rx="1.500" fill="#D92D2A"/><rect class="g" style="--i:13" x="216" y="32" width="9" height="9" rx="1.500" fill="#D92D2A"/><rect class="g" style="--i:14" x="228" y="32" width="9" height="9" rx="1.500" fill="#D92D2A"/><rect class="g" style="--i:15" x="240" y="32" width="9" height="9" rx="1.500" fill="#D92D2A"/><rect class="g" style="--i:16" x="252" y="32" width="9" height="9" rx="1.500" fill="#D92D2A"/><rect class="g" style="--i:17" x="264" y="32" width="9" height="9" rx="1.500" fill="#D92D2A"/><rect class="g" style="--i:18" x="276" y="32" width="9" height="9" rx="1.500" fill="#D92D2A"/><rect class="g" style="--i:19" x="288" y="32" width="9" height="9" rx="1.500" fill="#D92D2A"/><rect class="g" style="--i:20" x="180" y="44" width="9" height="9" rx="1.500" fill="#D92D2A"/><rect class="g" style="--i:21" x="192" y="44" width="9" height="9" rx="1.500" fill="#D92D2A"/><rect class="g" style="--i:22" x="204" y="44" width="9" height="9" rx="1.500" fill="#D92D2A"/><rect class="g" style="--i:23" x="216" y="44" width="9" height="9" rx="1.500" fill="#D92D2A"/><rect class="g" style="--i:24" x="228" y="44" width="9" height="9" rx="1.500" fill="#D92D2A"/><rect class="g" style="--i:25" x="240" y="44" width="9" height="9" rx="1.500" fill="#D92D2A"/><rect class="g" style="--i:26" x="252" y="44" width="9" height="9" rx="1.500" fill="#D92D2A"/><rect class="g" style="--i:27" x="264" y="44" width="9" height="9" rx="1.500" fill="#D92D2A"/><rect class="g" style="--i:28" x="276" y="44" width="9" height="9" rx="1.500" fill="#D92D2A"/><rect class="g" style="--i:29" x="288" y="44" width="9" height="9" rx="1.500" fill="#D92D2A"/><rect class="g" style="--i:30" x="180" y="56" width="9" height="9" rx="1.500" fill="#D92D2A"/><rect class="g" style="--i:31" x="192" y="56" width="9" height="9" rx="1.500" fill="#D92D2A"/><rect class="g" style="--i:32" x="204" y="56" width="9" height="9" rx="1.500" fill="#D92D2A"/><rect class="g" style="--i:33" x="216" y="56" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:34" x="228" y="56" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:35" x="240" y="56" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:36" x="252" y="56" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:37" x="264" y="56" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:38" x="276" y="56" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:39" x="288" y="56" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:40" x="180" y="68" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:41" x="192" y="68" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:42" x="204" y="68" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:43" x="216" y="68" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:44" x="228" y="68" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:45" x="240" y="68" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:46" x="252" y="68" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:47" x="264" y="68" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:48" x="276" y="68" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:49" x="288" y="68" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:50" x="180" y="80" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:51" x="192" y="80" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:52" x="204" y="80" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:53" x="216" y="80" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:54" x="228" y="80" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:55" x="240" y="80" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:56" x="252" y="80" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:57" x="264" y="80" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:58" x="276" y="80" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:59" x="288" y="80" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:60" x="180" y="92" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:61" x="192" y="92" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:62" x="204" y="92" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:63" x="216" y="92" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:64" x="228" y="92" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:65" x="240" y="92" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:66" x="252" y="92" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:67" x="264" y="92" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:68" x="276" y="92" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:69" x="288" y="92" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:70" x="180" y="104" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:71" x="192" y="104" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:72" x="204" y="104" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:73" x="216" y="104" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:74" x="228" y="104" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:75" x="240" y="104" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:76" x="252" y="104" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:77" x="264" y="104" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:78" x="276" y="104" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:79" x="288" y="104" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:80" x="180" y="116" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:81" x="192" y="116" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:82" x="204" y="116" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:83" x="216" y="116" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:84" x="228" y="116" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:85" x="240" y="116" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:86" x="252" y="116" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:87" x="264" y="116" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:88" x="276" y="116" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:89" x="288" y="116" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:90" x="180" y="128" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:91" x="192" y="128" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:92" x="204" y="128" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:93" x="216" y="128" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:94" x="228" y="128" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:95" x="240" y="128" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:96" x="252" y="128" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:97" x="264" y="128" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:98" x="276" y="128" width="9" height="9" rx="1.500" fill="#C6D2F7"/><rect class="g" style="--i:99" x="288" y="128" width="9" height="9" rx="1.500" fill="#C6D2F7"/><text x="10" y="150" font-family="Sofia Sans" font-size="14" font-weight="600" fill="#101C4D">тесты 8%</text><text x="180" y="150" font-family="Sofia Sans" font-size="14" font-weight="600" fill="#101C4D">тесты 33%</text></svg>
+      <div class="d">Август: тесты съели бюджет</div><p class="then">Доля тестов выросла с 8% до 33% расхода. В те же недели цена оплаты поднялась с $27 до $36.</p><div class="now"><b>Теперь</b>На тесты уходит не больше 10%. Новый ролик ждёт, пока освободится место.</div></div>
+  </div>
+  <p class="src">Высота столбцов во втором рисунке условная. В третьем случае видна связь по времени, а не доказанная причина.</p>
+</section>
+
 <section class="slide b" id="week" data-ch="1">
   <h2>Семь дней агента</h2>
   <div class="body week" id="days" role="group" aria-label="Дни недели"></div>
@@ -309,6 +362,15 @@ input[type=range]{width:100%;height:26px;margin:4px 0 0;accent-color:var(--blue)
   <div class="hd"><h2>Каждые сутки шесть шагов</h2><p class="lead">Каждый шаг остаётся в журнале. Любое действие можно объяснить и откатить.</p></div>
   <div class="body track" id="loopB" role="group" aria-label="Шаги цикла"></div>
   <div class="pan" id="loopP" aria-live="polite"></div>
+</section>
+
+<section class="slide n" id="dayrun" data-ch="1">
+  <div class="hd"><h2>Один день, минута за минутой</h2><p class="lead">Агент нашёл слабый ролик, перепроверил себя и выключил его, пока вы спали.</p></div>
+  <div class="body run">
+    <div><div class="clk" id="clk" aria-hidden="true">04:30</div><div><div class="lim" id="lim"><u></u><u></u><u></u></div><span id="limT">Действий сегодня: 0 из 3</span></div><button class="go" id="goB">Проиграть ещё раз</button></div>
+    <div class="log" id="log"></div>
+  </div>
+  <p class="src">Пример дня. Время и цифры условные, пороги настоящие.</p>
 </section>
 
 <section class="slide p" id="pass" data-ch="1">
@@ -409,6 +471,21 @@ input[type=range]{width:100%;height:26px;margin:4px 0 0;accent-color:var(--blue)
   <p class="src">Цифры из amoCRM: 19 109 заявок из форм Facebook и 279 оплат, заявки с 13.10 по 12.12.2026. Звонки за две недели, 28.11—12.12, по заявкам с 9 до 20 часов. Сравнение менеджеров за 30 дней. Это связи в данных, а не доказанные причины, поэтому каждое улучшение проверяется на части заявок.</p>
 </section>
 
+<section class="slide w" id="gain" data-ch="2">
+  <div class="hd"><h2>Чистая заявка выгоднее дешёвой</h2><p class="lead">Бюджет один и тот же. Подвигайте и посмотрите, сколько людей заплатит.</p></div>
+  <div class="body gain">
+    <div>
+      <div class="pre" id="gPre"><button data-g="60,0">Как сейчас</button><button data-g="45,15">Цель агента</button><button data-g="60,30">Только дороже</button></div>
+      <label>Доля мусора <b id="gJo"></b><input type="range" id="gJ" min="25" max="75" value="60"></label>
+      <label>Заявка подорожала на <b id="gCo"></b><input type="range" id="gC" min="0" max="80" step="5" value="0"></label>
+      <div class="gres" aria-live="polite"><span class="big" id="gN" style="color:var(--grn)"></span><p id="gT"></p></div>
+      <div class="key"><span><i style="background:var(--grn)"></i>заплатят</span><span><i style="background:var(--blue)"></i>можно продать</span><span><i style="background:var(--red)"></i>мусор</span></div>
+    </div>
+    <canvas id="gv" aria-hidden="true"></canvas>
+  </div>
+  <p class="src">Расчёт от аудита: при 60% мусора из 1 000 заявок платит 31 человек. Допущение: доля оплат среди пригодных заявок не меняется. На практике её нужно проверять тестом. «Цель агента» берёт мусор 45%, а подорожание 15% — условное.</p>
+</section>
+
 <section class="slide b" id="first" data-ch="2">
   <h2>С чего начать</h2>
   <div class="body start">
@@ -450,9 +527,9 @@ input[type=range]{width:100%;height:26px;margin:4px 0 0;accent-color:var(--blue)
       <div><b>Верные решения агента</b><small>через 7 дней стало лучше</small></div><div class="a">нет</div><div class="g">от 70%</div>
       <div><b>Ваше время</b><small>автономность</small></div><div class="a">каждый день</div><div class="g">раз в неделю</div>
     </div>
-    <div class="ph"><div class="bub"><b>Неделя 21—27 декабря</b><div><span>Расход</span><b>$2 790</b></div><div><span>Оплаты</span><b>84, цена $33</b></div><div><span>Мусор</span><b>52%, было 58%</b></div><hr><b>Что я сделал</b><br>Выключил 2 ролика: мусор 71% и 68%.<br>Перенёс в боевую «Ali aka t7».<br>Сдвинул $40 в день на победителя.<hr><b>Нужно ваше решение</b><br>Поднять общий бюджет с $400 до $460?</div><div class="kbd"><span>Да, поднять</span><span>Оставить $400</span></div></div>
+    <div class="ph" id="ph" aria-live="polite"></div>
   </div>
-  <p class="src">$27 — смешанная цена по всем каналам за 18.11—18.12.2026, цель $36 — верхний предел. Сообщение справа — макет с условными цифрами.</p>
+  <p class="src">$27 — смешанная цена по всем каналам за 18.11—18.12.2026, цель $36 — верхний предел. Сообщение — макет с условными цифрами, на кнопки можно нажать.</p>
 </section>
 
 <section class="slide p" id="learn" data-ch="3">
@@ -461,6 +538,11 @@ input[type=range]{width:100%;height:26px;margin:4px 0 0;accent-color:var(--blue)
 <div><h3>Пересчёт порогов</h3><p>Раз в месяц агент проверяет, предсказывает ли мусор за 48 часов цену оплаты, и предлагает сдвинуть порог.</p></div>
 <div><h3>Заказ на ролики</h3><p>По тегам победителей агент пишет задание на съёмку: какое лицо, какой хук, какая боль дали оплаты.</p></div>
 <div><h3>Сверка с Meta</h3><p>Раз в месяц агент читает список изменений API и обновляет базу знаний. Об удалении версии он предупреждает за 60 дней.</p></div></div>
+  <div class="art">
+    <div><h3>Заказ на ролик</h3><dl><dt>Кто в кадре</dt><dd>Ali aka, селфи, до 35 секунд</dd><dt>Первые слова</dt><dd>«30 kunda ish uchun ruscha gaplashaman?»</dd><dt>О чём</dt><dd>Работа в России, страх говорить с начальником</dd><dt>На экране</dt><dd>«Онлайн», «для взрослых»</dd><dt>Почему</dt><dd>Три ролика с вопросом в начале дали оплату дешевле $36</dd></dl></div>
+    <div><h3>Запись в журнале</h3><dl><dt>Что сделал</dt><dd>Поставил на паузу «Ролик №12»</dd><dt>Почему</dt><dd>Мусор 71% при 130 заявках, порог 65%</dd><dt>Что проверил</dt><dd>Недозвон не вырос у остальных роликов</dd><dt>Было</dt><dd>Активен, $30 в день</dd><dt>Исход</dt><dd>Проверка через 3 и 7 дней, откат одной командой</dd></dl></div>
+  </div>
+  <p class="src">Образцы с условными данными.</p>
 </section>
 
 <section class="slide n" id="road" data-ch="4">
@@ -570,8 +652,9 @@ function scene(i){
 }
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 function draw(now){
-  const T=calm?1:Math.min(1,(now-t0)/1150);cx.clearRect(0,0,W,H);
+  const T=calm?1:Math.max(0,Math.min(1,(now-t0)/1150));cx.clearRect(0,0,W,H);
   const top=[];for(let i=0;i<N;i++){const a=from[i],b=to[i],e=ease(Math.max(0,Math.min(1,(T-(i%97)/97*.3)/.7))),q=a.now=[a[0]+(b[0]-a[0])*e,a[1]+(b[1]-a[1])*e,a[2]+(b[2]-a[2])*e,a[3].map((v,k)=>v+(b[3][k]-v)*e)];
+    if(mx>0&&q[2]>.4&&q[2]<40){const dx=q[0]+q[2]/2-mx,dy=q[1]+q[2]/2-my,s=q[2]*.75*Math.exp(-(dx*dx+dy*dy)/3200);q[0]-=s/2;q[1]-=s/2;q[2]+=s;}
     if(q[2]<.4)continue;if(cur===5&&b[3]===C.g&&!top.includes(i)){top.push(i);continue;}cx.fillStyle=`rgb(${q[3].map(Math.round)})`;cx.beginPath();cx.roundRect(q[0],q[1],q[2],q[2],q[2]*.16);cx.fill();}
   top.forEach(i=>{const q=from[i].now;cx.fillStyle=`rgb(${q[3].map(Math.round)})`;cx.beginPath();cx.roundRect(q[0],q[1],q[2],q[2],q[2]*.16);cx.fill();});
   const al=Math.max(0,(T-.72)/.28);if(al)labels.forEach(([s,x,y,f,c,d])=>{cx.globalAlpha=al;cx.fillStyle=`rgb(${c})`;cx.font=d?`800 ${f}px "Sofia Sans Extra Condensed"`:`600 ${f}px "Sofia Sans"`;cx.fillText(s,x,y);cx.globalAlpha=1;});
@@ -582,8 +665,13 @@ function go(i,snap){
   says.forEach((s,j)=>{s.classList.toggle('on',i===j);s.setAttribute('aria-hidden',i!==j);});stg.classList.toggle('lt',i>0);
   cancelAnimationFrame(raf);t0=snap?-1e9:performance.now();draw(performance.now());
 }
+/* квадраты собираются при открытии и растут под курсором */
+let mx=-999,my=-999,pr=0;
+stg.addEventListener('pointermove',e=>{if(calm||e.pointerType!=='mouse')return;const b=stg.getBoundingClientRect();mx=e.clientX-b.left;my=e.clientY-b.top;if(!raf&&!pr)pr=requestAnimationFrame(n=>{pr=0;if(!raf)draw(n);});});
+stg.addEventListener('pointerleave',()=>{mx=-999;if(!raf)draw(performance.now());});
+function intro(){if(calm||scrollY>innerHeight/2)return;from=to.map(a=>[a[0],a[1]-H*(.5+Math.random()*.7),a[2],a[3]]);cancelAnimationFrame(raf);t0=performance.now()+150;draw(t0);}
 function size(){const r=stg.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);go(cur,true);}
-addEventListener('resize',size);size();document.fonts&&document.fonts.ready.then(()=>Promise.all([document.fonts.load('800 40px "Sofia Sans Extra Condensed"','31'),document.fonts.load('600 16px "Sofia Sans"','Пн')])).then(()=>{if(!raf)go(cur,true);});
+addEventListener('resize',size);size();intro();document.fonts&&document.fonts.ready.then(()=>Promise.all([document.fonts.load('800 40px "Sofia Sans Extra Condensed"','31'),document.fonts.load('600 16px "Sofia Sans"','Пн')])).then(()=>{if(!raf)go(cur,true);});
 
 /* ---------- навигация ---------- */
 const stops=[...$$('.spacer'),...$$('.slide')],chOf=stops.map(s=>+(s.dataset.ch||0)),theme={w:['#fff','#101C4D'],p:['#E9EFFF','#101C4D'],b:['#2450E6','#fff'],n:['#101C4D','#fff'],y:['#FFC928','#101C4D']};
@@ -626,6 +714,7 @@ function showF(i){press($$('#flds button'),i);const f=fld[i],m=$('#mk').style;[m
 showF(0);
 
 /* ---------- симулятор ---------- */
+/* ---------- день агента ---------- */
 const ids=['Spend','Days','Leads','Junk','Sales'];
 function verdict(){
   const [sp,d,l,j,s]=ids.map(k=>+$('#i'+k).value);
@@ -685,6 +774,45 @@ showI(0);addEventListener('resize',place);
 stages.forEach((s,i)=>{const b=document.createElement('button');b.innerHTML=`<em>${i?i+1:'1, идёт сейчас'}</em>${s[0]}`;b.onclick=()=>showStage(i);$('#tabs').append(b);});
 function showStage(i){press($$('#tabs button'),i);const s=stages[i];$('#stageP').innerHTML=`<div><h3>${s[1]}</h3><ul style="margin-top:18px">${s[2].map(x=>`<li>${x}</li>`).join('')}</ul></div><div><div class="gate"><b>Когда этап закончен</b>${s[3]}</div><div class="gate"><b>Что нужно от вас</b>${s[4]}</div></div>`;}
 showStage(0);
+
+/* ---------- один день ---------- */
+const runL=[['04:30','Передал в Meta статусы вчерашних сделок'],['05:00','Собрал расход и заявки: $402, 318 заявок'],['05:01','Проверил amoCRM: данные обновлены 6 минут назад, можно работать'],['05:02','Сравнил 14 роликов по цене оплаты и мусору'],['05:03','«Ролик №12»: мусор 71% при 130 заявках, порог 65%'],['05:04','Перепроверил: у остальных недозвон не вырос, дело в ролике'],['05:05','Поставил ролик на паузу, прежнее состояние записал',1],['05:06','Сверил через минуту: пауза стоит'],['14:20','Заявок нет 35 минут. Порог 2 часа, вас не беспокою'],['21:00','День закончен. Аварий нет, сообщений вам нет']];
+runL.forEach((l,i)=>{const b=document.createElement('button');if(l[2])b.className='act';b.innerHTML=`<span>${l[0]}</span>${l[1]}`;b.onclick=()=>{stopRun();setRun(i);};$('#log').append(b);});
+const lg=[...$('#log').children],mn=s=>+s.slice(0,2)*60+ +s.slice(3),hm=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(Math.floor(m%60)).padStart(2,'0');
+let rt=0,rf=0,rc=270;
+function stopRun(){clearTimeout(rt);cancelAnimationFrame(rf);rt=0;}
+function setRun(i){lg.forEach((b,j)=>{b.classList.toggle('ok',j<=i);b.classList.toggle('cur',j===i);});const done=runL.slice(0,i+1).filter(l=>l[2]).length;[...$('#lim').children].forEach((u,j)=>u.classList.toggle('on',j<done));$('#limT').textContent=`Действий сегодня: ${done} из 3`;
+  const a=rc,z=mn(runL[i][0]),s=performance.now();cancelAnimationFrame(rf);const f=n=>{const k=calm?1:Math.min(1,(n-s)/500);rc=a+(z-a)*(1-Math.pow(1-k,3));$('#clk').textContent=hm(k===1?z:rc);if(k<1)rf=requestAnimationFrame(f);};f(s);}
+function play(){stopRun();if(calm){setRun(runL.length-1);return;}rc=270;let i=0;const n=()=>{setRun(i);if(++i<runL.length)rt=setTimeout(n,1150);};n();}
+$('#goB').onclick=play;setRun(0);
+
+/* ---------- расчёт на квадратах ---------- */
+const gv=$('#gv'),gx=gv.getContext('2d'),gc=Array.from({length:N},()=>({c:[...C.l],s:0}));let gw,gh,gr=0,gp=0;
+function gain(){const j=+$('#gJ').value,c=+$('#gC').value,n=Math.round(1000/(1+c/100)),pay=Math.round(n*(1-j/100)*31/400),sell=Math.round(n*(1-j/100)),lim=Math.round(((100-j)/40-1)*100);
+  $('#gJo').textContent=j+'%';$('#gCo').textContent=c+'%';$('#gN').textContent=pay;press($$('#gPre button'),$$('#gPre button').findIndex(b=>b.dataset.g===j+','+c));
+  const d=Math.round((pay/31-1)*100);$('#gT').textContent=(d>0?`На ${d}% больше оплат за те же деньги. `:d<0?`На ${-d}% меньше оплат за те же деньги. `:'Столько же оплат, сколько сейчас. ')+(lim>0?`При таком мусоре заявка может подорожать на ${lim}%, и вы ещё не в минусе.`:lim<0?'При таком мусоре невыгодна даже сегодняшняя цена заявки.':'Здесь любое подорожание работает против вас.');
+  gc.forEach((q,i)=>{q.tc=i<pay?C.g:i<sell?C.b:C.r;q.ts=i<n?1:0;});cancelAnimationFrame(gr);gr=requestAnimationFrame(gdraw);}
+function gsize(){const d=Math.min(2,devicePixelRatio||1);gw=gv.clientWidth;gh=gv.clientHeight;gv.width=gw*d;gv.height=gh*d;gx.setTransform(d,0,0,d,0,0);gain();}
+function gdraw(){let mv=false;gx.clearRect(0,0,gw,gh);let k=Math.max(10,Math.floor(Math.sqrt(1000*gw/gh)));while(Math.ceil(1000/k)*gw/k>gh)k++;const c=gw/k;
+  gc.forEach((q,i)=>{const e=calm?1:.13;q.s+=(q.ts*gp-q.s)*e;q.c=q.c.map((v,z)=>v+(q.tc[z]-v)*e);if(Math.abs(q.ts*gp-q.s)>.01||Math.abs(q.tc[0]-q.c[0])+Math.abs(q.tc[1]-q.c[1])>2)mv=true;if(q.s<.03)return;const z=c*.8*q.s,o=(c*.8-z)/2;gx.fillStyle=`rgb(${q.c.map(Math.round)})`;gx.beginPath();gx.roundRect((i%k)*c+o,Math.floor(i/k)*c+o,z,z,z*.16);gx.fill();});
+  if(mv)gr=requestAnimationFrame(gdraw);}
+['J','C'].forEach(k=>$('#g'+k).oninput=gain);$$('#gPre button').forEach(b=>b.onclick=()=>{[$('#gJ').value,$('#gC').value]=b.dataset.g.split(',');gain();});addEventListener('resize',gsize);gsize();
+
+/* ---------- чат ---------- */
+const ph=$('#ph'),rep='<b>Неделя 21—27 декабря</b><div><span>Расход</span><b>$2 790</b></div><div><span>Оплаты</span><b>84, цена $33</b></div><div><span>Мусор</span><b>52%, было 58%</b></div><hr><b>Что я сделал</b><br>Выключил 2 ролика: мусор 71% и 68%.<br>Перенёс в боевую «Ali aka t7».<br>Сдвинул $40 в день на победителя.',ans={'Да':'Принято. В среду подниму с $400 до $460, это +15%. Проверю результат через 3 и 7 дней.','Нет':'Оставляю $400. Вернусь к вопросу через неделю, если цена оплаты не вырастет.','Почему?':'Цена оплаты $33, это ниже предела $36. Победителю «Ali aka t7» не хватает бюджета, а общий потолок без вас я не меняю.'};
+const add=(c,h)=>{const d=document.createElement('div');d.className=c;d.innerHTML=h;ph.append(d);return d;};
+let ct=0;
+function ask(list){const k=add('kbd','');list.forEach(x=>{const b=document.createElement('button');b.textContent=x;b.onclick=()=>{k.remove();add('me1',x);const w=add('bub typ','<i></i><i></i><i></i>');clearTimeout(ct);ct=setTimeout(()=>{w.remove();if(ph.children.length>3)ph.children[0].hidden=true;add('bub',ans[x]);ask(x==='Почему?'?['Да','Нет']:['Сначала']);},calm?0:900);};if(x==='Сначала')b.onclick=chat;k.append(b);});}
+function chat(){clearTimeout(ct);ph.innerHTML='';const w=add('bub typ','<i></i><i></i><i></i>');ct=setTimeout(()=>{w.remove();add('bub',rep);ct=setTimeout(()=>{add('bub','<b>Нужно ваше решение</b><br>Поднять общий бюджет с $400 до $460 в день?');ask(['Да','Нет','Почему?']);},calm?0:800);},calm?0:900);}
+chat();
+
+/* ---------- появление слайдов и полный экран ---------- */
+['.vs .s','.day u','.lev .m i','.camp div','.asks li'].forEach(s=>$$(s).forEach((e,i)=>e.style.setProperty('--i',i)));
+const on={dayrun:play,metrics:chat,gain(){gp=1;gain();}};
+const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');seen.unobserve(e.target);on[e.target.id]&&on[e.target.id]();}}),{rootMargin:'0px 0px -35% 0px'});
+$$('.slide').forEach(s=>seen.observe(s));addEventListener('beforeprint',()=>$$('.slide').forEach(s=>s.classList.add('seen')));
+const full=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();
+if(!document.fullscreenEnabled)$('#fs').style.display='none';$('#fs').onclick=full;addEventListener('keydown',e=>{if((e.code==='KeyF')&&!e.metaKey&&!e.ctrlKey&&!e.altKey)full();});
 sync();
 </script>
 </body>
