@@ -4,290 +4,282 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI-таргетолог 2.0 — Ilm Markazi</title>
-<meta name="description" content="Как будет работать новый AI-таргетолог Ilm Markazi: суточный цикл, тесты креативов, права и предохранители.">
+<meta name="description" content="Как будет работать новый AI-таргетолог Ilm Markazi: где теряются заявки, как агент ведёт рекламу неделю без вас, права и этапы.">
+<meta name="theme-color" content="#2450E6">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@700;800;900&family=Sofia+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --blue:#2450E6; --blue-d:#1B3FC0; --blue-l:#E8EDFF;
-  --ink:#000; --text:#14171F; --mute:#5C6473; --line:#E3E6EC; --bg:#F2F4F7; --card:#fff;
-  --red:#E5484D; --red-l:#FDECEC; --org:#F08A1C; --org-l:#FEF1E0; --grn:#17A34A; --grn-l:#E5F6EB; --vio:#7C4DFF;
-  --r:18px; --nav:248px;
+  --blue:#2450E6;--blue-d:#1A3DBB;--pale:#E9EFFF;--navy:#101C4D;--yel:#FFC928;--red:#D92D2A;--grn:#0E8543;--mute:#56607F;--line:#D5DCF0;
+  --px:clamp(20px,5vw,84px);--r:6px;--disp:"Sofia Sans Extra Condensed","Arial Narrow",sans-serif;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:24px}
-body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.55 Onest,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
-h1,h2,h3,p{margin:0}
-button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
-button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #FFB020;outline-offset:2px}
-a{color:inherit}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--navy);font:400 18px/1.5 "Sofia Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p,ul,ol,dl,dd{margin:0}ul,ol{padding:0;list-style:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;text-align:left;padding:0}
+:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+h1,h2{font-family:var(--disp);font-weight:800;letter-spacing:-.005em;text-wrap:balance}
+h1{font-size:clamp(60px,9.2vw,158px);line-height:.84}
+h2{font-size:clamp(46px,6.4vw,108px);line-height:.88;max-width:30ch}
+.hd{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px clamp(28px,5vw,90px);align-items:end}.hd .lead{margin:0 0 .35em}
+h3{font-size:21px;line-height:1.2;font-weight:700}
+.lead{font-size:clamp(18px,1.55vw,23px);line-height:1.42;max-width:54ch;margin-top:20px;text-wrap:pretty}
+.src{font-size:14px;line-height:1.45;opacity:.78;max-width:88ch;margin-top:22px}
 
-/* меню слева */
-.nav{position:fixed;inset:0 auto 0 0;width:var(--nav);background:#fff;border-right:1px solid var(--line);padding:22px 14px;display:flex;flex-direction:column;gap:2px;overflow:auto;z-index:20}
-.brand{font-weight:800;font-size:17px;line-height:1.2;padding:4px 10px 16px}
-.brand small{display:block;font-weight:500;font-size:13px;color:var(--mute);margin-top:3px}
-.nav a{display:flex;gap:10px;align-items:center;text-decoration:none;padding:9px 10px;border-radius:10px;font-size:14.5px;font-weight:500;color:#333A47}
-.nav a i{width:8px;height:8px;border-radius:2px;background:var(--line);flex:none}
-.nav a:hover{background:var(--bg)}
-.nav a.on{background:var(--blue-l);color:var(--blue-d);font-weight:600}
-.nav a.on i{background:var(--blue)}
-.nav .foot{margin-top:auto;padding:14px 10px 0;font-size:12.5px;color:var(--mute);line-height:1.45}
+/* верх: полоски глав, как в сторис */
+.bar{position:fixed;inset:0 0 auto 0;z-index:30;padding:12px var(--px) 10px;display:flex;gap:26px;align-items:center;background:var(--bb,#2450E6);color:var(--bf,#fff);transition:background .35s,color .35s}
+.bar strong{font-family:var(--disp);font-size:23px;font-weight:800;line-height:1;white-space:nowrap}
+.chs{display:flex;gap:8px;flex:1}
+.chs a{flex:1;color:inherit;text-decoration:none;font-size:14.5px;font-weight:600;line-height:1.2;padding:4px 0}
+.chs a i{display:block;height:4px;border-radius:1px;background:color-mix(in srgb,currentColor 26%,transparent);margin-bottom:6px;overflow:hidden}
+.chs a u{display:block;height:100%;width:100%;background:currentColor;transform:scaleX(var(--p,0));transform-origin:left}
+.ctl{display:flex;align-items:center;border-radius:var(--r);font-weight:600;font-size:15px;margin-right:-12px}
+.ctl button{width:44px;height:40px;display:grid;place-items:center}.ctl button:disabled{opacity:.35;cursor:default}
+.ctl svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4}
+.ctl span{min-width:58px;text-align:center;font-variant-numeric:tabular-nums}
 
-main{margin-left:var(--nav);padding:28px 36px 90px;max-width:1240px}
-section{margin-top:64px}
-section:first-child{margin-top:0}
-h2{font-size:34px;line-height:1.12;font-weight:800;letter-spacing:-.02em;max-width:22ch}
-.lead{font-size:18px;color:#3A4150;max-width:62ch;margin-top:12px}
-.sub{color:var(--mute);font-size:14.5px}
-.grid{display:grid;gap:14px}
-.g2{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)}
-.card{background:var(--card);border-radius:var(--r);padding:20px}
-.card h3{font-size:17px;font-weight:700;line-height:1.25}
-.card p{font-size:14.5px;color:#3A4150;margin-top:6px}
-.mt{margin-top:22px}
+/* рассказ с квадратами */
+.story{position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--blue);color:#fff;transition:background .6s,color .6s}
+.stage.lt{background:#fff;color:var(--navy)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.say{position:absolute;left:var(--px);top:0;bottom:0;width:min(43vw,760px);display:flex;flex-direction:column;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s}
+.say.on{opacity:1;pointer-events:auto;transition:opacity .5s .25s}
+.say h2{font-size:clamp(46px,6.2vw,104px)}
+.key{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:26px;font-size:16px;font-weight:600}
+.key i{display:inline-block;width:14px;height:14px;border-radius:2px;margin-right:8px;vertical-align:-1px}
+.spacer{height:100vh;height:100svh}
 
-/* главный блок */
-.hero{background:var(--blue);color:#fff;border-radius:26px;padding:40px 40px 30px}
-.hero h1{font-size:clamp(38px,5.4vw,72px);line-height:.98;font-weight:800;letter-spacing:-.035em;max-width:13ch}
-.hero .lead{color:#fff;opacity:.92;font-size:19px;max-width:54ch;margin-top:18px}
-.week{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:34px}
-.day{background:rgba(255,255,255,.13);border-radius:14px;padding:12px 12px 14px;text-align:left;color:#fff;min-height:132px;display:flex;flex-direction:column}
-.day b{font-size:15px;font-weight:700}
-.day span{font-size:12.5px;opacity:.85;line-height:1.3;margin-top:2px}
-.day .ticks{display:flex;gap:4px;margin-top:auto;height:34px;align-items:flex-end}
-.day .ticks u{flex:1;border-radius:3px;background:#fff;opacity:.9;height:100%}
-.day .ticks u.you{background:#FFB020;opacity:1}
-.day[aria-pressed=true]{background:#fff;color:var(--ink)}
-.day[aria-pressed=true] .ticks u{background:var(--blue)}
-.day[aria-pressed=true] .ticks u.you{background:var(--org)}
-.daypanel{background:#000;color:#fff;border-radius:16px;margin-top:10px;padding:20px 22px;min-height:186px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
-.daypanel h3{font-size:15px;font-weight:600;opacity:.7}
-.daypanel ul{margin:8px 0 0;padding:0;list-style:none;font-size:15px}
-.daypanel li{padding:4px 0 4px 18px;position:relative}
-.daypanel li::before{content:"";position:absolute;left:0;top:13px;width:8px;height:3px;border-radius:2px;background:var(--blue)}
-.daypanel .me li::before{background:#FFB020}
-.legend{display:flex;gap:18px;margin-top:14px;font-size:13.5px;opacity:.92;flex-wrap:wrap}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;background:#fff;margin-right:6px}
-.legend i.y{background:#FFB020}
+/* слайды */
+.slide{min-height:100vh;min-height:100svh;padding:clamp(92px,13vh,136px) var(--px) 92px;display:flex;flex-direction:column;justify-content:center}
+.w{background:#fff}.p{background:var(--pale)}.b{background:var(--blue);color:#fff}.n{background:var(--navy);color:#fff}.y{background:var(--yel)}
+.body{margin-top:clamp(28px,4.6vh,52px)}
+.cols{display:grid;gap:clamp(24px,3vw,52px)}.c2{grid-template-columns:1fr 1fr}.c3{grid-template-columns:repeat(3,1fr)}.c4{grid-template-columns:repeat(4,1fr)}
+.cols p{margin-top:8px;font-size:17px}
+.big{font-family:var(--disp);font-weight:800;font-size:clamp(56px,6vw,104px);line-height:.86;display:block}
 
-/* плитки фактов */
-.fact{border-radius:var(--r);padding:18px;color:#fff;display:flex;flex-direction:column;min-height:168px}
-.fact .n{font-size:40px;font-weight:800;letter-spacing:-.03em;line-height:1}
-.fact h3{font-size:15.5px;font-weight:600;margin-top:8px;line-height:1.25}
-.fact p{font-size:13.5px;opacity:.92;margin-top:auto;padding-top:10px;line-height:1.4}
-.f-red{background:var(--red)} .f-org{background:var(--org)} .f-blk{background:#000} .f-blu{background:var(--blue)} .f-grn{background:var(--grn)} .f-vio{background:var(--vio)}
+/* подробности */
+.more{margin-top:34px}
+.more>summary{display:inline-flex;align-items:center;gap:10px;cursor:pointer;list-style:none;font-weight:600;font-size:17px;border:2px solid currentColor;border-radius:var(--r);padding:9px 16px}
+.more>summary::-webkit-details-marker{display:none}
+.more>summary::after{content:"";width:8px;height:8px;border-right:2px solid;border-bottom:2px solid;transform:translateY(-2px) rotate(45deg)}
+.more[open]>summary::after{transform:translateY(2px) rotate(225deg)}
+.more .in{margin-top:18px}
+.wrap{overflow-x:auto;background:#fff;color:var(--navy);border-radius:var(--r)}
+.tbl{width:100%;min-width:760px;border-collapse:collapse;font-size:16px;line-height:1.42}
+.tbl th{text-align:left;font-weight:600;font-size:15px;color:var(--mute);padding:12px 18px;border-bottom:2px solid var(--line)}
+.tbl td{padding:13px 18px;border-bottom:1px solid var(--line);vertical-align:top}.tbl tr:last-child td{border-bottom:0}
+.tbl td.was{color:var(--mute)}.tbl td.now{font-weight:600}
+.pill{display:inline-block;padding:2px 9px;border-radius:3px;font-size:14px;font-weight:600;white-space:nowrap}
+.p-grn{background:#DDF3E5;color:#0B6935}.p-org{background:#FFF1C4;color:#6E5200}.p-red{background:#FDE4E3;color:#A81D1B}.p-blu{background:var(--pale);color:var(--blue-d)}.p-gry{background:#ECEFF6;color:var(--mute)}
 
-/* таблицы как в Notion */
-.tbl{width:100%;border-collapse:collapse;font-size:14.5px;background:#fff;border-radius:var(--r);overflow:hidden}
-.tbl th{text-align:left;font-weight:600;color:var(--mute);font-size:13px;padding:11px 16px;border-bottom:1px solid var(--line);background:#FAFBFC}
-.tbl td{padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top}
-.tbl tr:last-child td{border-bottom:0}
-.tbl tbody tr:hover td{background:#FAFBFD}
-.wrap{overflow-x:auto;border-radius:var(--r)}
-.vs td.was{background:#FFF7F7;color:#5A2B2D;width:38%}
-.vs td.now{background:#F3FBF6;color:#123D22;width:38%;font-weight:500}
-.vs tbody tr:hover td.was{background:#FFF1F1}.vs tbody tr:hover td.now{background:#EAF8F0}
-.pill{display:inline-block;padding:3px 10px;border-radius:99px;font-size:12.5px;font-weight:600;white-space:nowrap}
-.p-grn{background:var(--grn-l);color:#0E7A35} .p-org{background:var(--org-l);color:#A85A05} .p-red{background:var(--red-l);color:#B4282D} .p-blu{background:var(--blue-l);color:var(--blue-d)} .p-gry{background:#EEF0F4;color:#4A5160}
+/* было и стало */
+.vs{display:grid;grid-template-columns:minmax(120px,.55fr) 1fr 1.15fr}
+.vs>*{padding:clamp(13px,2vh,21px) 24px clamp(13px,2vh,21px) 0;border-top:1px solid var(--line);font-size:clamp(18px,1.6vw,24px);line-height:1.25}
+.vs .h{border-top:0;font-size:16px;font-weight:600;padding-top:0;color:var(--mute)}
+.vs .t{font-size:17px;color:var(--mute);line-height:1.5}.vs .o{color:var(--mute)}.vs .s{font-weight:700;color:var(--blue)}
 
-/* цикл */
-.loop{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
-.step{background:#fff;border-radius:14px;padding:14px;text-align:left;min-height:104px;border:2px solid transparent}
-.step em{font-style:normal;font-size:13px;color:var(--mute);font-weight:600}
-.step b{display:block;font-size:17px;font-weight:700;margin-top:4px}
-.step[aria-pressed=true]{background:var(--blue);color:#fff}
-.step[aria-pressed=true] em{color:#fff;opacity:.8}
-.panel{background:#fff;border-radius:var(--r);padding:22px;margin-top:10px;min-height:190px;display:grid;grid-template-columns:1.1fr 1fr;gap:26px}
-.panel h3{font-size:20px;font-weight:700}
-.panel p{margin-top:8px;color:#3A4150;font-size:15px}
-.panel ul{margin:0;padding:0;list-style:none;font-size:14.5px}
-.panel li{padding:7px 0;border-bottom:1px solid var(--line)}
-.panel li:last-child{border:0}
+/* неделя */
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.day{background:var(--blue-d);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;min-height:min(30vh,250px)}
+.day b{font-family:var(--disp);font-size:44px;font-weight:800;line-height:.9}.day span{font-size:16px;line-height:1.25;margin-top:6px}
+.day div{margin-top:auto;display:flex;flex-wrap:wrap-reverse;gap:5px;padding-top:14px}
+.day u{width:20px;height:20px;border-radius:3px;background:#fff}.day u.you{background:var(--yel);width:45px;height:45px}
+.day[aria-pressed=true]{background:#fff;color:var(--navy)}.day[aria-pressed=true] u:not(.you){background:var(--blue)}
+.dayp{display:grid;grid-template-columns:1.5fr 1fr;gap:44px;margin-top:30px;min-height:190px}
+.dayp h3{display:flex;gap:10px;align-items:center}.dayp h3::before{content:"";width:16px;height:16px;border-radius:3px;background:#fff}.dayp .me h3::before{background:var(--yel)}
+.dayp ul{margin-top:10px;font-size:18px;display:grid;gap:5px}.dayp div:first-child ul{grid-template-columns:1fr 1fr;gap:5px 30px}
+.dayp li.k{font-weight:700}
+
+/* дорожка шагов */
+.track{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px}
+.track>*{background:var(--pale);padding:14px 16px 16px;font-weight:600;font-size:18px;line-height:1.2;min-height:84px}
+.track>*:first-child{border-radius:var(--r) 0 0 var(--r)}.track>*:last-child{border-radius:0 var(--r) var(--r) 0}
+.track em{font-style:normal;font-size:15px;display:block;opacity:.72;font-weight:500;margin-bottom:3px}
+.track>[aria-pressed=true],.track>.at{background:var(--blue);color:#fff}
+.track small{display:block;font-size:14.5px;font-weight:400;line-height:1.32;margin-top:6px}
+.n .track>*{background:#22306B}.n .track>[aria-pressed=true]{background:var(--yel);color:var(--navy)}
+.pan{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(28px,5vw,90px);margin-top:34px;min-height:230px}
+.pan h3{font-family:var(--disp);font-size:clamp(36px,3.6vw,58px);font-weight:800;line-height:.95}
+.pan p{margin-top:12px;font-size:19px;max-width:56ch}
+.pan li{padding:11px 0;border-bottom:1px solid var(--line)}.n .pan li{border-color:#34437F}
 
 /* паспорт */
-.pass{display:grid;grid-template-columns:330px 1fr;gap:14px}
-.flip{perspective:1400px;height:440px}
-.flip .in{position:relative;width:100%;height:100%;transition:transform .55s;transform-style:preserve-3d}
-.flip.back .in{transform:rotateY(180deg)}
-.face{position:absolute;inset:0;border-radius:var(--r);padding:20px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column}
-.face.a{background:#000;color:#fff}
-.face.b{background:var(--blue);color:#fff;transform:rotateY(180deg)}
-.thumb{background:#1c1c1c;border-radius:12px;height:150px;display:flex;align-items:flex-end;padding:12px;font-size:13px;color:#bbb}
-.face h3{font-size:19px;font-weight:700;margin-top:14px}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.tags span{background:rgba(255,255,255,.14);padding:4px 10px;border-radius:99px;font-size:12.5px}
-.face .btn{margin-top:auto;background:#fff;color:#000;border-radius:10px;padding:10px;font-weight:600;font-size:14px}
-.face.b ol{margin:12px 0 0;padding:0;list-style:none;font-size:14px}
-.face.b li{padding:6px 0;border-bottom:1px solid rgba(255,255,255,.2);display:flex;justify-content:space-between;gap:10px}
-
-/* конвейер */
-.pipe{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
-.pipe div{background:#fff;border-radius:12px;padding:12px 12px 14px;position:relative}
-.pipe b{display:block;font-size:15px}
-.pipe span{font-size:12.5px;color:var(--mute);line-height:1.35;display:block;margin-top:4px}
-.pipe div::before{content:"";display:block;height:5px;border-radius:3px;background:var(--blue);margin-bottom:10px}
-.pipe .end::before{background:var(--grn)} .pipe .bad::before{background:var(--red)}
+.pass{display:grid;grid-template-columns:minmax(220px,272px) minmax(240px,1fr) 1.15fr;gap:clamp(24px,3.4vw,60px);align-items:start}
+.reel{position:relative;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#F7B79A}
+.reel svg{width:100%;height:100%;display:block}
+.reel mark{position:absolute;border:4px solid var(--yel);border-radius:8px;background:none;transition:left .35s,top .35s,width .35s,height .35s}
+.flds button{display:flex;justify-content:space-between;gap:14px;width:100%;padding:13px 14px;border-radius:var(--r);font-size:18px}
+.flds button b{font-weight:600}.flds button span{color:var(--mute);text-align:right}
+.flds button[aria-pressed=true]{background:var(--blue);color:#fff}.flds button[aria-pressed=true] span{color:#fff}
+.why{min-height:250px}.why h3{font-family:var(--disp);font-size:clamp(36px,3.4vw,54px);font-weight:800;line-height:.95}
+.why dt{font-size:16px;color:var(--mute);margin-top:18px}.why dd{font-size:20px;line-height:1.38}
 
 /* симулятор */
-.sim{background:#000;color:#fff;border-radius:22px;padding:26px;display:grid;grid-template-columns:1fr 1fr;gap:28px}
-.sim h3{font-size:22px;font-weight:700}
-.sim label{display:block;font-size:14px;margin-top:16px}
-.sim label b{float:right;font-weight:700}
-input[type=range]{width:100%;margin-top:8px;accent-color:var(--blue);height:22px}
-.out{background:#fff;color:var(--text);border-radius:16px;padding:22px;display:flex;flex-direction:column;min-height:330px}
-.out .pill{align-self:flex-start}
-.out .v{font-size:32px;font-weight:800;letter-spacing:-.02em;line-height:1.05}
-.out .why{font-size:15px;color:#3A4150;margin-top:10px}
-.out .act{margin-top:auto;padding:14px;border-radius:12px;font-size:14.5px;font-weight:500}
-.out dl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}
-.out dt{font-size:12.5px;color:var(--mute)} .out dd{margin:0;font-size:20px;font-weight:700}
-.presets{display:flex;gap:6px;flex-wrap:wrap;margin-top:18px}
-.presets button{background:rgba(255,255,255,.14);color:#fff;border-radius:99px;padding:7px 13px;font-size:13.5px}
-.presets button:hover{background:rgba(255,255,255,.24)}
+.sim{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(28px,5vw,84px);margin-top:30px}
+.sim label,.calc label{display:block;font-size:17px;font-weight:600;margin-top:13px}.sim label b,.calc label b{float:right;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:26px;margin:4px 0 0;accent-color:var(--blue);display:block}
+.pre{display:flex;gap:6px;flex-wrap:wrap}.pre button{padding:9px 14px;border-radius:var(--r);background:var(--pale);font-size:16px;font-weight:600}
+.pre button:hover{background:#D7E1FF}
+.ver{border-radius:var(--r);padding:30px 32px;color:#fff;background:var(--blue);transition:background .3s;display:flex;flex-direction:column;min-height:370px}
+.ver .v{font-family:var(--disp);font-size:clamp(52px,5.6vw,92px);font-weight:800;line-height:.86;margin-top:8px}
+.ver p{font-size:19px;margin-top:14px}.ver dl{display:flex;gap:44px;margin-top:22px}.ver dt{font-size:15.5px}.ver dd{font-family:var(--disp);font-size:42px;font-weight:800;line-height:1}
+.ver .act{margin-top:auto;padding-top:18px;border-top:1px solid color-mix(in srgb,currentColor 35%,transparent);font-size:17.5px;font-weight:600}
 
-/* калькулятор адсетов */
-.calc{background:var(--blue);color:#fff;border-radius:22px;padding:26px;display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:center}
-.calc h3{font-size:22px;font-weight:700}
-.calc input[type=range]{accent-color:#fff}
-.seg{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
-.seg button{background:rgba(255,255,255,.16);color:#fff;border-radius:10px;padding:9px 13px;font-size:14px;font-weight:500}
-.seg button[aria-pressed=true]{background:#fff;color:var(--blue-d);font-weight:700}
-.big{font-size:96px;font-weight:800;letter-spacing:-.04em;line-height:.9}
-.bars{display:flex;gap:5px;height:54px;margin-top:16px;align-items:flex-end}
-.bars u{flex:1;max-width:26px;border-radius:4px;background:rgba(255,255,255,.25);height:100%}
-.bars u.on{background:#fff}
+/* кампании и калькулятор */
+.camp{display:grid;grid-template-columns:7fr 2.4fr 2.4fr;gap:6px}
+.camp div{padding:20px 22px;border-radius:var(--r);min-height:170px}.camp p{font-size:16.5px;line-height:1.38;margin-top:6px;max-width:46ch}
+.camp h3{font-family:var(--disp);font-size:44px;font-weight:800;line-height:.95}
+.calc{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(28px,5vw,84px);margin-top:44px;align-items:center}
+.calc input{accent-color:var(--yel)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.seg button{padding:10px 15px;border-radius:var(--r);background:var(--blue-d);font-weight:600;font-size:17px}.seg button[aria-pressed=true]{background:#fff;color:var(--blue-d)}
+.cnt{display:flex;gap:26px;align-items:center}.cnt .big{font-size:clamp(110px,13vw,210px);min-width:1.05em}
+.bars{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;margin-top:18px}.bars u{aspect-ratio:1;border-radius:3px;background:var(--blue-d)}.bars u.on{background:#fff}
+
+/* рычаги */
+.lev{display:grid;grid-template-columns:minmax(200px,.8fr) 1.5fr minmax(220px,1fr);gap:0 34px}
+.lev>*{padding:15px 0;border-top:1px solid var(--line);font-size:17px;line-height:1.35}
+.lev b{font-size:20px;display:block;line-height:1.2}.lev small{font-size:16px;color:var(--mute)}
+.lev .m{display:flex;align-items:center;gap:14px;font-family:var(--disp);font-size:40px;font-weight:800;line-height:1}
+.lev .m i{height:40px;background:var(--red);border-radius:3px;flex:none}
+
+/* 12 улучшений */
+.fil{display:flex;gap:6px;flex-wrap:wrap;margin-top:26px}.fil button{padding:9px 16px;border-radius:var(--r);background:#fff;font-weight:600;font-size:17px}.fil button[aria-pressed=true]{background:var(--navy);color:#fff}
+.ide{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(24px,3.6vw,64px);margin-top:22px;align-items:start}
+.il button{display:grid;grid-template-columns:118px 1fr;gap:16px;align-items:center;width:100%;padding:7px 14px;border-radius:var(--r)}
+.il button[hidden]{display:none}
+.il button i{font-style:normal;font-family:var(--disp);font-weight:800;font-size:36px;line-height:1;color:var(--blue);white-space:nowrap}
+.il button b{font-size:18.5px;font-weight:600;line-height:1.2}
+.il button[aria-pressed=true]{background:var(--blue);color:#fff}.il button[aria-pressed=true] i{color:#fff}
+.ip{background:#fff;border-radius:var(--r);padding:32px;position:sticky;top:92px;min-height:530px}
+.ip h3{font-family:var(--disp);font-size:clamp(38px,3.6vw,58px);font-weight:800;line-height:.92}
+.ip .f{font-size:20px;line-height:1.4;margin-top:14px}.ip h4{font-size:16px;font-weight:600;color:var(--mute);margin-top:20px}.ip p{margin-top:3px}
 
 /* права */
-.rights{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.rights .col{border-radius:var(--r);padding:20px;color:#fff}
-.rights h3{font-size:19px;font-weight:700}
-.rights p{font-size:13.5px;opacity:.9;margin-top:4px}
-.rights ul{margin:14px 0 0;padding:0;list-style:none;font-size:14.5px}
-.rights li{padding:8px 0;border-top:1px solid rgba(255,255,255,.25)}
-.fuse{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.fuse div{background:#fff;border-radius:14px;padding:16px}
-.fuse b{font-size:26px;font-weight:800;display:block;letter-spacing:-.02em}
-.fuse span{font-size:13.5px;color:#3A4150;display:block;margin-top:4px;line-height:1.4}
+.rts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.rts>div{border-radius:var(--r);padding:26px 26px 22px}.rts h3{font-family:var(--disp);font-size:clamp(38px,3.6vw,58px);font-weight:800;line-height:.92}
+.rts p{font-size:16.5px;margin:6px 0 14px}.rts li{padding:9px 0;border-top:1px solid color-mix(in srgb,currentColor 28%,transparent);font-size:17px;line-height:1.3}
+.fuse{margin-top:38px}.fuse span{display:block;margin-top:8px;font-size:17px;line-height:1.35;max-width:26ch}
 
 /* отчёт */
-.tg{background:#fff;border-radius:22px;padding:20px;display:grid;grid-template-columns:400px 1fr;gap:26px;align-items:start}
-.bubble{background:#E8EDFF;border-radius:18px 18px 18px 4px;padding:16px 18px;font-size:14.5px;line-height:1.5}
-.bubble b{font-weight:700}
-.bubble .row{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
-.bubble hr{border:0;border-top:1px solid #C9D3F7;margin:10px 0}
-.kbd{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
-.kbd span{background:#F2F4F7;border-radius:10px;text-align:center;padding:9px;font-size:13.5px;font-weight:600;color:var(--blue-d)}
+.rep{display:grid;grid-template-columns:1.5fr minmax(300px,400px);gap:clamp(28px,4vw,72px);align-items:start}
+.kpi{display:grid;grid-template-columns:1.25fr .8fr 1fr}
+.kpi>*{padding:13px 16px 13px 0;border-top:1px solid var(--line);line-height:1.25}.kpi .h{border:0;font-size:16px;color:var(--mute);font-weight:600;padding-top:0}
+.kpi b{font-size:19px;font-weight:600;display:block}.kpi small{font-size:15px;color:var(--mute)}
+.kpi .a,.kpi .g{font-family:var(--disp);font-size:36px;font-weight:800;line-height:1}.kpi .a{color:var(--mute)}.kpi .g{color:var(--blue)}
+.ph{background:var(--pale);border-radius:22px;padding:18px}
+.bub{background:#fff;border-radius:16px 16px 16px 3px;padding:16px 18px;font-size:16.5px;line-height:1.45}
+.bub div{display:flex;justify-content:space-between;gap:12px}.bub hr{border:0;border-top:1px solid var(--line);margin:11px 0}
+.kbd{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px;text-align:center;font-weight:600;font-size:16px}.kbd span{background:var(--yel);border-radius:8px;padding:11px 6px}
 
-/* этапы */
-.tabs{display:flex;gap:6px;flex-wrap:wrap}
-.tabs button{background:#fff;border-radius:12px;padding:11px 15px;font-size:14.5px;font-weight:600;color:#333A47}
-.tabs button[aria-pressed=true]{background:#000;color:#fff}
-.stage{background:#fff;border-radius:var(--r);padding:24px;margin-top:10px;min-height:290px;display:grid;grid-template-columns:1.2fr 1fr;gap:28px}
-.stage h3{font-size:24px;font-weight:800;letter-spacing:-.01em}
-.stage p{margin-top:8px;color:#3A4150}
-.stage ul{margin:12px 0 0;padding-left:18px;font-size:15px}
-.stage li{margin:5px 0}
-.gate{background:var(--bg);border-radius:14px;padding:16px;font-size:14.5px}
-.gate b{display:block;font-size:13px;color:var(--mute);font-weight:600;margin-bottom:4px}
-.gate+.gate{margin-top:8px}
+.start{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,96px)}
+.start ol li{display:grid;grid-template-columns:62px 1fr;padding:20px 0;border-top:1px solid #5C7BF0}.start ol .big{font-size:76px;color:#fff}
+.start li h3{font-size:25px}.start li p{margin-top:4px}.start ul li{padding:13px 0;border-top:1px solid #5C7BF0}.start ul p{font-size:16.5px;margin-top:2px}
+.start>div>h3{font-size:19px;margin-bottom:14px;font-weight:600}
+.done{display:flex;flex-wrap:wrap;gap:8px;margin-top:34px;font-size:16.5px;align-items:center}.done li{background:var(--grn);color:#fff;border-radius:3px;padding:6px 12px;font-weight:600}
+.gate{font-size:18px}.gate b{display:block;font-size:16px;font-weight:600;opacity:.78;margin-bottom:2px}.gate+.gate{margin-top:20px}
+.asks{display:grid;grid-template-columns:repeat(3,1fr);gap:34px 44px}.asks li{border-top:4px solid var(--navy);padding-top:14px}.asks h3{font-family:var(--disp);font-size:38px;font-weight:800;line-height:.95}.asks p{margin-top:10px;font-size:18px}
 
-.ask{border-radius:var(--r);padding:18px;color:#fff}
-.ask h3{font-size:16.5px;font-weight:700;line-height:1.25}
-.ask p{font-size:14px;opacity:.93;margin-top:8px}
-.note{font-size:13.5px;color:var(--mute);margin-top:12px;max-width:80ch}
-
-@media (max-width:1100px){
-  .g4{grid-template-columns:repeat(2,1fr)} .loop,.pipe{grid-template-columns:repeat(3,1fr)} .fuse{grid-template-columns:repeat(2,1fr)}
-  .tg{grid-template-columns:1fr}
+@media(max-width:1100px){
+  .pass{grid-template-columns:260px 1fr}.why{grid-column:1/-1;min-height:0}
+  .track{grid-auto-flow:row;grid-template-columns:repeat(3,1fr)}.track>*{border-radius:0!important}
+  .rep{grid-template-columns:1fr}.ph{max-width:420px}.c4{grid-template-columns:1fr 1fr}
 }
-@media (max-width:860px){
-  :root{--nav:0px}
-  .nav{inset:auto 0 0 0;width:auto;flex-direction:row;padding:8px;border-right:0;border-top:1px solid var(--line);overflow-x:auto}
-  .nav .brand,.nav .foot{display:none}
-  .nav a{white-space:nowrap;font-size:13.5px;padding:8px 10px}
-  main{padding:14px 14px 96px}
-  .hero{padding:24px 20px;border-radius:20px}
-  .week{grid-template-columns:repeat(7,minmax(92px,1fr));overflow-x:auto;padding-bottom:4px}
-  .g2,.g3,.g4,.rights,.pass,.sim,.calc,.panel,.stage,.daypanel{grid-template-columns:1fr}
-  .loop,.pipe{grid-template-columns:repeat(2,1fr)}
-  h2{font-size:27px} .big{font-size:72px} section{margin-top:46px}
-  .flip{height:430px}
+@media(max-width:820px){
+  body{font-size:17px}.slide{padding-top:84px;justify-content:flex-start}
+  .bar{padding:10px var(--px) 8px}.bar strong{display:none}.chs{gap:5px}.chs a{font-size:12.5px}.chs a i{margin-bottom:4px}
+  .say{width:auto;right:var(--px);justify-content:flex-start;padding-top:74px;bottom:auto}.say h1{font-size:clamp(50px,15.5vw,76px)}.say h2{font-size:clamp(42px,12.6vw,64px)}
+  .say .lead{font-size:16.5px;margin-top:12px;line-height:1.38}.say .src{display:none}.key{margin-top:14px;font-size:14.5px;gap:6px 14px}
+  .hd{grid-template-columns:1fr}.hd .lead{margin:0}
+  .c2,.c3,.c4,.dayp,.pan,.sim,.calc,.ide,.rts,.start,.asks,.camp{grid-template-columns:1fr}
+  .c4.fuse{grid-template-columns:1fr 1fr}
+  .vs{grid-template-columns:1fr 1fr}.vs .t{grid-column:1/-1;padding-bottom:0}.vs .o,.vs .s{border-top:0;padding-top:4px;font-size:18px}.vs .h:first-child{display:none}
+  .week{grid-template-columns:repeat(7,1fr);gap:4px}.day{padding:10px 6px;min-height:150px;align-items:center}.day b{font-size:30px}.day span{display:none}.day u{width:13px;height:13px}.day u.you{width:30px;height:30px}.day div{justify-content:center}
+  .dayp{gap:24px}.dayp div:first-child ul{grid-template-columns:1fr}
+  .track{grid-template-columns:1fr 1fr}.track>*{min-height:0;font-size:17px}
+  .pan{min-height:360px;align-content:start}
+  .pass{grid-template-columns:1fr}.reel{width:min(230px,64vw)}
+  .ver{padding:24px;min-height:360px}.camp div{min-height:0}
+  .lev{grid-template-columns:1fr}.lev>*+*{border-top:0;padding-top:0}.lev>*:nth-child(3n+1){border-top:1px solid var(--line);padding:16px 0 8px}.lev>*{padding:0 0 10px}
+  .il button{grid-template-columns:92px 1fr;padding:11px 10px}.il button i{font-size:29px}.il button b{font-size:17.5px}
+  .ip{position:static;min-height:0;padding:22px}.il .ip{margin:4px 0 10px}
+  .kpi{grid-template-columns:1fr 1fr}.kpi>div:nth-child(3n+1){grid-column:1/-1;padding-bottom:0}.kpi .a,.kpi .g{border-top:0;font-size:29px;padding-top:6px}.kpi .h:first-child{display:none}
+  .ctl{position:fixed;right:12px;bottom:12px;margin:0;background:var(--navy);color:#fff}.ctl button{width:46px;height:46px}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.flip .in{transition:none}}
-#biz .sub{font-size:20px;font-weight:700;margin:30px 0 12px;color:inherit}
-.ifil{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 12px}
-.ifil button{background:#fff;color:#333A47;border-radius:10px;padding:9px 15px;font-size:14.5px;font-weight:500}
-.ifil button[aria-pressed=true]{background:var(--blue);color:#fff}
-.ideas{background:#fff;border-radius:var(--r);overflow:hidden}
-.idea{border-bottom:1px solid var(--line)} .idea:last-child{border-bottom:0} .idea[hidden]{display:none}
-.idea summary{display:grid;grid-template-columns:96px minmax(0,1fr) minmax(0,1.5fr) 14px;gap:16px;align-items:start;padding:15px 18px;cursor:pointer;list-style:none}
-.idea summary::-webkit-details-marker{display:none}
-.idea summary:hover,.idea[open] summary{background:#FAFBFD}
-.idea summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);margin-top:5px}
-.idea[open] summary::after{transform:rotate(225deg);margin-top:9px}
-.idea .pill{justify-self:start} .idea b{font-size:16px;line-height:1.3} .if{font-size:14px;color:#3A4150;line-height:1.45}
-.ib{display:grid;grid-template-columns:1.4fr 1fr 1.2fr;gap:20px;padding:4px 18px 20px;background:#FAFBFD}
-#biz .ib h4{font-size:13.5px;font-weight:600;color:var(--mute);margin:0} #biz .ib p{font-size:14.5px;margin:4px 0 0;line-height:1.5}
-@media(max-width:860px){.idea summary{grid-template-columns:minmax(0,1fr) 14px;gap:8px 12px}.idea summary .pill{grid-column:1}.idea b,.if{grid-column:1}.idea summary::after{grid-column:2;grid-row:1}.ib{grid-template-columns:1fr;gap:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media print{.bar,.ctl{display:none}}
 </style>
 </head>
 <body>
 
-<nav class="nav" id="nav" aria-label="Разделы">
-  <div class="brand">AI-таргетолог 2.0<small>Ilm Markazi, проект от 18.12.2026</small></div>
-  <a href="#top"><i></i>Неделя без вас</a>
-  <a href="#now"><i></i>Где мы сейчас</a>
-  <a href="#diff"><i></i>Было и стало</a>
-  <a href="#meta"><i></i>Что изменилось в Meta</a>
-  <a href="#loop"><i></i>Суточный цикл</a>
-  <a href="#pass"><i></i>Паспорт креатива</a>
-  <a href="#test"><i></i>Тест креатива</a>
-  <a href="#struct"><i></i>Структура кабинета</a>
-  <a href="#leads"><i></i>Качество лидов</a>
-  <a href="#biz"><i></i>Маркетинг и продажи</a>
-  <a href="#rights"><i></i>Права и предохранители</a>
-  <a href="#metrics"><i></i>Как это оцифровано</a>
-  <a href="#learn"><i></i>Самообучение</a>
-  <a href="#road"><i></i>Этапы внедрения</a>
-  <a href="#ask"><i></i>Решения за вами</a>
-  <div class="foot">Это проект. Уже сделано: API v27, этапы сделок без отправки в Meta, привязка оплат по номеру телефона.</div>
-</nav>
+<header class="bar" id="bar">
+  <strong>AI-таргетолог 2.0</strong>
+  <nav class="chs" id="chs" aria-label="Главы">
+    <a href="#s0" data-c="0"><i><u></u></i>Где теряем</a>
+    <a href="#diff" data-c="1"><i><u></u></i>Агент</a>
+    <a href="#biz" data-c="2"><i><u></u></i>Продажи</a>
+    <a href="#rights" data-c="3"><i><u></u></i>Контроль</a>
+    <a href="#road" data-c="4"><i><u></u></i>План</a>
+  </nav>
+  <div class="ctl"><button id="prev" aria-label="Назад"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span id="num"></span><button id="next" aria-label="Дальше"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+</header>
 
 <main>
-
-<section id="top">
-  <div class="hero">
-    <h1>Неделя без вас. Кабинет работает сам.</h1>
-    <p class="lead">Агент каждый день собирает данные, судит креативы по цене оплаты, двигает бюджет в разрешённых пределах и проверяет, сработало ли. Вам приходит одно сообщение в воскресенье.</p>
-    <div class="week" id="week" role="group" aria-label="Дни недели"></div>
-    <div class="daypanel" id="daypanel" aria-live="polite"></div>
-    <div class="legend"><span><i></i>действие агента</span><span><i class="y"></i>ваше участие</span><span>Нажмите на день, чтобы увидеть, что в нём происходит</span></div>
+<section class="story" id="story" aria-label="Где теряются заявки">
+  <div class="stage" id="stg">
+    <canvas id="cv" aria-hidden="true"></canvas>
+    <div class="say on">
+      <h1>Неделя без&nbsp;вас.<br>Кабинет работает сам.</h1>
+      <p class="lead">Агент каждый день разбирает заявки, судит ролики по цене оплаты и двигает бюджет в разрешённых пределах.</p>
+      <div class="key"><span><i style="background:#fff"></i>заявки за неделю</span><span><i style="background:var(--yel)"></i>ваше участие: одно сообщение</span></div>
+    </div>
+    <div class="say">
+      <h2>Из 1 000 заявок 600 невозможно продать</h2>
+      <p class="lead">Не берут трубку, оставили неверный номер, форму заполнил ребёнок. Сейчас реклама ищет тех, кто легко заполняет форму.</p>
+      <div class="key"><span><i style="background:var(--blue)"></i>можно продать</span><span><i style="background:var(--red)"></i>нельзя</span></div>
+      <p class="src">Аудит кабинета, 22.05—21.08.2026.</p>
+    </div>
+    <div class="say">
+      <h2>Заплатит 31 человек</h2>
+      <p class="lead">Заявка у всех адсетов стоит почти одинаково, $0,94. А цена оплаты отличается в 7,7 раза. Поэтому новый агент судит ролик по оплатам.</p>
+      <div class="key"><span><i style="background:var(--grn)"></i>оплата</span><span><i style="background:#C6D2F7"></i>остальные заявки</span></div>
+      <p class="src">Аудит кабинета, 22.05—21.08.2026. Конверсия в оплату 3,07%.</p>
+    </div>
+    <div class="say">
+      <h2>Почти половина продаж не видна рекламе</h2>
+      <p class="lead">Из 381 продажи за месяц только 202 несут метку ролика. Ещё 38 мы уже научились находить по номеру телефона.</p>
+      <div class="key"><span><i style="background:var(--blue)"></i>есть метка</span><span><i style="background:var(--grn)"></i>нашли по номеру</span><span><i style="background:#C6D2F7"></i>источник неизвестен</span></div>
+      <p class="src">Кабинет и amoCRM, 18.11—18.12.2026.</p>
+    </div>
+    <div class="say">
+      <h2>Из-за цены отказываются 14 из 1 000</h2>
+      <p class="lead">Главные потери: не дозвонились и неверный номер. Каждый четвёртый сказал «потом» или пропал, этих людей можно вернуть. Скидка эти потери не вернёт.</p>
+      <div class="key"><span><i style="background:var(--red)"></i>нет контакта</span><span><i style="background:var(--blue)"></i>можно вернуть</span><span><i style="background:var(--navy)"></i>предложение и цена</span></div>
+      <p class="src">Причины отказа в amoCRM на 1 000 отказов, заявки с 13.10 по 12.12.2026.</p>
+    </div>
+    <div class="say">
+      <h2>17% заявок приносят 44% оплат</h2>
+      <p class="lead">Это люди, которым уже доступна рассрочка. Они покупают в 3,7% случаев, остальные в 1%. Им нужно звонить первыми.</p>
+      <div class="key"><span><i style="background:var(--grn)"></i>оплата</span><span><i style="background:var(--blue)"></i>рассрочка доступна</span><span><i style="background:#C6D2F7"></i>остальные</span></div>
+      <p class="src">На 1 000 заявок. amoCRM, 19 109 заявок и 279 оплат, 13.10—12.12.2026. За этот период конверсия ниже, чем в аудите: 1,46%.</p>
+    </div>
   </div>
+  <div id="spacers"></div>
 </section>
 
-<section id="now">
-  <h2>Где мы сейчас</h2>
-  <p class="lead">Сегодня агент умеет отчитываться, но не умеет действовать. Все изменения в кабинете делаются вручную, разовыми скриптами по вашей просьбе.</p>
-  <div class="grid g4 mt">
-    <div class="fact f-red"><div class="n">202 из 381</div><h3>продажа за 30 дней несёт метку объявления</h3><p>Ещё 38 можно привязать к ролику по номеру телефона. У остальных заявки из Facebook с этим номером не нашлось.</p></div>
-    <div class="fact f-org"><div class="n">61</div><h3>разовый скрипт запуска, паузы и бюджета</h3><p>Каждое действие в кабинете за 8 месяцев написано вручную под один случай.</p></div>
-    <div class="fact f-blk"><div class="n">60%</div><h3>лидов невозможно продать</h3><p>Недозвон, неверный и тестовый номер, дети. Все адсеты оптимизируются на заполнение формы.</p></div>
-    <div class="fact f-blu"><div class="n">21.01</div><h3>Meta удаляет версию API, на которой написан код</h3><p>В проекте 313 обращений к версиям v19 и v21. Сейчас Meta молча отвечает версией v25.</p></div>
+<section class="slide w" id="diff" data-ch="1">
+  <h2>Что изменится в новой версии</h2>
+  <div class="body vs">
+    <div class="h"></div><div class="h">Сейчас</div><div class="h">Версия 2</div>
+    <div class="t">Кто решает</div><div class="o">Вы просите, под просьбу пишется разовый скрипт. Их уже 61</div><div class="s">Агент сам сверяет кабинет с правилами раз в сутки</div>
+    <div class="t">Как судим ролик</div><div class="o">По цене заявки</div><div class="s">По цене оплаты и доле мусора</div>
+    <div class="t">Когда выключаем</div><div class="o">Каждый раз решаем заново</div><div class="s">По порогам, заданным до запуска</div>
+    <div class="t">Помогло ли</div><div class="o">Никто не проверяет</div><div class="s">Проверка через 3 и 7 дней, с откатом</div>
+    <div class="t">Ваше время</div><div class="o">Просьбы почти каждый день</div><div class="s">Одно сообщение в неделю</div>
   </div>
-  <div class="grid g3 mt">
-    <div class="card"><h3>Статусы сделок не уходят в Meta по расписанию</h3><p>Скрипт передачи написан, но запускается только руками. Без ежедневной передачи оптимизация на качество недоступна.</p></div>
-    <div class="card"><h3>У креативов нет паспорта</h3><p>Нигде не записано, чьё лицо в ролике, к какой акции он привязан и прошёл ли тест. Это помнит только человек.</p></div>
-    <div class="card"><h3>Тест не имеет правил выхода</h3><p>Семь адсетов по одному ролику, двое в обучении. Когда и по какому числу выключать, решается каждый раз заново.</p></div>
-  </div>
-  <p class="note">Цифры сняты из кабинета и amoCRM 18.12.2026 за 18.11—18.12. За эти 30 дней: расход $10 286, 381 продажа, смешанная цена оплаты $27.</p>
-</section>
-
-<section id="diff">
-  <h2>Было и стало</h2>
-  <p class="lead">Те же задачи в старой версии агента и в новой.</p>
-  <div class="wrap mt">
-  <table class="tbl vs">
+  <details class="more"><summary>Все 13 отличий</summary><div class="in wrap"><table class="tbl">
     <thead><tr><th>Задача</th><th>Версия 1, сейчас</th><th>Версия 2</th></tr></thead>
     <tbody>
       <tr><td><b>Кто решает</b></td><td class="was">Вы пишете просьбу, под неё пишется разовый скрипт. Таких скриптов 61</td><td class="now">Агент раз в сутки сам сверяет кабинет с правилами</td></tr>
@@ -300,333 +292,204 @@ input[type=range]{width:100%;margin-top:8px;accent-color:var(--blue);height:22px
       <tr><td><b>Свежесть данных</b></td><td class="was">Не проверяется. Копия сделок на компьютере обрывалась на 29.11, и отчёт по ней был неверным</td><td class="now">Если данные старше суток, агент ничего не меняет и пишет вам</td></tr>
       <tr><td><b>Связь с Meta</b></td><td class="was">Статусы сделок уходят, только когда скрипт запустят руками</td><td class="now">Каждый день по расписанию</td></tr>
       <tr><td><b>Проверка результата</b></td><td class="was">Никто не возвращается к решению</td><td class="now">Через 3 и 7 дней, с предложением отката</td></tr>
-      <tr><td><b>Аварии</b></td><td class="was">Следит только за списаниями</td><td class="now">Шесть видов: списание, отклонение, остановка лидов, потеря лида, скачок цены, нет данных CRM</td></tr>
+      <tr><td><b>Аварии</b></td><td class="was">Следит только за списаниями</td><td class="now">Шесть видов: списание, отклонение, остановка заявок, потеря лида, скачок цены, нет данных CRM</td></tr>
       <tr><td><b>Версия API</b></td><td class="was">Записана в 313 местах, старая удаляется 21.01</td><td class="now">Одно место, предупреждение за 60 дней</td></tr>
       <tr><td><b>Ваше время</b></td><td class="was">Просьбы почти каждый день</td><td class="now">Одно сообщение в неделю</td></tr>
     </tbody>
-  </table>
-  </div>
-  <p class="note">Столбец «Версия 2» описывает проект. Он станет фактом по мере прохождения этапов.</p>
+  </table></div><p class="src">Столбец «Версия 2» описывает проект. Он станет фактом по мере прохождения этапов. Переход на API v27 и поиск оплат по номеру уже сделаны.</p></details>
 </section>
 
-<section id="meta">
-  <h2>Что изменилось в Meta</h2>
-  <p class="lead">Официального плана Meta на 2027 год нет. Платные гайды «Таргет 2027» пересказывают то, что Meta уже опубликовала сама. Ниже то, что подтверждено её инженерным блогом и документацией.</p>
-  <div class="grid g4 mt">
-    <div class="card"><h3>Andromeda</h3><p>Отбирает из десятков миллионов объявлений несколько тысяч кандидатов для каждого человека.</p></div>
-    <div class="card"><h3>Lattice</h3><p>Одна модель ранжирования вместо сотен. Учитывает действия, которые случились позже клика.</p></div>
-    <div class="card"><h3>Sequence learning</h3><p>Смотрит на последовательность событий человека, а не на усреднённые признаки.</p></div>
-    <div class="card"><h3>GEM</h3><p>Большая базовая модель рекламы. Передаёт знания остальным моделям.</p></div>
+<section class="slide b" id="week" data-ch="1">
+  <h2>Семь дней агента</h2>
+  <div class="body week" id="days" role="group" aria-label="Дни недели"></div>
+  <div class="dayp" id="dayp" aria-live="polite"></div>
+</section>
+
+<section class="slide w" id="loop" data-ch="1">
+  <div class="hd"><h2>Каждые сутки шесть шагов</h2><p class="lead">Каждый шаг остаётся в журнале. Любое действие можно объяснить и откатить.</p></div>
+  <div class="body track" id="loopB" role="group" aria-label="Шаги цикла"></div>
+  <div class="pan" id="loopP" aria-live="polite"></div>
+</section>
+
+<section class="slide p" id="pass" data-ch="1">
+  <div class="hd"><h2>Агент сам смотрит ролик</h2><p class="lead">И заполняет паспорт. Нажмите на поле, чтобы увидеть, где он это нашёл.</p></div>
+  <div class="body pass">
+    <div class="reel" aria-hidden="true">
+      <svg viewBox="0 0 270 480" preserveAspectRatio="xMidYMid slice"><rect width="270" height="480" fill="#8FA9F7"/><rect x="0" y="300" width="270" height="180" fill="#6C8BF0"/><path d="M30 480c0-92 40-140 105-140s105 48 105 140z" fill="#101C4D"/><path d="M112 300h46v52c0 14-46 14-46 0z" fill="#D99571"/><rect x="88" y="186" width="94" height="130" rx="44" fill="#EDB08E"/><path d="M84 236c-6-58 22-76 54-76s56 20 48 76c-8-26-18-34-50-34s-44 8-52 34z" fill="#2A1C18"/><path d="M96 282c8 42 70 42 78 0 4 34-10 48-39 48s-43-14-39-48z" fill="#2A1C18"/><rect x="106" y="246" width="12" height="7" rx="3.500" fill="#101C4D"/><rect x="152" y="246" width="12" height="7" rx="3.500" fill="#101C4D"/><g fill="#fff"><rect x="14" y="14" width="78" height="4" rx="1"/><rect x="96" y="14" width="78" height="4" rx="1" opacity=".5"/><rect x="178" y="14" width="78" height="4" rx="1" opacity=".5"/></g><rect x="14" y="32" width="82" height="24" rx="3" fill="#fff"/><text x="55" y="49" font-family="Sofia Sans" font-size="13" font-weight="700" fill="#2450E6" text-anchor="middle">Ilm Markazi</text><g transform="rotate(5 212 92)"><rect x="170" y="70" width="84" height="44" rx="3" fill="#FFC928"/><text x="212" y="98" font-family="Sofia Sans Extra Condensed" font-size="22" font-weight="800" fill="#101C4D" text-anchor="middle">25.12 gacha</text></g><rect x="22" y="374" width="226" height="54" rx="3" fill="#fff"/><text x="135" y="397" font-family="Sofia Sans" font-size="17" font-weight="700" fill="#101C4D" text-anchor="middle">30 kunda ish uchun</text><text x="135" y="417" font-family="Sofia Sans" font-size="17" font-weight="700" fill="#101C4D" text-anchor="middle">ruscha gaplashaman?</text><rect x="22" y="446" width="226" height="5" rx="1" fill="#fff" opacity=".4"/><rect x="22" y="446" width="70" height="5" rx="1" fill="#fff"/></svg>
+      <mark id="mk"></mark>
+    </div>
+    <div class="flds" id="flds" role="group" aria-label="Поля паспорта"></div>
+    <div class="why" id="why" aria-live="polite"></div>
   </div>
-  <div class="wrap mt">
-  <table class="tbl">
+  <details class="more"><summary>Жизнь одного ролика по дням</summary><div class="in track">
+    <div style="background:#fff"><em>16.12</em>Загружен, теги проставлены</div><div style="background:#fff"><em>16.12</em>Тест запущен, $30 в день</div><div style="background:#fff"><em>18.12</em>48 часов: мусор 41%</div><div style="background:#fff"><em>23.12</em>Итог по цене оплаты</div><div style="background:#fff"><em>25.12</em>Акция кончается, автопауза</div></div>
+    <p class="src">Пример. Если агент не уверен в теге, он ставит пометку «проверить» и не запускает ролик без вас. Так закрывается случай 12.12, когда в кабинет ушли ролики другого проекта.</p></details>
+</section>
+
+<section class="slide w" id="test" data-ch="1">
+  <div class="hd"><h2>Проверьте вердикт сами</h2><p class="lead">Правила выхода известны до запуска. Выберите случай или подвигайте цифры.</p></div>
+  <div class="body track" id="pipe">
+    <div>Новый<small>Паспорт заполнен, ждёт места</small></div><div>В тесте<small>Стоп на $107 без единой заявки</small></div><div>Проверка качества<small>48 часов и 100 заявок</small></div><div>Итог<small>7 дней или $215</small></div><div>Победитель<small>Перенос в боевую с лайками</small></div><div>Выключен<small>Причина записана в паспорт</small></div>
+  </div>
+  <div class="sim">
+    <div>
+      <div class="pre"><button data-p="230,7,240,44,6">Победитель</button><button data-p="150,3,160,72,0">Много мусора</button><button data-p="110,2,0,50,0">Нет заявок</button><button data-p="220,7,230,58,0">Нет оплат</button><button data-p="60,1,55,40,0">Рано судить</button></div>
+      <label>Потрачено <b id="oSpend"></b><input type="range" id="iSpend" min="0" max="400" step="5" value="230"></label>
+      <label>Дней в тесте <b id="oDays"></b><input type="range" id="iDays" min="0" max="14" value="7"></label>
+      <label>Заявок <b id="oLeads"></b><input type="range" id="iLeads" min="0" max="500" step="5" value="240"></label>
+      <label>Доля мусора <b id="oJunk"></b><input type="range" id="iJunk" min="20" max="90" value="44"></label>
+      <label>Оплат с меткой <b id="oSales"></b><input type="range" id="iSales" min="0" max="10" value="6"></label>
+    </div>
+    <div class="ver" id="ver" aria-live="polite"><span id="vPill"></span><div class="v" id="vTitle"></div><p id="vWhy"></p><dl><div><dt>Цена заявки</dt><dd id="vCpl"></dd></div><div><dt>Цена оплаты</dt><dd id="vCps"></dd></div></dl><div class="act" id="vAct"></div></div>
+  </div>
+  <details class="more"><summary>Другие правила теста</summary><div class="in cols c3">
+    <div><h3>Выключать ролик или адсет</h3><p>Ролик — если он провалился в нормальном адсете. Адсет — если ему не хватает результатов в неделю для выхода из обучения.</p></div>
+    <div><h3>Усталость</h3><p>Ролик устал, когда его цена результата вдвое выше собственной базы. Частота показов сама по себе не причина для паузы.</p></div>
+    <div><h3>Доля тестов</h3><p>Не больше 10% суточного расхода. Рост доли тестов с 8% до 33% в августе совпал с ростом цены оплаты с $27 до $36.</p></div></div>
+    <p class="src">Пороги $107 и $215, мусор 45% и 65%, цена оплаты $50 и $100 уже записаны в правилах агента после аудита. Порог «100 заявок» и «мусор ниже 55% для победителя» предложены в этом проекте и ждут вашего согласия.</p></details>
+</section>
+
+<section class="slide b" id="struct" data-ch="1">
+  <h2>Три кампании вместо одной</h2>
+  <div class="body camp">
+    <div style="background:#fff;color:var(--navy)"><h3>Боевая</h3><p>Около 85% расхода. Здесь только победители теста, бюджет на уровне кампании.</p></div>
+    <div style="background:var(--blue-d)"><h3>Тест</h3><p>До 10%. Одна идея — один адсет.</p></div>
+    <div style="background:var(--navy)"><h3>Акция</h3><p>Выключается сама в последний день.</p></div>
+  </div>
+  <div class="calc">
+    <div><h3>Сколько адсетов тянет бюджет</h3>
+      <label>Бюджет в день <b id="cBudOut"></b><input type="range" id="cBud" min="100" max="1000" step="10" value="400"></label>
+      <div style="margin-top:18px;font-weight:600;font-size:17px">На что оптимизируем</div>
+      <div class="seg" id="cSeg"><button data-price="1" aria-pressed="false">Заявка, $1</button><button data-price="5" aria-pressed="true">Квалифицированная, $5</button><button data-price="34" aria-pressed="false">Оплата, $34</button></div></div>
+    <div><div class="cnt"><span class="big" id="cN"></span><span id="cTxt" aria-live="polite"></span></div><div class="bars" id="cBars"></div></div>
+  </div>
+  <p class="src">Формула Meta: недельный бюджет делим на цену результата, умноженную на 50. Цена квалифицированной заявки $5 — оценка по аудиту, точное число появится после этапа «Зрение».</p>
+</section>
+
+<section class="slide w" id="leads" data-ch="1">
+  <div class="hd"><h2>Дешевле заявка не станет, но станет чище</h2><p class="lead">Цена заявки уже у нижней границы, $0,94. Красным показано, сколько заявок теряем сейчас по каждой причине.</p></div>
+  <div class="body lev" id="lev"></div>
+  <details class="more"><summary>Как это попадает в Meta</summary><div class="in cols c2">
+    <div><h3>Лестница событий</h3><p>Заявка, затем «дозвонились», затем «квалифицирован», затем «оплата». Meta требует, чтобы целевая ступень случалась у 1–40% заявок в течение 28 дней. Оплата (3,07%, половина за 2,2 дня) подходит, но оплат мало. «Квалифицирован» даёт в пять-шесть раз больше событий.</p></div>
+    <div><h3>Реклама или продажи</h3><p>Перед паузой дорогого адсета агент проверяет обработку: долю недозвона и время до первого звонка. Если заявки целевые, но не обработаны, он не трогает рекламу и сообщает руководителю продаж.</p></div></div></details>
+  <p class="src">Доля от всех заявок, аудит 22.05—21.08.2026. Группы пересекаются: последняя строка — весь мусор целиком.</p>
+</section>
+
+<section class="slide p" id="meta" data-ch="1">
+  <div class="hd"><h2>Плана Meta на 2027 год не существует</h2><p class="lead">Платные гайды пересказывают то, что Meta уже опубликовала. Для нас важны три вещи.</p></div>
+  <div class="body cols c3">
+    <div><span class="big">Ролик</span><h3 style="margin-top:14px">и есть таргетинг</h3><p>Разные лица и идеи приводят разных людей. Аудиторию держим широкой, разнообразие делаем в роликах.</p></div>
+    <div><span class="big">50</span><h3 style="margin-top:14px">результатов в неделю на адсет</h3><p>Ниже этого порога покупка дороже примерно на 28%. Поэтому лишние адсеты вредят.</p></div>
+    <div><span class="big">+44%</span><h3 style="margin-top:14px">качественных заявок</h3><p>Столько обещает Meta, если отдавать ей статусы из CRM. И каждая такая заявка дешевле на 15%.</p></div>
+  </div>
+  <details class="more"><summary>Что проверено и по каким источникам</summary><div class="in wrap"><table class="tbl">
     <thead><tr><th>Вопрос</th><th>Что говорит Meta и практика</th><th>Что делаем мы</th><th>Достоверность</th></tr></thead>
     <tbody>
       <tr><td><b>Чем таргетировать</b></td><td>Креатив и есть таргетинг: разные концепции и лица приводят разных людей</td><td>Широкая аудитория, разнообразие в роликах</td><td><span class="pill p-org">практики</span></td></tr>
       <tr><td><b>Десять вариаций одного ролика</b></td><td>Похожие объявления считаются одним креативом и делят показы между собой</td><td>Считаем концепции, а не файлы</td><td><span class="pill p-org">практики</span></td></tr>
       <tr><td><b>Один креатив в нескольких адсетах</b></td><td>При одинаковой широкой аудитории дробит данные</td><td>Не делаем. Исключение: другая форма или цель</td><td><span class="pill p-org">практики</span></td></tr>
-      <tr><td><b>Сколько адсетов держать</b></td><td>Каждому нужно около 50 результатов в неделю. Ниже порога покупка дороже примерно на 28%</td><td>Считаем по формуле, см. «Структура»</td><td><span class="pill p-grn">Meta, 21.10.2026</span></td></tr>
+      <tr><td><b>Сколько адсетов держать</b></td><td>Каждому нужно около 50 результатов в неделю. Ниже порога покупка дороже примерно на 28%</td><td>Считаем по формуле, см. «Три кампании»</td><td><span class="pill p-grn">Meta, 21.10.2026</span></td></tr>
       <tr><td><b>Правило «+20% бюджета»</b></td><td>Meta порога не называет</td><td>Оставляем как осторожный предел автомата</td><td><span class="pill p-gry">не правило Meta</span></td></tr>
       <tr><td><b>Телефон в форме</b></td><td>С ноября 2026 форма умеет подтверждать номер кодом из SMS</td><td>Тестируем против «неверный номер»</td><td><span class="pill p-grn">Meta, API v27</span></td></tr>
       <tr><td><b>Оптимизация на качество</b></td><td>Статусы из CRM плюс цель Conversion Leads: качественный лид дешевле на 15%, их больше на 44%</td><td>Переходим после этапа «Зрение»</td><td><span class="pill p-grn">Meta</span></td></tr>
       <tr><td><b>Ручной выбор плейсментов</b></td><td>В лид-адсетах постепенно отключается, замена — правила ценности</td><td>Не строим логику на плейсментах</td><td><span class="pill p-org">практики</span></td></tr>
     </tbody>
-  </table>
-  </div>
-  <p class="note">«Порог похожести 60%», «Entity ID» и «обновление Andromeda в октябре 2026» встречаются только в сторонних блогах. В правила агента они не попадают.</p>
+  </table></div>
+    <div class="cols c4" style="margin-top:28px"><div><h3>Andromeda</h3><p>Отбирает из десятков миллионов объявлений несколько тысяч кандидатов для каждого человека.</p></div>
+<div><h3>Lattice</h3><p>Одна модель ранжирования вместо сотен. Учитывает действия, которые случились позже клика.</p></div>
+<div><h3>Sequence learning</h3><p>Смотрит на последовательность событий человека, а не на усреднённые признаки.</p></div>
+<div><h3>GEM</h3><p>Большая базовая модель рекламы. Передаёт знания остальным моделям.</p></div></div>
+    <p class="src">«Порог похожести 60%», «Entity ID» и «обновление Andromeda в октябре 2026» встречаются только в сторонних блогах. В правила агента они не попадают. Источники: engineering.fb.com, ai.meta.com, developers.facebook.com, business.meta.com (гайд от 21.10.2026).</p></details>
 </section>
 
-<section id="loop">
-  <h2>Суточный цикл агента</h2>
-  <p class="lead">Раз в сутки агент проходит шесть шагов. Каждый шаг оставляет запись в журнале, поэтому любое действие можно объяснить и откатить.</p>
-  <div class="loop mt" id="loopBtns" role="group" aria-label="Шаги цикла"></div>
-  <div class="panel" id="loopPanel" aria-live="polite"></div>
+<section class="slide p" id="biz" data-ch="2" style="justify-content:flex-start">
+  <div class="hd"><h2>12 способов получить больше оплат</h2><p class="lead">Реклама приводит заявку, а деньги решаются дальше: кто позвонил, что предложил, вернулся ли к человеку.</p></div>
+  <div class="fil" id="fil" role="group" aria-label="Фильтр"></div>
+  <div class="ide"><div class="il" id="il"></div><div class="ip" id="ip" aria-live="polite"></div></div>
+  <p class="src">Цифры из amoCRM: 19 109 заявок из форм Facebook и 279 оплат, заявки с 13.10 по 12.12.2026. Звонки за две недели, 28.11—12.12, по заявкам с 9 до 20 часов. Сравнение менеджеров за 30 дней. Это связи в данных, а не доказанные причины, поэтому каждое улучшение проверяется на части заявок.</p>
 </section>
 
-<section id="pass">
-  <h2>Паспорт креатива</h2>
-  <p class="lead">Вы загружаете ролик. Агент сам смотрит его и заполняет паспорт. Стадия теста дальше меняется по данным кабинета и amoCRM, без вашего участия.</p>
-  <div class="pass mt">
-    <div class="flip" id="flip">
-      <div class="in">
-        <div class="face a">
-          <div class="thumb">IMG_2696.mp4, 0:34, вертикальное</div>
-          <h3>«Ali aka: 30 kunda gaplashaman»</h3>
-          <div class="tags"><span>лицо: Ali aka</span><span>селфи</span><span>хук: вопрос</span><span>боль: работа в России</span><span>акция до 25.12</span><span>узбекский, латиница</span><span>концепция №4</span></div>
-          <button class="btn" data-flip>Показать историю теста</button>
-        </div>
-        <div class="face b">
-          <h3>История теста</h3>
-          <ol>
-            <li><span>Загружен, теги проставлены</span><b>16.12</b></li>
-            <li><span>Тест запущен, $30 в день</span><b>16.12</b></li>
-            <li><span>48 часов: мусор 41%</span><b>18.12</b></li>
-            <li><span>Итог по цене оплаты</span><b>23.12</b></li>
-            <li><span>Акция кончается, автопауза</span><b>25.12</b></li>
-          </ol>
-          <button class="btn" data-flip>Вернуться к паспорту</button>
-        </div>
-      </div>
-    </div>
-    <div class="wrap">
-    <table class="tbl">
-      <thead><tr><th>Поле паспорта</th><th>Откуда берётся</th><th>Зачем</th></tr></thead>
-      <tbody>
-        <tr><td><b>Лицо</b></td><td>Агент распознаёт по ролику и сверяет со списком ваших спикеров</td><td>Видно, какое лицо даёт оплаты, а какое только клики</td></tr>
-        <tr><td><b>Формат и хук</b></td><td>Первые 3 секунды: селфи, экспертное, отзыв, метафора</td><td>Метафоры дают лучший CTR и худшую окупаемость — это должно быть видно сразу</td></tr>
-        <tr><td><b>Боль и оффер</b></td><td>Расшифровка речи и текст на экране</td><td>Собирает заказ на новые ролики по тому, что продаёт</td></tr>
-        <tr><td><b>Привязка к акции и срок</b></td><td>Дата и название акции в ролике или в имени файла</td><td>Ролик выключается сам в день окончания акции</td></tr>
-        <tr><td><b>Концепция</b></td><td>Сравнение с уже загруженными роликами</td><td>Вариации одной концепции не запускаются как разные тесты</td></tr>
-        <tr><td><b>Бренд</b></td><td>Логотип, название школы в речи</td><td>Чужой ролик не попадёт в кабинет Ilm Markazi</td></tr>
-        <tr><td><b>Стадия</b></td><td>Данные кабинета и amoCRM</td><td>Новый, в тесте, победитель, в бою, устал, не прошёл</td></tr>
-      </tbody>
-    </table>
-    </div>
-  </div>
-  <p class="note">Если агент не уверен в теге, он ставит его с пометкой «проверить» и не запускает ролик, пока вы не подтвердите. Так закрывается случай 12.12, когда в кабинет ушли ролики другого проекта.</p>
-</section>
-
-<section id="test">
-  <h2>Как проходит тест креатива</h2>
-  <p class="lead">Отдельная тестовая кампания, один адсет на концепцию, равный бюджет и одна форма. Пороги выхода заданы до запуска и не меняются по ходу.</p>
-  <div class="pipe mt">
-    <div><b>Новый</b><span>Паспорт заполнен, ролик ждёт места в тесте</span></div>
-    <div><b>В тесте</b><span>Стоп на $107, если нет ни одного лида</span></div>
-    <div><b>Проверка качества</b><span>48 часов и 100 лидов. Мусор выше 65% — выход</span></div>
-    <div><b>Итог</b><span>7 дней или $215. Судим по цене оплаты</span></div>
-    <div class="end"><b>Победитель</b><span>Перенос в боевую вместе с лайками и комментариями</span></div>
-    <div class="bad"><b>Устал или не прошёл</b><span>Пауза, причина записана в паспорт</span></div>
-  </div>
-
-  <div class="sim mt">
-    <div>
-      <h3>Проверьте вердикт сами</h3>
-      <p class="sub" style="color:#B9BDC7;margin-top:6px">Подвигайте цифры теста. Агент применит те же правила.</p>
-      <label>Потрачено <b id="oSpend"></b><input type="range" id="iSpend" min="0" max="400" step="5" value="180"></label>
-      <label>Дней в тесте <b id="oDays"></b><input type="range" id="iDays" min="0" max="14" step="1" value="5"></label>
-      <label>Лидов <b id="oLeads"></b><input type="range" id="iLeads" min="0" max="500" step="5" value="190"></label>
-      <label>Доля мусора <b id="oJunk"></b><input type="range" id="iJunk" min="20" max="90" step="1" value="48"></label>
-      <label>Оплат с меткой <b id="oSales"></b><input type="range" id="iSales" min="0" max="10" step="1" value="3"></label>
-      <div class="presets">
-        <button data-p="110,2,0,50,0">Нет лидов</button>
-        <button data-p="150,3,160,72,0">Много мусора</button>
-        <button data-p="230,7,240,44,6">Победитель</button>
-        <button data-p="220,7,230,58,0">Нет оплат</button>
-        <button data-p="60,1,55,40,0">Рано судить</button>
-      </div>
-    </div>
-    <div class="out" aria-live="polite">
-      <span class="pill" id="vPill"></span>
-      <div class="v" id="vTitle" style="margin-top:12px"></div>
-      <div class="why" id="vWhy"></div>
-      <dl><div><dt>Цена лида</dt><dd id="vCpl"></dd></div><div><dt>Цена оплаты</dt><dd id="vCps"></dd></div></dl>
-      <div class="act" id="vAct"></div>
-    </div>
-  </div>
-
-  <div class="grid g3 mt">
-    <div class="card"><h3>Выключать креатив или адсет</h3><p>Креатив — если он провалился в нормальном адсете. Адсет — если ему не хватает результатов в неделю для выхода из обучения.</p></div>
-    <div class="card"><h3>Усталость</h3><p>Ролик считается уставшим, когда его цена результата вдвое выше собственной базы. Частота показов сама по себе не причина для паузы.</p></div>
-    <div class="card"><h3>Доля тестов</h3><p>Не больше 10% суточного расхода. Рост доли тестов с 8% до 33% в августе совпал с ростом цены оплаты с $27 до $36.</p></div>
-  </div>
-  <p class="note">Пороги $107 и $215, мусор 45% и 65%, цена оплаты $50 и $100 уже записаны в правилах агента после аудита. Порог «100 лидов» и «мусор ниже 55% для победителя» предложены в этом проекте и ждут вашего согласия.</p>
-</section>
-
-<section id="struct">
-  <h2>Структура кабинета</h2>
-  <p class="lead">Три кампании с разными задачами вместо одной, в которой смешаны бой, тест и акция.</p>
-  <div class="grid g3 mt">
-    <div class="fact f-blu"><h3 style="font-size:20px;margin-top:0">Боевая</h3><p style="margin-top:8px;padding-top:0">Бюджет на уровне кампании. Только победители теста. Число адсетов считается по формуле ниже. Около 85% расхода.</p></div>
-    <div class="fact f-blk"><h3 style="font-size:20px;margin-top:0">Тестовая</h3><p style="margin-top:8px;padding-top:0">Бюджет на уровне адсета, один адсет на концепцию. До 10% расхода. Новые ролики заходят пачкой раз в неделю.</p></div>
-    <div class="fact f-org"><h3 style="font-size:20px;margin-top:0">Акция</h3><p style="margin-top:8px;padding-top:0">Живёт до даты окончания и выключается сама. После акции бюджет возвращается в боевую без вашей команды.</p></div>
-  </div>
-  <div class="calc mt">
-    <div>
-      <h3>Сколько адсетов тянет бюджет</h3>
-      <p style="opacity:.9;font-size:14.5px;margin-top:6px">Формула Meta: недельный бюджет делим на цену результата, умноженную на 50.</p>
-      <label style="display:block;margin-top:18px;font-size:14px">Бюджет в день <b id="cBudOut" style="float:right"></b><input type="range" id="cBud" min="100" max="1000" step="10" value="400"></label>
-      <div style="font-size:14px;margin-top:16px">На что оптимизируем</div>
-      <div class="seg" id="cSeg">
-        <button data-price="1" aria-pressed="false">Лид, $1</button>
-        <button data-price="5" aria-pressed="true">Квалифицированный, $5</button>
-        <button data-price="34" aria-pressed="false">Оплата, $34</button>
-      </div>
-    </div>
-    <div>
-      <div class="big" id="cN"></div>
-      <div id="cTxt" style="font-size:15.5px;margin-top:8px;min-height:48px"></div>
-      <div class="bars" id="cBars"></div>
-    </div>
-  </div>
-  <p class="note">Цена квалифицированного лида $5 — оценка: около 400 таких лидов в неделю при расходе $286 в день по аудиту. Точное число появится после этапа «Зрение».</p>
-</section>
-
-<section id="leads">
-  <h2>Качество лидов</h2>
-  <p class="lead">Цена лида упёрлась в пол: $0,94. Дальше выигрывает только качество. Четыре рычага, от быстрого к медленному.</p>
-  <div class="wrap mt">
-  <table class="tbl">
-    <thead><tr><th>Рычаг</th><th>Против чего</th><th>Доля потерь сейчас</th><th>Как запускаем</th></tr></thead>
-    <tbody>
-      <tr><td><b>Код из SMS в форме</b></td><td>Неверный и тестовый номер</td><td>25,5%</td><td>Тест формы в отдельном адсете, сравнение по цене оплаты</td></tr>
-      <tr><td><b>Вопрос о возрасте с выходом из формы</b></td><td>Дети 3–14 лет</td><td>5,2%</td><td>Условная логика: нецелевой ответ завершает форму</td></tr>
-      <tr><td><b>Цена в форме до отправки</b></td><td>«Думал, бесплатно»</td><td>1,7%</td><td>Экран подтверждения с ценой</td></tr>
-      <tr><td><b>Оптимизация на квалифицированный лид</b></td><td>Заполнители форм в целом</td><td>60%</td><td>Статусы из amoCRM уходят в Meta каждый день, затем смена цели</td></tr>
-      <tr><td><b>Сигнал отделу продаж</b></td><td>Не поднял трубку</td><td>27,1%</td><td>Агент считает скорость первого звонка и пишет руководителю продаж</td></tr>
-    </tbody>
-  </table>
-  </div>
-  <div class="grid g2 mt">
-    <div class="card"><h3>Лестница событий для Meta</h3><p>Лид, затем «дозвонились», затем «квалифицирован», затем «оплата». Meta требует, чтобы целевая ступень случалась у 1–40% лидов в течение 28 дней. Оплата (3,07%, половина за 2,2 дня) подходит, но оплат мало. «Квалифицирован» даёт в пять-шесть раз больше событий.</p></div>
-    <div class="card"><h3>Реклама или продажи</h3><p>Перед паузой дорогого адсета агент проверяет обработку: долю недозвона и время до первого звонка. Если лиды целевые, но не обработаны, он не трогает рекламу и сообщает руководителю продаж.</p></div>
+<section class="slide b" id="first" data-ch="2">
+  <h2>С чего начать</h2>
+  <div class="body start">
+    <div><h3>Три шага с самым быстрым эффектом</h3><ol>
+      <li><span class="big">1</span><div><h3>Дозвон до России</h3><p>1 372 заявки за 60 дней и только 4 оплаты. За две недели без звонка осталось 258 из 286.</p></div></li>
+      <li><span class="big">2</span><div><h3>Очередь по шансу на оплату</h3><p>Данные о рассрочке уже приходят с каждой заявкой.</p></div></li>
+      <li><span class="big">3</span><div><h3>Возврат тех, кто сказал «потом»</h3><p>4 597 человек за 60 дней, за которых реклама уже заплатила.</p></div></li></ol></div>
+    <div><h3>Шесть правил продаж через таргет</h3><ul><li><h3 style="font-size:20px">Решайте по цене оплаты</h3><p>Цена заявки у роликов почти одинакова, а цена оплаты отличалась в 7,7 раза.</p></li><li><h3 style="font-size:20px">Сначала обработка, потом бюджет</h3><p>Если заявкам не дозваниваются, новый бюджет покупает те же потери.</p></li><li><h3 style="font-size:20px">Отсекайте лишних в первом кадре</h3><p>«Онлайн», «для взрослых», «платно». Заявок станет меньше, разговоров по делу больше.</p></li><li><h3 style="font-size:20px">Не начинайте со скидки</h3><p>Цену как причину отказа называют редко. Скидка режет прибыль у всех, кто купил бы и так.</p></li><li><h3 style="font-size:20px">Меняйте одно за раз</h3><p>Новый ролик, форма и предложение в одну неделю не дают понять, что сработало.</p></li><li><h3 style="font-size:20px">Считайте места в группах</h3><p>Перед ростом бюджета проверьте, сколько учеников школа примет без потери качества.</p></li></ul></div>
   </div>
 </section>
 
-<section id="biz">
-  <h2>Маркетинг и продажи: 12 улучшений</h2>
-  <p class="lead">Реклама приводит заявку, а деньги решаются дальше: кто позвонил, что предложил, вернулся ли к человеку. Нажмите на строку, чтобы увидеть, как это будет работать.</p>
-  <div class="ifil" role="group" aria-label="Фильтр улучшений"><button type="button" data-f="Все" aria-pressed="true">Все</button><button type="button" data-f="Продажи" aria-pressed="false">Продажи</button><button type="button" data-f="Аудитория" aria-pressed="false">Аудитория</button><button type="button" data-f="Оффер" aria-pressed="false">Оффер</button><button type="button" data-f="Деньги" aria-pressed="false">Деньги</button></div>
-  <div class="ideas">
-    <details class="idea" data-g="Продажи"><summary><span class="pill p-blu">Продажи</span><b>Очередь заявок по шансу на оплату</b><span class="if">17% заявок дают 44% оплат: у этих людей уже доступна рассрочка. Они покупают в 3,7% случаев, остальные в 1%.</span></summary>
-      <div class="ib"><div><h4>Как работает</h4><p>Каждая заявка получает балл в первую минуту: рассрочка, верный ли номер, из какого ролика пришла. Высокий балл звонит первым и сильному менеджеру. Остальные тоже обзваниваются, но позже.</p></div><div><h4>Чем меряем</h4><p>Доля оплат у верхней пятой части заявок, время до их первого звонка</p></div><div><h4>Что есть и что нужно</h4><p>Рассрочка уже проверяется у каждой заявки. Нужно добавить балл в распределитель и согласие РОПа.</p></div></div></details>
-    <details class="idea" data-g="Продажи"><summary><span class="pill p-blu">Продажи</span><b>Дозвон до России и контроль попыток</b><span class="if">За две недели пришло 286 заявок с российскими номерами, и на 258 не было ни одного звонка. По Узбекистану порядок: без попыток закрыт 41 отказ из 787.</span></summary>
-      <div class="ib"><div><h4>Как работает</h4><p>РОП видит попытки по каждому менеджеру и список заявок, которым не позвонили за 30 минут. Россия идёт отдельно: либо даём способ звонить туда, либо убираем эти номера из рекламы.</p></div><div><h4>Чем меряем</h4><p>Доля заявок без звонка, дозвон и оплаты по России</p></div><div><h4>Что есть и что нужно</h4><p>Отчёт для РОПа готов. Нужно ваше решение по России. Сообщения в WhatsApp и звонки с личных телефонов в расчёт не попали.</p></div></div></details>
-    <details class="idea" data-g="Продажи"><summary><span class="pill p-blu">Продажи</span><b>Возврат тех, кто сказал «потом»</b><span class="if">За 60 дней 2 600 человек ответили «учиться хочу, но позже», ещё 1 997 пропали после разговора.</span></summary>
-      <div class="ib"><div><h4>Как работает</h4><p>Менеджер ставит срок: через месяц, после зарплаты, после праздников. В этот срок человек получает личное сообщение с поводом, а менеджер задачу.</p></div><div><h4>Чем меряем</h4><p>Оплаты из возвращённых сделок. Если вернётся 1%, это около 46 оплат за 60 дней, допущение для проверки</p></div><div><h4>Что есть и что нужно</h4><p>Номера и причины уже в CRM. Тексты и каждая отправка только с вашего «да».</p></div></div></details>
-    <details class="idea" data-g="Продажи"><summary><span class="pill p-blu">Продажи</span><b>Разбор сильных и слабых звонков</b><span class="if">У менеджеров с 350+ заявками в оплату приходит от 0,6% до 2,8%. Разница больше чем в 4 раза.</span></summary>
-      <div class="ib"><div><h4>Как работает</h4><p>Система сравнивает менеджеров на заявках одинакового качества, чтобы не наказать за плохие лиды. Затем находит, что лучшие говорят иначе, и даёт каждому одну вещь на неделю.</p></div><div><h4>Чем меряем</h4><p>Разрыв между лучшими и средними, оценка звонка по чек-листу</p></div><div><h4>Что есть и что нужно</h4><p>Расшифровка звонков в системе есть, но по кнопке. Нужен бюджет на регулярный разбор выборки.</p></div></div></details>
-    <details class="idea" data-g="Аудитория"><summary><span class="pill p-grn">Аудитория</span><b>Портрет покупателя по оплатам</b><span class="if">72% покупателей с известным возрастом от 25 до 40 лет. Возраст заполнен только у четверти заявок.</span></summary>
-      <div class="ib"><div><h4>Как работает</h4><p>Раз в неделю система строит портрет по тем, кто заплатил: возраст, регион, уровень, цель. Показывает, кого реклама приводит, а кто платит, и где это расходится.</p></div><div><h4>Чем меряем</h4><p>Заполненность полей, оплаты на 100 заявок в каждом сегменте</p></div><div><h4>Что есть и что нужно</h4><p>Менеджерам нужно заполнять возраст, регион и цель. Без этого портрет неполный.</p></div></div></details>
-    <details class="idea" data-g="Аудитория"><summary><span class="pill p-grn">Аудитория</span><b>Словарь клиента</b><span class="if">Сейчас боли в роликах формулирует команда. Настоящие слова клиентов лежат в записях разговоров.</span></summary>
-      <div class="ib"><div><h4>Как работает</h4><p>Из разговоров собираются цели, страхи и возражения дословно, с частотой. Каждую неделю выходит пять тем для роликов, каждая с цитатой и без имён.</p></div><div><h4>Чем меряем</h4><p>Сколько тем дошло до ролика, цена оплаты таких роликов против остальных</p></div><div><h4>Что есть и что нужно</h4><p>Записи звонков есть. Доска идей для креативов в системе есть, темы попадут туда.</p></div></div></details>
-    <details class="idea" data-g="Аудитория"><summary><span class="pill p-grn">Аудитория</span><b>Отдельный путь для чужого спроса</b><span class="if">За 60 дней 633 заявки на детей до 14 лет и 424 с просьбой об офлайне. Их закрывают как отказ.</span></summary>
-      <div class="ib"><div><h4>Как работает</h4><p>Сначала ролик и форма сразу говорят «онлайн, для взрослых». Остаток спроса считается отдельно. Если он держится три месяца, это довод за детский курс или партнёра.</p></div><div><h4>Чем меряем</h4><p>Доля таких заявок, доход от партнёра или пробной группы</p></div><div><h4>Что есть и что нужно</h4><p>Нужно ваше решение: отсекать этот спрос или зарабатывать на нём.</p></div></div></details>
-    <details class="idea" data-g="Оффер"><summary><span class="pill p-org">Оффер</span><b>Проверка предложений вместо скидок</b><span class="if">«Дорого» назвали только 1,4% отказавшихся. «Предложение не подошло» говорят в пять раз чаще, 7,6%.</span></summary>
-      <div class="ib"><div><h4>Как работает</h4><p>Проверяется одно предложение за раз: гарантия, удобное время, рассрочка в первом кадре, результат к сроку. Победитель выбирается по прибыли с заявки.</p></div><div><h4>Чем меряем</h4><p>Прибыль на одну заявку, а не цена заявки</p></div><div><h4>Что есть и что нужно</h4><p>Причину «не подошло» нужно разбить на 4—5 точных. Сейчас не видно, что именно не подошло.</p></div></div></details>
-    <details class="idea" data-g="Оффер"><summary><span class="pill p-org">Оффер</span><b>Прогрев между заявкой и звонком</b><span class="if">Сделки из Telegram-бота закрываются в 4,9% случаев, из формы в 1,5%. Часть разницы в том, что в бот приходят более тёплые люди.</span></summary>
-      <div class="ib"><div><h4>Как работает</h4><p>После формы человек получает минуту видео от учителя, историю похожего ученика и выбор времени звонка. Менеджер звонит, когда его ждут.</p></div><div><h4>Чем меряем</h4><p>Доля дозвона и оплат у тех, кто прошёл прогрев, против тех, кто нет</p></div><div><h4>Что есть и что нужно</h4><p>Бот уже встречает людей после формы. Нужны два видео и выбор времени.</p></div></div></details>
-    <details class="idea" data-g="Оффер"><summary><span class="pill p-org">Оффер</span><b>Рекомендации и отзывы в нужный момент</b><span class="if">Отдельного учёта рекомендаций в системе не нашлось. Сколько учеников приводят друзья, не видно.</span></summary>
-      <div class="ib"><div><h4>Как работает</h4><p>Система ловит момент успеха: высокая оценка, сданный уровень, хороший отзыв об уроке. Тогда просит историю на видео или номер друга и даёт бонус обоим.</p></div><div><h4>Чем меряем</h4><p>Оплаты по рекомендации, число новых отзывов для рекламы за месяц</p></div><div><h4>Что есть и что нужно</h4><p>Оценки и отзывы об уроках уже в системе. Нужен размер бонуса.</p></div></div></details>
-    <details class="idea" data-g="Деньги"><summary><span class="pill p-red">Деньги</span><b>Предельная цена клиента по сегментам</b><span class="if">Себестоимость обучения не посчитана. Поэтому неизвестно, сколько можно платить за клиента и где реклама зарабатывает.</span></summary>
-      <div class="ib"><div><h4>Как работает</h4><p>Для каждого тарифа считается прибыль с ученика с учётом продлений. Из неё получается потолок цены оплаты. Агент тратит больше там, где запас больше.</p></div><div><h4>Чем меряем</h4><p>Прибыль с ученика к цене его привлечения, по тарифам</p></div><div><h4>Что есть и что нужно</h4><p>Нужна себестоимость от финансиста: учитель, ассистент, комиссия рассрочки.</p></div></div></details>
-    <details class="idea" data-g="Деньги"><summary><span class="pill p-red">Деньги</span><b>Советник: одно узкое место в неделю</b><span class="if">Данных много, а решать приходится самому. Через неделю уже не видно, помогло ли решение.</span></summary>
-      <div class="ib"><div><h4>Как работает</h4><p>Раз в неделю система называет одно место, где теряется больше всего денег: заявки, дозвон, разговор, предложение или места в группах. Даёт одно действие и сумму. Через 14 дней проверяет прошлый совет.</p></div><div><h4>Чем меряем</h4><p>Сколько советов выполнено и сколько подтвердилось деньгами</p></div><div><h4>Что есть и что нужно</h4><p>Рекомендации по правилам уже есть в дашборде. Нужны выбор одного главного и проверка результата.</p></div></div></details>
-  </div>
-  <p class="note">Цифры из amoCRM: 19 109 заявок из форм Facebook и 279 оплат за 60 дней, созданные с 13.10 по 12.12.2026. Звонки за две недели, 28.11—12.12, по заявкам с 9 до 20 часов. Сравнение менеджеров за 30 дней. Это связи в данных, а не доказанные причины, поэтому каждое улучшение проверяется на части заявок.</p>
-  <h3 class="sub">С чего начать</h3>
-  <div class="grid g3">
-    <div class="ask" style="background:var(--blue)"><h3>1. Дозвон до России</h3><p>7% заявок из форм: 1 372 за 60 дней и только 4 оплаты.</p></div>
-    <div class="ask" style="background:var(--blue)"><h3>2. Очередь по шансу</h3><p>Данные о рассрочке уже приходят с каждой заявкой.</p></div>
-    <div class="ask" style="background:var(--blue)"><h3>3. Возврат «потом»</h3><p>4 597 человек за 60 дней, за которых реклама уже заплатила.</p></div>
-  </div>
-  <h3 class="sub">Шесть правил продаж через таргет</h3>
-  <table class="tbl"><tbody><tr><td><b>Решайте по цене оплаты</b></td><td>Цена заявки у роликов почти одинакова, а цена оплаты отличалась в 7,7 раза.</td></tr><tr><td><b>Сначала обработка, потом бюджет</b></td><td>Если заявкам не дозваниваются, новый бюджет покупает те же потери.</td></tr><tr><td><b>Отсекайте лишних в первом кадре</b></td><td>«Онлайн», «для взрослых», «платно». Заявок станет меньше, разговоров по делу больше.</td></tr><tr><td><b>Не начинайте со скидки</b></td><td>Цену как причину отказа называют редко. Скидка режет прибыль у всех, кто купил бы и так.</td></tr><tr><td><b>Меняйте одно за раз</b></td><td>Новый ролик, форма и предложение в одну неделю не дают понять, что сработало.</td></tr><tr><td><b>Считайте места в группах</b></td><td>Перед ростом бюджета проверьте, сколько учеников школа примет без потери качества.</td></tr></tbody></table>
-</section>
-
-<section id="rights">
-  <h2>Права и предохранители</h2>
-  <p class="lead">Чтобы вы могли не заходить неделю, у агента должны быть права. Чтобы это было безопасно, у прав есть границы.</p>
-  <div class="rights mt">
-    <div class="col" style="background:var(--grn)"><h3>Делает сам</h3><p>В пределах лимитов, с записью и откатом</p><ul>
+<section class="slide w" id="rights" data-ch="3">
+  <h2>Что агенту можно, а что нельзя</h2>
+  <div class="body rts">
+    <div style="background:var(--blue);color:#fff"><h3>Делает сам</h3><p>В пределах лимитов, с записью и откатом</p><ul>
       <li>Собирает данные и ставит теги</li><li>Передаёт статусы сделок в Meta</li><li>Ставит на паузу объявление по порогу теста</li><li>Переносит победителя в боевую</li><li>Двигает бюджет между адсетами, не меняя общий потолок</li><li>Выключает акцию в день окончания</li></ul></div>
-    <div class="col" style="background:var(--org)"><h3>Спрашивает вас</h3><p>Кнопка «Да» или «Нет» в Telegram</p><ul>
+    <div style="background:var(--yel)"><h3>Спрашивает вас</h3><p>Кнопка «Да» или «Нет» в Telegram</p><ul>
       <li>Рост общего суточного бюджета</li><li>Пауза или слияние адсета</li><li>Смена цели оптимизации</li><li>Смена аудитории или ставки</li><li>Запуск новой формы</li><li>Запуск ролика с тегом «проверить»</li></ul></div>
-    <div class="col" style="background:var(--red)"><h3>Не делает никогда</h3><p>Ни при каких данных</p><ul>
+    <div style="background:var(--red);color:#fff"><h3>Не делает никогда</h3><p>Ни при каких данных</p><ul>
       <li>Не удаляет кампании, только пауза</li><li>Не пишет в amoCRM без пробного прогона</li><li>Не трогает адсет в обучении</li><li>Не действует, если данные CRM старше суток</li><li>Не меняет собственные лимиты</li></ul></div>
   </div>
-  <div class="fuse mt">
-    <div><b>3</b><span>действия в сутки максимум. Остальное переносится на завтра</span></div>
-    <div><b>72 часа</b><span>между двумя изменениями одного адсета</span></div>
-    <div><b>20%</b><span>наибольший шаг бюджета за одно изменение</span></div>
-    <div><b>/stop</b><span>команда в боте. Агент продолжает считать, но ничего не меняет</span></div>
+  <div class="cols c4 fuse">
+    <div><b class="big">3</b><span>действия в сутки максимум</span></div><div><b class="big">72 ч</b><span>между изменениями одного адсета</span></div><div><b class="big">20%</b><span>наибольший шаг бюджета за раз</span></div><div><b class="big">/stop</b><span>агент считает, но ничего не меняет</span></div>
   </div>
-  <div class="grid g2 mt">
-    <div class="card"><h3>Что приходит сразу, не дожидаясь воскресенья</h3><p>Списание не прошло. Объявление отклонено. Лиды не приходят два часа в рабочее время. Лид не дошёл до amoCRM. Цена лида выросла вдвое за сутки. amoCRM не отдаёт данные.</p></div>
-    <div class="card"><h3>Откат</h3><p>Перед каждым изменением агент записывает прежнее состояние. Команда «откатить» возвращает адсет к нему. Через 3 и 7 дней агент сам проверяет результат и, если стало хуже, предлагает откат.</p></div>
-  </div>
+  <details class="more"><summary>Аварии и откат</summary><div class="in cols c2">
+    <div><h3>Что приходит сразу</h3><p>Списание не прошло. Объявление отклонено. Заявки не приходят два часа в рабочее время. Заявка не дошла до amoCRM. Цена заявки выросла вдвое за сутки. amoCRM не отдаёт данные.</p></div>
+    <div><h3>Откат</h3><p>Перед каждым изменением агент записывает прежнее состояние. Команда «откатить» возвращает адсет к нему. Через 3 и 7 дней агент сам проверяет результат и, если стало хуже, предлагает откат.</p></div></div></details>
 </section>
 
-<section id="metrics">
-  <h2>Как это оцифровано</h2>
-  <p class="lead">Шесть чисел, по которым видно, работает ли агент. Все считаются автоматически и приходят в недельном отчёте.</p>
-  <div class="wrap mt">
-  <table class="tbl">
-    <thead><tr><th>Показатель</th><th>Сейчас</th><th>Цель</th><th>Что он показывает</th></tr></thead>
-    <tbody>
-      <tr><td><b>Цена оплаты</b></td><td>$27 за 30 дней, смешанная по всем каналам</td><td>не выше $36, ориентир $27</td><td>Главный результат рекламы</td></tr>
-      <tr><td><b>Доля мусора</b></td><td>60%</td><td>ниже 45%</td><td>Качество лидов, видно за 48 часов</td></tr>
-      <tr><td><b>Продажи с меткой объявления</b></td><td>53%, с поиском по номеру около 63%</td><td>от 63%, выше — с метками в ссылках на бота</td><td>Насколько агент видит результат</td></tr>
-      <tr><td><b>Срок вердикта по ролику</b></td><td>не измеряется</td><td>7 дней</td><td>Скорость отбора креативов</td></tr>
-      <tr><td><b>Верные решения агента</b></td><td>не измеряется</td><td>от 70%</td><td>Доля действий, после которых через 7 дней стало лучше</td></tr>
-      <tr><td><b>Ваше время</b></td><td>ежедневные просьбы</td><td>одно сообщение в неделю</td><td>Автономность</td></tr>
-    </tbody>
-  </table>
-  </div>
-  <div class="tg mt">
-    <div>
-      <div class="bubble">
-        <b>Неделя 21—27 декабря</b>
-        <div class="row"><span>Расход</span><b>$2 790</b></div>
-        <div class="row"><span>Оплаты</span><b>84, цена $33</b></div>
-        <div class="row"><span>Мусор</span><b>52%, было 58%</b></div>
-        <hr>
-        <b>Что я сделал</b><br>
-        Выключил 2 ролика: мусор 71% и 68%.<br>
-        Перенёс в боевую «Ali aka t7».<br>
-        Сдвинул $40 в день на победителя.
-        <hr>
-        <b>Нужно ваше решение</b><br>
-        Поднять общий бюджет с $400 до $460?
-      </div>
-      <div class="kbd"><span>Да, поднять</span><span>Оставить $400</span></div>
+<section class="slide w" id="metrics" data-ch="3">
+  <div class="hd"><h2>Всё видно за две минуты</h2><p class="lead">Шесть чисел, один отчёт в воскресенье, не больше одного вопроса.</p></div>
+  <div class="body rep">
+    <div class="kpi">
+      <div class="h">Показатель</div><div class="h">Сейчас</div><div class="h">Цель</div>
+      <div><b>Цена оплаты</b><small>главный результат рекламы</small></div><div class="a">$27</div><div class="g">не выше $36</div>
+      <div><b>Доля мусора</b><small>видна за 48 часов</small></div><div class="a">60%</div><div class="g">до 45%</div>
+      <div><b>Продажи с меткой ролика</b><small>с поиском по номеру около 63%</small></div><div class="a">53%</div><div class="g">от 63%</div>
+      <div><b>Срок вердикта по ролику</b><small>скорость отбора</small></div><div class="a">нет</div><div class="g">7 дней</div>
+      <div><b>Верные решения агента</b><small>через 7 дней стало лучше</small></div><div class="a">нет</div><div class="g">от 70%</div>
+      <div><b>Ваше время</b><small>автономность</small></div><div class="a">каждый день</div><div class="g">раз в неделю</div>
     </div>
-    <div>
-      <h3 style="font-size:22px;font-weight:800">Отчёт, который читается за две минуты</h3>
-      <p style="color:#3A4150;margin-top:10px">Три числа, список сделанного и не больше одного вопроса. Подробности, графики и журнал каждого действия лежат в дашборде, туда ведёт кнопка под сообщением.</p>
-      <p class="note">Цифры в примере условные, это макет сообщения.</p>
-    </div>
+    <div class="ph"><div class="bub"><b>Неделя 21—27 декабря</b><div><span>Расход</span><b>$2 790</b></div><div><span>Оплаты</span><b>84, цена $33</b></div><div><span>Мусор</span><b>52%, было 58%</b></div><hr><b>Что я сделал</b><br>Выключил 2 ролика: мусор 71% и 68%.<br>Перенёс в боевую «Ali aka t7».<br>Сдвинул $40 в день на победителя.<hr><b>Нужно ваше решение</b><br>Поднять общий бюджет с $400 до $460?</div><div class="kbd"><span>Да, поднять</span><span>Оставить $400</span></div></div>
   </div>
+  <p class="src">$27 — смешанная цена по всем каналам за 18.11—18.12.2026, цель $36 — верхний предел. Сообщение справа — макет с условными цифрами.</p>
 </section>
 
-<section id="learn">
-  <h2>Самообучение</h2>
-  <p class="lead">Агент не меняет свои правила сам. Он копит доказательства и раз в месяц предлагает правку, которую вы принимаете или отклоняете.</p>
-  <div class="grid g4 mt">
-    <div class="card"><h3>Журнал исходов</h3><p>К каждому действию через 3 и 7 дней дописывается результат: что стало с ценой оплаты и мусором.</p></div>
-    <div class="card"><h3>Пересчёт порогов</h3><p>Раз в месяц агент проверяет, предсказывает ли мусор за 48 часов цену оплаты, и предлагает сдвинуть порог.</p></div>
-    <div class="card"><h3>Заказ на ролики</h3><p>По тегам победителей агент пишет задание на съёмку: какое лицо, какой хук, какая боль дали оплаты.</p></div>
-    <div class="card"><h3>Сверка с Meta</h3><p>Раз в месяц агент читает список изменений API и обновляет базу знаний. Об удалении версии он предупреждает за 60 дней.</p></div>
-  </div>
+<section class="slide p" id="learn" data-ch="3">
+  <div class="hd"><h2>Агент учится, правила меняете вы</h2><p class="lead">Он копит доказательства и раз в месяц предлагает правку. Вы принимаете или отклоняете.</p></div>
+  <div class="body cols c4"><div><h3>Журнал исходов</h3><p>К каждому действию через 3 и 7 дней дописывается результат: что стало с ценой оплаты и мусором.</p></div>
+<div><h3>Пересчёт порогов</h3><p>Раз в месяц агент проверяет, предсказывает ли мусор за 48 часов цену оплаты, и предлагает сдвинуть порог.</p></div>
+<div><h3>Заказ на ролики</h3><p>По тегам победителей агент пишет задание на съёмку: какое лицо, какой хук, какая боль дали оплаты.</p></div>
+<div><h3>Сверка с Meta</h3><p>Раз в месяц агент читает список изменений API и обновляет базу знаний. Об удалении версии он предупреждает за 60 дней.</p></div></div>
 </section>
 
-<section id="road">
-  <h2>Этапы внедрения</h2>
-  <p class="lead">Шесть этапов. Каждый следующий начинается только когда у предыдущего выполнено условие выхода.</p>
-  <div class="tabs mt" id="tabs" role="group" aria-label="Этапы"></div>
-  <div class="stage" id="stage" aria-live="polite"></div>
+<section class="slide n" id="road" data-ch="4">
+  <div class="hd"><h2>Шесть этапов</h2><p class="lead">Следующий начинается, только когда у предыдущего выполнено условие выхода.</p></div>
+  <div class="body track" id="tabs" role="group" aria-label="Этапы"></div>
+  <div class="pan" id="stageP" aria-live="polite"></div>
+  <ul class="done"><span>Уже сделано:</span><li>API v27</li><li>Этапы сделок без отправки в Meta</li><li>Поиск оплат по номеру</li><li>Экран попыток звонка для РОПа</li></ul>
 </section>
 
-<section id="ask">
-  <h2>Решения за вами</h2>
-  <p class="lead">Без этих ответов агент будет работать на допущениях.</p>
-  <div class="grid g3 mt">
-    <div class="ask" style="background:var(--red)"><h3>Потолок суточного бюджета</h3><p>Сумма, выше которой агент не поднимется ни при каких данных. Сейчас кабинет тратит $400 в день.</p></div>
-    <div class="ask" style="background:var(--red)"><h3>Где стоят ссылки на бота</h3><p>До 133 продаж в месяц приходят без заявки из Facebook, многие через бота. Если каждой ссылке на бота дать свою метку, станет видно, откуда эти люди.</p></div>
-    <div class="ask" style="background:var(--org)"><h3>Себестоимость обучения</h3><p>Без неё прибыль с клиента считается от допущения 60%. От этого зависит потолок цены оплаты.</p></div>
-    <div class="ask" style="background:var(--org)"><h3>Порог победителя</h3><p>Предложено: мусор ниже 55% и цена оплаты ниже $50 при 100 лидах и более.</p></div>
-    <div class="ask" style="background:var(--blue)"><h3>Код из SMS в форме</h3><p>Лидов станет меньше, цена лида вырастет. Согласны ли вы на такой тест на 10% бюджета?</p></div>
-    <div class="ask" style="background:var(--blue)"><h3>Кому писать про недозвон</h3><p>Кто в отделе продаж получает сигнал, когда лиды не обработаны.</p></div>
-  </div>
-  <p class="note">Источники механики Meta: engineering.fb.com (Andromeda, Sequence learning, GEM), ai.meta.com (Lattice), developers.facebook.com (Conversion Leads, API v25—v27), business.meta.com (гайд от 21.10.2026). Экономика — аудит кабинета за 22.05—21.08.2026.</p>
+<section class="slide y" id="ask" data-ch="4">
+  <h2>Шесть решений за вами</h2>
+  <ul class="body asks">
+    <li><h3>Потолок бюджета</h3><p>Сумма в сутки, выше которой агент не поднимется ни при каких данных. Сейчас кабинет тратит $400 в день.</p></li>
+    <li><h3>Ссылки на бота</h3><p>Где они стоят. До 133 продаж в месяц приходят без заявки из Facebook, многие через бота. Своя метка у каждой ссылки покажет, откуда эти люди.</p></li>
+    <li><h3>Себестоимость обучения</h3><p>Без неё прибыль с клиента считается от допущения 60%. От этого зависит, сколько можно платить за оплату.</p></li>
+    <li><h3>Порог победителя</h3><p>Предложено: мусор ниже 55% и цена оплаты ниже $50 при 100 заявках и более.</p></li>
+    <li><h3>Код из SMS в форме</h3><p>Заявок станет меньше, каждая дороже. Согласны ли вы на тест на 10% бюджета?</p></li>
+    <li><h3>Россия</h3><p>Чем звонить на российские номера или убрать их из рекламы. И кто в продажах получает сигнал о недозвоне.</p></li>
+  </ul>
 </section>
-
 </main>
 
-<script>
-const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 
-/* неделя */
-const daily=['Собирает расход, лиды и сделки','Передаёт статусы сделок в Meta','Проверяет стоп-пороги тестов','Следит за авариями'];
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const press=(list,i)=>list.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const daily=['Собирает расход, заявки и сделки','Передаёт статусы сделок в Meta','Проверяет стоп-пороги тестов','Следит за авариями'];
 const days=[
  {d:'Пн',t:'Вердикты',n:5,a:['Подводит итог тестам, у которых кончились 7 дней','Переносит победителей в боевую одной пачкой'],me:[]},
  {d:'Вт',t:'Новые тесты',n:5,a:['Запускает ролики с готовым паспортом в тестовую кампанию'],me:[]},
@@ -636,64 +499,159 @@ const days=[
  {d:'Сб',t:'Проверка исходов',n:4,a:['Сверяет действия недельной давности с результатом'],me:[]},
  {d:'Вс',t:'Отчёт',n:5,a:['Собирает недельный отчёт и один вопрос'],me:['Читаете отчёт, две минуты','Отвечаете «да» или «нет» на один вопрос']}
 ];
-const week=$('#week');
-days.forEach((x,i)=>{
-  const b=document.createElement('button');b.className='day';b.setAttribute('aria-pressed',i===0);
-  b.innerHTML=`<b>${x.d}</b><span>${x.t}</span><div class="ticks">${'<u></u>'.repeat(x.n)}${x.me.length?'<u class="you"></u>':''}</div>`;
-  b.onclick=()=>showDay(i);week.append(b);
-});
-function showDay(i){
-  $$('.day').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
-  const x=days[i];
-  $('#daypanel').innerHTML=`<div><h3>Агент</h3><ul>${[...x.a,...daily].map(s=>`<li>${s}</li>`).join('')}</ul></div>
-  <div class="me"><h3>Вы</h3><ul>${(x.me.length?x.me:['Ничего. Срочное сообщение придёт только при аварии']).map(s=>`<li>${s}</li>`).join('')}</ul></div>`;
-}
-showDay(0);
-
-/* цикл */
 const steps=[
- ['Собрать','Данные за сутки','Расход и лиды по каждому объявлению из Meta, сделки и причины отказа из amoCRM. Если данные CRM старше суток, цикл останавливается и агент пишет вам.',['Расход, лиды, частота, статус обучения','Сделки с меткой объявления','Причины отказа от менеджеров','Свежесть данных']],
- ['Оценить','Числа по каждому ролику','Цена оплаты, доля мусора, конверсия в оплату. Одно видео в разных объявлениях склеивается в один креатив.',['Цена оплаты','Доля мусора за 48 часов','Отклонение от собственной базы ролика','Скорость обработки лидов']],
+ ['Собрать','Данные за сутки','Расход и заявки по каждому объявлению из Meta, сделки и причины отказа из amoCRM. Если данные CRM старше суток, цикл останавливается и агент пишет вам.',['Расход, заявки, частота, статус обучения','Сделки с меткой объявления','Причины отказа от менеджеров','Свежесть данных']],
+ ['Оценить','Числа по каждому ролику','Цена оплаты, доля мусора, конверсия в оплату. Одно видео в разных объявлениях склеивается в один креатив.',['Цена оплаты','Доля мусора за 48 часов','Отклонение от собственной базы ролика','Скорость обработки заявок']],
  ['Решить','Сверка с правилами','Пороги заданы заранее. Правила выбирают действие, модель только объясняет его словами и ищет то, что правила не покрывают.',['Стоп-пороги теста','Победитель или провал','Усталость','Не больше 3 действий в сутки']],
  ['Сделать','Только разрешённое','Перед записью агент сверяет, что состояние кабинета такое, как он ожидал. При расхождении ничего не меняет.',['Проверка прав','Запись прежнего состояния','Изменение','Повторная сверка через минуту']],
  ['Проверить','Исход через 3 и 7 дней','Каждое действие получает оценку: стало лучше, хуже или без изменений. От этого считается доля верных решений.',['Цена оплаты до и после','Мусор до и после','Предложение отката, если хуже']],
  ['Доложить','Журнал и отчёт','Каждое действие с причиной лежит в журнале. Вам уходит недельный отчёт, а срочное — сразу.',['Запись в журнал решений','Недельный отчёт в воскресенье','Срочные сообщения при аварии']]
 ];
-const lb=$('#loopBtns');
-steps.forEach((s,i)=>{const b=document.createElement('button');b.className='step';b.setAttribute('aria-pressed',i===0);
-  b.innerHTML=`<em>Шаг ${i+1}</em><b>${s[0]}</b>`;b.onclick=()=>showStep(i);lb.append(b);});
-function showStep(i){$$('.step').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));const s=steps[i];
-  $('#loopPanel').innerHTML=`<div><h3>${s[1]}</h3><p>${s[2]}</p></div><ul>${s[3].map(x=>`<li>${x}</li>`).join('')}</ul>`;}
+const stages=[
+ ['Зрение','Агент должен видеть, какой ролик принёс деньги. Без этого всё остальное работает вслепую.',['Привязка продаж к роликам по номеру телефона','Своя метка в каждой ссылке на Telegram-бота','Проверка свежести данных о сделках перед каждым решением','Статусы сделок уходят в Meta каждый день по расписанию','Код переведён на API v27, версия в одном месте','Исправлен двойной счёт заявок в расчёте цены оплаты'],'От 63% продаж привязаны к объявлению, у остальных виден источник. Meta принимает события без ошибок 7 дней подряд.','Согласие на правку ссылок, по которым реклама ведёт в Telegram-бота'],
+ ['Паспорт','У каждого ролика появляются теги и стадия. Библиотека креативов становится базой, по которой можно искать.',['Автотеги при загрузке','Склейка вариаций в концепции','Разметка роликов, которые уже крутились','Экран библиотеки в дашборде с фильтрами по тегам'],'Все активные ролики размечены. Вы проверили 20 паспортов и согласны с тегами.','Список спикеров и календарь акций'],
+ ['Тень','Агент проходит полный цикл, но ничего не меняет. Каждый день пишет, что сделал бы.',['Суточный цикл на сервере','Журнал предложенных действий','Сверка с тем, что сделали вы'],'За 14 дней от 80% предложений агента совпали с вашими решениями.','Ваши решения по кабинету в эти две недели'],
+ ['Автономия','Агент начинает действовать сам в пределах прав. Вы переходите на недельный отчёт.',['Три кампании: боевая, тестовая, акция','Автопауза, перенос победителей, сдвиг бюджета','Срочные сообщения и команда /stop','Проверка исходов через 3 и 7 дней'],'Четыре недели без ручных правок. Цена оплаты не выше $36.','Потолок суточного бюджета'],
+ ['Качество лида','Меняем то, на что оптимизируется Meta, и саму форму.',['Тест формы с кодом из SMS','Вопрос о возрасте с выходом из формы','Перевод боевой кампании на Conversion Leads'],'Мусор ниже 45% на боевой кампании в течение трёх недель.','«Да» на каждый из трёх шагов'],
+ ['Самообучение','Агент начинает предлагать правки собственных правил и заказывать ролики.',['Ежемесячный пересчёт порогов','Заказ на съёмку по тегам победителей','Сверка с изменениями Meta раз в месяц'],'Доля верных решений от 70% три месяца подряд.','Себестоимость обучения, чтобы считать прибыль с клиента']
+];
+
+const ideas=[{"g": "Продажи", "t": "Очередь заявок по шансу на оплату", "f": "17% заявок дают 44% оплат: у этих людей уже доступна рассрочка. Они покупают в 3,7% случаев, остальные в 1%.", "a": "Каждая заявка получает балл в первую минуту: рассрочка, верный ли номер, из какого ролика пришла. Высокий балл звонит первым и сильному менеджеру. Остальные тоже обзваниваются, но позже.", "b": "Доля оплат у верхней пятой части заявок, время до их первого звонка", "c": "Рассрочка уже проверяется у каждой заявки. Нужно добавить балл в распределитель и согласие РОПа.", "n": "44%"}, {"g": "Продажи", "t": "Дозвон до России и контроль попыток", "f": "За две недели пришло 286 заявок с российскими номерами, и на 258 не было ни одного звонка. По Узбекистану порядок: без попыток закрыт 41 отказ из 787.", "a": "РОП видит попытки по каждому менеджеру и список заявок, которым не позвонили за 30 минут. Россия идёт отдельно: либо даём способ звонить туда, либо убираем эти номера из рекламы.", "b": "Доля заявок без звонка, дозвон и оплаты по России", "c": "Экран «Попытки звонка» для РОПа работает в Ilm CRM. Нужно ваше решение по России. Сообщения в WhatsApp и звонки с личных телефонов в расчёт не попали.", "n": "258 из 286"}, {"g": "Продажи", "t": "Возврат тех, кто сказал «потом»", "f": "За 60 дней 2 600 человек ответили «учиться хочу, но позже», ещё 1 997 пропали после разговора.", "a": "Менеджер ставит срок: через месяц, после зарплаты, после праздников. В этот срок человек получает личное сообщение с поводом, а менеджер задачу.", "b": "Оплаты из возвращённых сделок. Если вернётся 1%, это около 46 оплат за 60 дней, допущение для проверки", "c": "Номера и причины уже в CRM. Тексты и каждая отправка только с вашего «да».", "n": "2 600"}, {"g": "Продажи", "t": "Разбор сильных и слабых звонков", "f": "У менеджеров с 350+ заявками в оплату приходит от 0,6% до 2,8%. Разница больше чем в 4 раза.", "a": "Система сравнивает менеджеров на заявках одинакового качества, чтобы не наказать за плохие заявки. Затем находит, что лучшие говорят иначе, и даёт каждому одну вещь на неделю.", "b": "Разрыв между лучшими и средними, оценка звонка по чек-листу", "c": "Расшифровка звонков в системе есть, но по кнопке. Нужен бюджет на регулярный разбор выборки.", "n": "4 раза"}, {"g": "Аудитория", "t": "Портрет покупателя по оплатам", "f": "72% покупателей с известным возрастом от 25 до 40 лет. Возраст заполнен только у четверти заявок.", "a": "Раз в неделю система строит портрет по тем, кто заплатил: возраст, регион, уровень, цель. Показывает, кого реклама приводит, а кто платит, и где это расходится.", "b": "Заполненность полей, оплаты на 100 заявок в каждом сегменте", "c": "Менеджерам нужно заполнять возраст, регион и цель. Без этого портрет неполный.", "n": "72%"}, {"g": "Аудитория", "t": "Словарь клиента", "f": "Сейчас боли в роликах формулирует команда. Настоящие слова клиентов лежат в записях разговоров.", "a": "Из разговоров собираются цели, страхи и возражения дословно, с частотой. Каждую неделю выходит пять тем для роликов, каждая с цитатой и без имён.", "b": "Сколько тем дошло до ролика, цена оплаты таких роликов против остальных", "c": "Записи звонков есть. Доска идей для креативов в системе есть, темы попадут туда.", "n": "дословно"}, {"g": "Аудитория", "t": "Отдельный путь для чужого спроса", "f": "За 60 дней 633 заявки на детей до 14 лет и 424 с просьбой об офлайне. Их закрывают как отказ.", "a": "Сначала ролик и форма сразу говорят «онлайн, для взрослых». Остаток спроса считается отдельно. Если он держится три месяца, это довод за детский курс или партнёра.", "b": "Доля таких заявок, доход от партнёра или пробной группы", "c": "Нужно ваше решение: отсекать этот спрос или зарабатывать на нём.", "n": "633"}, {"g": "Оффер", "t": "Проверка предложений вместо скидок", "f": "«Дорого» назвали только 1,4% отказавшихся. «Предложение не подошло» говорят в пять раз чаще, 7,6%.", "a": "Проверяется одно предложение за раз: гарантия, удобное время, рассрочка в первом кадре, результат к сроку. Победитель выбирается по прибыли с заявки.", "b": "Прибыль на одну заявку, а не цена заявки", "c": "Причину «не подошло» нужно разбить на 4—5 точных. Сейчас не видно, что именно не подошло.", "n": "7,6%"}, {"g": "Оффер", "t": "Прогрев между заявкой и звонком", "f": "Сделки из Telegram-бота закрываются в 4,9% случаев, из формы в 1,5%. Часть разницы в том, что в бот приходят более тёплые люди.", "a": "После формы человек получает минуту видео от учителя, историю похожего ученика и выбор времени звонка. Менеджер звонит, когда его ждут.", "b": "Доля дозвона и оплат у тех, кто прошёл прогрев, против тех, кто нет", "c": "Бот уже встречает людей после формы. Нужны два видео и выбор времени.", "n": "4,9%"}, {"g": "Оффер", "t": "Рекомендации и отзывы в нужный момент", "f": "Отдельного учёта рекомендаций в системе не нашлось. Сколько учеников приводят друзья, не видно.", "a": "Система ловит момент успеха: высокая оценка, сданный уровень, хороший отзыв об уроке. Тогда просит историю на видео или номер друга и даёт бонус обоим.", "b": "Оплаты по рекомендации, число новых отзывов для рекламы за месяц", "c": "Оценки и отзывы об уроках уже в системе. Нужен размер бонуса.", "n": "не видно"}, {"g": "Деньги", "t": "Предельная цена клиента по сегментам", "f": "Себестоимость обучения не посчитана. Поэтому неизвестно, сколько можно платить за клиента и где реклама зарабатывает.", "a": "Для каждого тарифа считается прибыль с ученика с учётом продлений. Из неё получается потолок цены оплаты. Агент тратит больше там, где запас больше.", "b": "Прибыль с ученика к цене его привлечения, по тарифам", "c": "Нужна себестоимость от финансиста: учитель, ассистент, комиссия рассрочки.", "n": "не ясно"}, {"g": "Деньги", "t": "Советник: одно узкое место в неделю", "f": "Данных много, а решать приходится самому. Через неделю уже не видно, помогло ли решение.", "a": "Раз в неделю система называет одно место, где теряется больше всего денег: заявки, дозвон, разговор, предложение или места в группах. Даёт одно действие и сумму. Через 14 дней проверяет прошлый совет.", "b": "Сколько советов выполнено и сколько подтвердилось деньгами", "c": "Рекомендации по правилам уже есть в дашборде. Нужны выбор одного главного и проверка результата.", "n": "1 в неделю"}];
+
+/* ---------- квадраты ---------- */
+const N=1000,cv=$('#cv'),cx=cv.getContext('2d'),says=$$('.say'),stg=$('#stg');
+const C={w:'#FFFFFF',y:'#FFC928',b:'#2450E6',r:'#D92D2A',g:'#0E8543',l:'#C6D2F7',n:'#101C4D'};
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));for(const k in C)C[k]=rgb(C[k]);
+says.forEach((_,i)=>{const d=document.createElement('div');d.className='spacer';d.id='s'+i;$('#spacers').append(d);});
+$('#spacers').style.marginTop='-100svh';
+let W,H,cur=0,from=[],to=[],labels=[],t0=0,raf=0;
+/* блок из n квадратов, заполняется рядами; up — снизу вверх */
+function block(n,x,y,w,h,up){
+  let c=Math.sqrt(w*h/n),k=Math.max(1,Math.floor(w/c));while(Math.ceil(n/k)*(w/k)>h+.5)k++;
+  c=w/k;const o=[];for(let i=0;i<n;i++){const r=Math.floor(i/k);o.push([x+(i%k)*c,up?y+h-(r+1)*c:y+r*c,c*.8]);}
+  o.h=Math.ceil(n/k)*c;return o;
+}
+function scene(i){
+  const m=W<821,px=m?20:Math.max(W*.05,24);
+  const kb=m?says[i].offsetTop+says[i].querySelector('.key').offsetTop+says[i].querySelector('.key').offsetHeight+52:0;
+  const R=m?{x:20,y:kb,w:W-40,h:Math.max(88,H-110-kb)}:{x:W*.53,y:H*.17,w:W*.47-px,h:H*.66},o=[],L=[],fs=m?14:18,big=m?30:56;
+  const put=(a,c)=>a.forEach(q=>o.push([...q,c]));
+  if(i===0){
+    const g=m?5:12,cw=(R.w-g*6)/7,top=cw+g;
+    for(let d=0;d<7;d++){const n=d===6?141:143;put(block(n,R.x+d*(cw+g),R.y+top,cw,R.h-top,1),C.w);L.push([['Пн','Вт','Ср','Чт','Пт','Сб','Вс'][d],R.x+d*(cw+g),R.y+R.h+fs*1.5,fs,C.w]);}
+    const k=o.length-1,hh=o[k][1];o.push([R.x+6*(cw+g),hh-cw-g*.6,cw*.96,C.y]);
+  }else if(i===1){
+    const h1=(R.h-big-20)*.4,h2=(R.h-big-20)*.6,a=block(400,R.x,R.y,R.w,h1);put(a,C.b);
+    const y2=R.y+a.h+big*1.15;const b=block(600,R.x,y2,R.w,h2*1.02);put(b,C.r);
+    L.push(['400',R.x,R.y-12,big,C.b,1],['600',R.x,y2-10,big,C.r,1]);
+  }else if(i===2){
+    const a=block(31,R.x,R.y,R.w,R.h*.36);put(a,C.g);put(block(969,R.x,R.y+a.h+R.h*.06,R.w,R.h*.94-a.h),C.l);
+    L.push(['31',R.x,R.y-12,big,C.g,1]);
+  }else if(i===3){
+    const g=m?14:30,tot=R.w-g*2,S=[[202,C.b],[38,C.g],[141,C.l]];let K=14,ks,c;
+    do{K++;c=tot/K;let a=Math.round((K-3)*202/343);while(202/a<141/(K-3-a))a--;ks=[a,3,K-3-a];}while(Math.max(...S.map(([n],q)=>Math.ceil(n/ks[q])))*c>R.h-big*.6);
+    let x=R.x;S.forEach(([n,col],q)=>{const k=ks[q];for(let j=0;j<n;j++)o.push([x+(j%k)*c,R.y+R.h-(Math.floor(j/k)+1)*c,c*.8,col]);
+      L.push([String(n),x,R.y+R.h-Math.ceil(n/k)*c-12,big,col===C.l?C.n:col,1]);x+=k*c+g;});
+  }else if(i===4){
+    const D=[[243,'Не взял трубку',C.r],[171,'Неверный номер',C.r],[141,'«Потом»',C.b],[108,'Пропал',C.b],[76,'Не подошло',C.n],[14,'Дорого',C.n],[247,'Другое',C.l]],g=m?6:14,cw=(R.w-g*6)/7;
+    const c=Math.min(cw/Math.ceil(Math.sqrt(247*cw/(R.h*.9))),99),k=Math.round(cw/c);
+    D.forEach(([n,t,col],d)=>{const x=R.x+d*(cw+g);for(let j=0;j<n;j++)o.push([x+(j%k)*c,R.y+R.h-(Math.floor(j/k)+1)*c,c*.8,col]);
+      L.push([String(n),x,R.y+R.h-Math.ceil(n/k)*c-9,m?21:34,col===C.l?C.n:col,1]);
+      t.split(' ').reduce((a,w2)=>{const z=a[a.length-1];(z&&(z+' '+w2).length<9)?a[a.length-1]=z+' '+w2:a.push(w2);return a;},[]).forEach((s,q)=>L.push([s,x,R.y+R.h+(m?13:22)*(q+1),m?(W<380?9.4:10.5):15.5,C.n]));});
+  }else{
+    const g=m?16:40,w1=(R.w-g)*.3,w2=(R.w-g)*.7,c=Math.sqrt(w2*R.h*.9/830),k2=Math.floor(w2/c),k1=Math.max(3,Math.round(w1/c));
+    const gr=(n,k,x,pay,col)=>{const rows=Math.ceil(n/k);for(let j=0;j<n;j++){const q=pay.includes(j);o.push([x+(j%k)*c-(q?c*.45:0),R.y+R.h-(Math.floor(j/k)+1)*c-(q?c*.45:0),c*(q?1.7:.8),q?C.g:col]);}return R.y+R.h-rows*c;};
+    const sp=(n,p)=>Array.from({length:p},(_,q)=>Math.floor((q+.5)*n/p)+(q*5)%7);
+    const y1=gr(170,k1,R.x,sp(170,6),C.b),y2=gr(830,k2,R.x+k1*c+g,sp(820,8),C.l);
+    L.push(['170',R.x,y1-12,big,C.b,1],['830',R.x+k1*c+g,y2-12,big,C.n,1],['6 оплат',R.x,R.y+R.h+fs*1.5,fs,C.g],['8 оплат',R.x+k1*c+g,R.y+R.h+fs*1.5,fs,C.g]);
+  }
+  while(o.length<N){const q=o[(o.length*7)%381];o.push([q[0]+q[2]/2,q[1]+q[2]/2,0,C.l]);}
+  return [o,L];
+}
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+function draw(now){
+  const T=calm?1:Math.min(1,(now-t0)/1150);cx.clearRect(0,0,W,H);
+  const top=[];for(let i=0;i<N;i++){const a=from[i],b=to[i],e=ease(Math.max(0,Math.min(1,(T-(i%97)/97*.3)/.7))),q=a.now=[a[0]+(b[0]-a[0])*e,a[1]+(b[1]-a[1])*e,a[2]+(b[2]-a[2])*e,a[3].map((v,k)=>v+(b[3][k]-v)*e)];
+    if(q[2]<.4)continue;if(cur===5&&b[3]===C.g&&!top.includes(i)){top.push(i);continue;}cx.fillStyle=`rgb(${q[3].map(Math.round)})`;cx.beginPath();cx.roundRect(q[0],q[1],q[2],q[2],q[2]*.16);cx.fill();}
+  top.forEach(i=>{const q=from[i].now;cx.fillStyle=`rgb(${q[3].map(Math.round)})`;cx.beginPath();cx.roundRect(q[0],q[1],q[2],q[2],q[2]*.16);cx.fill();});
+  const al=Math.max(0,(T-.72)/.28);if(al)labels.forEach(([s,x,y,f,c,d])=>{cx.globalAlpha=al;cx.fillStyle=`rgb(${c})`;cx.font=d?`800 ${f}px "Sofia Sans Extra Condensed"`:`600 ${f}px "Sofia Sans"`;cx.fillText(s,x,y);cx.globalAlpha=1;});
+  raf=T<1?requestAnimationFrame(draw):0;
+}
+function go(i,snap){
+  cur=i;const [o,L]=scene(i);from=snap||!from.length?o:from.map(a=>a.now||a);to=o;labels=L;
+  says.forEach((s,j)=>{s.classList.toggle('on',i===j);s.setAttribute('aria-hidden',i!==j);});stg.classList.toggle('lt',i>0);
+  cancelAnimationFrame(raf);t0=snap?-1e9:performance.now();draw(performance.now());
+}
+function size(){const r=stg.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);go(cur,true);}
+addEventListener('resize',size);size();document.fonts&&document.fonts.ready.then(()=>Promise.all([document.fonts.load('800 40px "Sofia Sans Extra Condensed"','31'),document.fonts.load('600 16px "Sofia Sans"','Пн')])).then(()=>{if(!raf)go(cur,true);});
+
+/* ---------- навигация ---------- */
+const stops=[...$$('.spacer'),...$$('.slide')],chOf=stops.map(s=>+(s.dataset.ch||0)),theme={w:['#fff','#101C4D'],p:['#E9EFFF','#101C4D'],b:['#2450E6','#fff'],n:['#101C4D','#fff'],y:['#FFC928','#101C4D']};
+let at=-1;
+const top_=s=>s.getBoundingClientRect().top+scrollY;
+function sync(){
+  const mid=scrollY+innerHeight*.5;let i=0;stops.forEach((s,j)=>{if(top_(s)<=mid)i=j;});
+  if(i<says.length&&i!==cur)go(i);
+  const s=stops[i],hdr=stops.filter(q=>top_(q)<=scrollY+30).pop()||stops[0],k=hdr.classList.contains('spacer')?(cur?'w':'b'):['w','p','b','n','y'].find(c=>hdr.classList.contains(c));
+  const b=$('#bar').style;b.setProperty('--bb',theme[k][0]);b.setProperty('--bf',theme[k][1]);
+  if(i!==at){at=i;$('#num').textContent=`${i+1} из ${stops.length}`;$('#prev').disabled=!i;$('#next').disabled=i===stops.length-1;
+    $$('#chs a').forEach((a,c)=>{const ids=chOf.map((q,j)=>q===c?j:-1).filter(j=>j>=0),done=ids.filter(j=>j<=i).length;a.querySelector('u').style.setProperty('--p',done/ids.length);c===chOf[i]?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current');});}
+}
+const jump=d=>{const n=stops[Math.max(0,Math.min(stops.length-1,at+d))];scrollTo({top:top_(n),behavior:calm?'auto':'smooth'});};
+$('#prev').onclick=()=>jump(-1);$('#next').onclick=()=>jump(1);
+addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey||e.target.closest?.('input'))return;const d={ArrowRight:1,PageDown:1,ArrowLeft:-1,PageUp:-1}[e.key];if(d){e.preventDefault();jump(d);}});
+let tick=0;addEventListener('scroll',()=>{if(!tick)tick=requestAnimationFrame(()=>{tick=0;sync();});},{passive:true});addEventListener('resize',sync);
+
+/* ---------- неделя ---------- */
+days.forEach((x,i)=>{const b=document.createElement('button');b.className='day';b.setAttribute('aria-label',x.d+', '+x.t);b.innerHTML=`<b>${x.d}</b><span>${x.t}</span><div>${'<u></u>'.repeat(x.a.length+daily.length)}${x.me.length?'<u class="you"></u>':''}</div>`;b.onclick=()=>showDay(i);$('#days').append(b);});
+function showDay(i){press($$('.day'),i);const x=days[i];$('#dayp').innerHTML=`<div><h3>Агент: ${x.t.toLowerCase()}</h3><ul>${x.a.map(s=>`<li class="k">${s}</li>`).join('')}${daily.map(s=>`<li>${s}</li>`).join('')}</ul></div><div class="me"><h3>Вы</h3><ul>${(x.me.length?x.me:['Ничего. Сообщение придёт только при аварии']).map(s=>`<li>${s}</li>`).join('')}</ul></div>`;}
+showDay(0);
+
+/* ---------- цикл ---------- */
+steps.forEach((s,i)=>{const b=document.createElement('button');b.innerHTML=`<em>${i+1}</em>${s[0]}`;b.onclick=()=>showStep(i);$('#loopB').append(b);});
+function showStep(i){press($$('#loopB button'),i);const s=steps[i];$('#loopP').innerHTML=`<div><h3>${s[1]}</h3><p>${s[2]}</p></div><ul>${s[3].map(x=>`<li>${x}</li>`).join('')}</ul>`;}
 showStep(0);
 
-/* паспорт */
-$$('[data-flip]').forEach(b=>b.onclick=()=>$('#flip').classList.toggle('back'));
+/* ---------- паспорт: поле, значение, откуда, зачем, рамка в % ---------- */
+const fld=[
+ ['Лицо','Ali aka','Распознаёт по ролику и сверяет со списком ваших спикеров','Видно, какое лицо даёт оплаты, а какое только клики',[28,31,44,40]],
+ ['Формат и хук','селфи, вопрос','Первые 3 секунды: селфи, экспертное, отзыв, метафора','Метафоры дают лучший CTR и худшую окупаемость. Это должно быть видно сразу',[3,1.5,94,4]],
+ ['Боль и оффер','работа в России','Расшифровка речи и текст на экране','Подсказывает, какие ролики снимать дальше',[6,76.5,88,14]],
+ ['Акция и срок','до 25.12','Дата и название акции в ролике или в имени файла','Ролик выключается сам в последний день акции',[60,12.5,37,14]],
+ ['Бренд','Ilm Markazi','Логотип и название школы в речи','Чужой ролик не попадёт в кабинет',[3,5.5,35,7.5]],
+ ['Концепция','№4','Сравнивает с уже загруженными роликами','Вариации одной идеи не запускаются как разные тесты',[0,0,100,100]],
+ ['Стадия','в тесте','Данные кабинета и amoCRM','Новый, в тесте, победитель, в бою, устал, не прошёл',[6,91.5,88,4]]];
+fld.forEach((f,i)=>{const b=document.createElement('button');b.innerHTML=`<b>${f[0]}</b><span>${f[1]}</span>`;b.onclick=()=>showF(i);$('#flds').append(b);});
+function showF(i){press($$('#flds button'),i);const f=fld[i],m=$('#mk').style;[m.left,m.top,m.width,m.height]=f[4].map(v=>v+'%');$('#why').innerHTML=`<h3>${f[0]}: ${f[1]}</h3><dl><dt>Откуда агент это берёт</dt><dd>${f[2]}</dd><dt>Зачем</dt><dd>${f[3]}</dd></dl>`;}
+showF(0);
 
-/* симулятор */
+/* ---------- симулятор ---------- */
 const ids=['Spend','Days','Leads','Junk','Sales'];
 function verdict(){
   const [sp,d,l,j,s]=ids.map(k=>+$('#i'+k).value);
   $('#oSpend').textContent='$'+sp;$('#oDays').textContent=d;$('#oLeads').textContent=l;$('#oJunk').textContent=j+'%';$('#oSales').textContent=s;
   const cpl=l?sp/l:null,cps=s?sp/s:null;
-  $('#vCpl').textContent=cpl?'$'+cpl.toFixed(2):'нет лидов';$('#vCps').textContent=cps?'$'+cps.toFixed(0):'нет оплат';
+  $('#vCpl').textContent=cpl?'$'+cpl.toFixed(2).replace('.',','):'нет заявок';$('#vCps').textContent=cps?'$'+cps.toFixed(0):'нет оплат';
   let r;
-  if(l===0&&sp>=107) r=['red','Не прошёл','Потрачено $107 и больше, лидов нет.','Агент ставит объявление на паузу и записывает причину в паспорт.'];
-  else if(d<2||l<100) r=['gry','Рано судить','Нужно 48 часов и 100 лидов. До этого работает только стоп на $107 без лидов.','Агент ничего не меняет и ждёт.'];
-  else if(j>65) r=['red','Не прошёл','Мусор выше 65%. Такие лиды не продаются при любой цене лида.','Агент ставит объявление на паузу. Перед этим проверяет, что недозвон не вырос у всех роликов сразу.'];
+  if(l===0&&sp>=107) r=['red','Не прошёл','Потрачено $107 и больше, заявок нет.','Агент ставит объявление на паузу и записывает причину в паспорт.'];
+  else if(d<2||l<100) r=['gry','Рано судить','Нужно 48 часов и 100 заявок. До этого работает только стоп на $107 без заявок.','Агент ничего не меняет и ждёт.'];
+  else if(j>65) r=['red','Не прошёл','Мусор выше 65%. Такие заявки не продаются при любой цене лида.','Агент ставит объявление на паузу. Перед этим проверяет, что недозвон не вырос у всех роликов сразу.'];
   else if(d<7&&sp<215) r=[j<45?'grn':'blu',j<45?'Кандидат в победители':'Проверка качества пройдена',j<45?'Мусор ниже 45%. Ждём оплат до конца окна.':'Мусор в норме. Итог будет на 7-й день или на $215.','Агент ничего не меняет и ждёт конца окна.'];
   else if(s===0) r=['red','Не прошёл','Окно закрыто, оплат с меткой нет.','Агент ставит объявление на паузу.'];
   else if(cps<50&&j<55) r=['grn','Победитель','Цена оплаты ниже $50, мусор ниже 55%.','Агент переносит объявление в боевую кампанию в ближайший понедельник.'];
   else if(cps>100) r=['red','Не прошёл','Цена оплаты выше $100.','Агент ставит объявление на паузу.'];
   else r=['org','Норма','Цена оплаты между $50 и $100 или мусор выше 55%.','Агент оставляет ролик в резерве: в боевую не переносит, место в тесте освобождает.'];
-  const m={red:'p-red',grn:'p-grn',org:'p-org',blu:'p-blu',gry:'p-gry'},bg={red:'var(--red-l)',grn:'var(--grn-l)',org:'var(--org-l)',blu:'var(--blue-l)',gry:'#EEF0F4'};
-  $('#vPill').className='pill '+m[r[0]];$('#vPill').textContent=d>=7||sp>=215?'итог':d>=2&&l>=100?'проверка качества':'идёт тест';
-  $('#vTitle').textContent=r[1];$('#vWhy').textContent=r[2];$('#vAct').textContent=r[3];$('#vAct').style.background=bg[r[0]];
+  const bg={red:["#D92D2A","#fff"],grn:["#0E8543","#fff"],org:["#101C4D","#fff"],blu:["#2450E6","#fff"],gry:["#E9EFFF","#101C4D"]}[r[0]];
+  $('#vPill').textContent=d>=7||sp>=215?'итог':d>=2&&l>=100?'проверка качества':'идёт тест';
+  $('#vTitle').textContent=r[1];$('#vWhy').textContent=r[2];$('#vAct').textContent=r[3];const vs=$('#ver').style;vs.background=bg[0];vs.color=bg[1];
+  const pos=r[1]==='Победитель'?4:r[0]==='red'?5:r[1]==='Рано судить'?1:r[0]==='org'?3:2;[...$('#pipe').children].forEach((x,i)=>x.classList.toggle('at',i===pos));
 }
 ids.forEach(k=>$('#i'+k).oninput=verdict);
 $$('[data-p]').forEach(b=>b.onclick=()=>{b.dataset.p.split(',').forEach((v,i)=>$('#i'+ids[i]).value=v);verdict();});
 verdict();
 
-/* калькулятор */
+
+/* ---------- калькулятор ---------- */
 let price=5;
 function calc(){
   const bud=+$('#cBud').value;$('#cBudOut').textContent='$'+bud;
@@ -709,27 +667,25 @@ $('#cBud').oninput=calc;
 $$('#cSeg button').forEach(b=>b.onclick=()=>{$$('#cSeg button').forEach(x=>x.setAttribute('aria-pressed',x===b));price=+b.dataset.price;calc();});
 calc();
 
-/* этапы */
-const stages=[
- ['Зрение','Агент должен видеть, какой ролик принёс деньги. Без этого всё остальное работает вслепую.',['Привязка продаж к роликам по номеру телефона','Своя метка в каждой ссылке на Telegram-бота','Проверка свежести данных о сделках перед каждым решением','Статусы сделок уходят в Meta каждый день по расписанию','Код переведён на API v27, версия в одном месте','Исправлен двойной счёт лидов в расчёте цены оплаты'],'От 63% продаж привязаны к объявлению, у остальных виден источник. Meta принимает события без ошибок 7 дней подряд.','Согласие на правку ссылок, по которым реклама ведёт в Telegram-бота'],
- ['Паспорт','У каждого ролика появляются теги и стадия. Библиотека креативов становится базой, по которой можно искать.',['Автотеги при загрузке','Склейка вариаций в концепции','Разметка роликов, которые уже крутились','Экран библиотеки в дашборде с фильтрами по тегам'],'Все активные ролики размечены. Вы проверили 20 паспортов и согласны с тегами.','Список спикеров и календарь акций'],
- ['Тень','Агент проходит полный цикл, но ничего не меняет. Каждый день пишет, что сделал бы.',['Суточный цикл на сервере','Журнал предложенных действий','Сверка с тем, что сделали вы'],'За 14 дней от 80% предложений агента совпали с вашими решениями.','Ваши решения по кабинету в эти две недели'],
- ['Автономия','Агент начинает действовать сам в пределах прав. Вы переходите на недельный отчёт.',['Три кампании: боевая, тестовая, акция','Автопауза, перенос победителей, сдвиг бюджета','Срочные сообщения и команда /stop','Проверка исходов через 3 и 7 дней'],'Четыре недели без ручных правок. Цена оплаты не выше $36.','Потолок суточного бюджета'],
- ['Качество лида','Меняем то, на что оптимизируется Meta, и саму форму.',['Тест формы с кодом из SMS','Вопрос о возрасте с выходом из формы','Перевод боевой кампании на Conversion Leads'],'Мусор ниже 45% на боевой кампании в течение трёх недель.','«Да» на каждый из трёх шагов'],
- ['Самообучение','Агент начинает предлагать правки собственных правил и заказывать ролики.',['Ежемесячный пересчёт порогов','Заказ на съёмку по тегам победителей','Сверка с изменениями Meta раз в месяц'],'Доля верных решений от 70% три месяца подряд.','Себестоимость обучения, чтобы считать прибыль с клиента']
-];
-const tabs=$('#tabs');
-stages.forEach((s,i)=>{const b=document.createElement('button');b.setAttribute('aria-pressed',i===0);b.textContent=`${i}. ${s[0]}`;b.onclick=()=>showStage(i);tabs.append(b);});
-function showStage(i){$$('#tabs button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));const s=stages[i];
-  $('#stage').innerHTML=`<div><h3>Этап ${i}. ${s[0]}</h3><p>${s[1]}</p><ul>${s[2].map(x=>`<li>${x}</li>`).join('')}</ul></div>
-  <div><div class="gate"><b>Условие выхода</b>${s[3]}</div><div class="gate"><b>Что нужно от вас</b>${s[4]}</div></div>`;}
-showStage(0);
 
-/* меню */
-$$('.ifil button').forEach(b=>b.onclick=()=>{$$('.ifil button').forEach(x=>x.setAttribute('aria-pressed',x===b));$$('.idea').forEach(d=>d.hidden=b.dataset.f!=='Все'&&d.dataset.g!==b.dataset.f);});
-const links=$$('.nav a'),secs=links.map(a=>$(a.getAttribute('href')));
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));}}),{rootMargin:'-30% 0px -60% 0px'});
-secs.forEach(s=>io.observe(s));links[0].classList.add('on');
+/* ---------- рычаги ---------- */
+const lev=[['Сигнал отделу продаж','не поднял трубку',27.1,'Агент считает скорость первого звонка и пишет руководителю продаж'],['Код из SMS в форме','неверный и тестовый номер',25.5,'Тест формы в отдельном адсете, сравнение по цене оплаты'],['Вопрос о возрасте','дети 3–14 лет',5.2,'Нецелевой ответ завершает форму'],['Цена в форме до отправки','«думал, бесплатно»',1.7,'Экран подтверждения с ценой'],['Оптимизация на качество','все, кого нельзя продать',60,'Статусы из amoCRM каждый день уходят в Meta, затем меняем цель']];
+$('#lev').innerHTML=lev.map(l=>`<div><b>${l[0]}</b><small>Против: ${l[1]}</small></div><div class="m"><i style="width:${l[2]*1.28}%"></i>${String(l[2]).replace('.',',')}%</div><div>${l[3]}</div>`).join('');
+
+/* ---------- 12 улучшений ---------- */
+const il=$('#il'),ip=$('#ip'),ide=$('.ide');let pick=0;
+ideas.forEach((d,i)=>{const b=document.createElement('button');b.innerHTML=`<i>${d.n}</i><b>${d.t}</b>`;b.onclick=()=>showI(i);il.append(b);});
+const ib=[...il.children];
+function place(){innerWidth<821?ib[pick].after(ip):ide.append(ip);}
+function showI(i){pick=i;press(ib,i);const d=ideas[i];ip.innerHTML=`<h3>${d.t}</h3><p class="f">${d.f}</p><h4>Как работает</h4><p>${d.a}</p><h4>Чем меряем</h4><p>${d.b}</p><h4>Что есть и что нужно</h4><p>${d.c}</p>`;place();}
+['Все',...new Set(ideas.map(d=>d.g))].forEach((g,k)=>{const b=document.createElement('button');b.textContent=g;b.setAttribute('aria-pressed',!k);b.onclick=()=>{press($$('#fil button'),k);ib.forEach((x,i)=>x.hidden=k>0&&ideas[i].g!==g);if(ib[pick].hidden)showI(ib.findIndex(x=>!x.hidden));};$('#fil').append(b);});
+showI(0);addEventListener('resize',place);
+
+/* ---------- этапы ---------- */
+stages.forEach((s,i)=>{const b=document.createElement('button');b.innerHTML=`<em>${i?i+1:'1, идёт сейчас'}</em>${s[0]}`;b.onclick=()=>showStage(i);$('#tabs').append(b);});
+function showStage(i){press($$('#tabs button'),i);const s=stages[i];$('#stageP').innerHTML=`<div><h3>${s[1]}</h3><ul style="margin-top:18px">${s[2].map(x=>`<li>${x}</li>`).join('')}</ul></div><div><div class="gate"><b>Когда этап закончен</b>${s[3]}</div><div class="gate"><b>Что нужно от вас</b>${s[4]}</div></div>`;}
+showStage(0);
+sync();
 </script>
 </body>
 </html>
