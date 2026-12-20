@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI-таргетолог 2.0 — Ilm Markazi</title>
-<meta name="description" content="Как будет работать новый AI-таргетолог Ilm Markazi: где теряются заявки, как агент ведёт рекламу неделю без вас, права и этапы.">
+<meta name="description" content="AI-таргетолог по подписке: предприниматель без опыта ведёт рекламу в Facebook и Instagram. Проект, который обкатывают на школе Ilm Markazi.">
 <meta name="theme-color" content="#2450E6">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -218,6 +218,32 @@ input[type=range]{width:100%;height:26px;margin:4px 0 0;accent-color:var(--blue)
 .art{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:38px}.art>div{background:#fff;border-radius:var(--r);padding:24px 26px}
 .art h3{font-family:var(--disp);font-size:36px;font-weight:800;line-height:1;margin-bottom:10px}.art dl{display:grid;grid-template-columns:130px 1fr;font-size:17px;line-height:1.35}.art dt{padding-right:12px!important}.art dt,.art dd{padding:8px 0;border-top:1px solid var(--line)}.art dt{color:var(--mute)}
 
+/* глава «Подписка» */
+.two{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(28px,4.4vw,76px);align-items:center}
+.cab{display:grid;grid-template-columns:1.25fr repeat(7,1fr);gap:3px;background:var(--navy);color:#fff;border-radius:14px;padding:18px;font-size:clamp(12.5px,1.05vw,15.5px);font-variant-numeric:tabular-nums}
+.cab span{padding:clamp(5px,.95vh,10px) 7px;border-radius:3px;background:#1B2A66;color:#B9C6F2;white-space:nowrap;transition:background .35s,color .35s}.cab .h{background:none;color:#8FA0DC}.cab .hit{background:var(--yel);color:var(--navy);font-weight:700}
+.say4{display:grid;gap:8px}.say4 button{background:var(--pale);border-radius:16px 16px 16px 3px;padding:15px 20px;font-size:clamp(19px,1.6vw,24px);line-height:1.3;transition:background .3s,transform .3s}.say4 button[aria-pressed=true]{background:var(--yel);transform:translateX(-12px)}
+.qa{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(20px,3vw,48px);margin-top:20px}
+.qs>div{padding:11px 0;display:flex;flex-direction:column;align-items:flex-start;gap:5px}.qs span{font-size:16.5px;color:var(--mute)}.qs b{background:var(--yel);border-radius:14px 14px 14px 3px;padding:9px 16px;font-size:19px;font-weight:600;line-height:1.25}
+.made{background:var(--blue);color:#fff;border-radius:14px;padding:26px 30px}.made h3{font-family:var(--disp);font-size:clamp(36px,3.4vw,54px);font-weight:800;line-height:.95}
+.made dl>div{padding:12px 0;border-top:1px solid #5C7BF0}.made dl{margin-top:16px}.made dt{font-size:15.5px;opacity:.85}.made dd{font-size:20px;font-weight:600;line-height:1.3}
+.qs>div,.made dl>div{animation:sw .4s both calc(var(--i)*.07s)}.made dl>div{animation-delay:calc(var(--i)*.07s + .35s)}
+.cst label{display:block;font-size:17px;font-weight:600;margin-top:22px}.cst label b{float:right}.cap .big{font-size:clamp(110px,14vw,236px);color:var(--blue)}.cap p{font-size:21px;line-height:1.4;margin-top:10px;max-width:36ch;min-height:3em}
+.thr{display:grid;grid-template-rows:repeat(3,1fr);gap:6px;height:calc(min(58vh,520px)*var(--h,1));align-self:end;transition:height .25s}.thr div{background:var(--grn);color:#fff;border-radius:8px;padding:14px 22px;display:flex;justify-content:space-between;align-items:center;font-size:19px;font-weight:600}.thr div:first-child{background:var(--blue)}.thr b{font-family:var(--disp);font-size:clamp(36px,4.4vw,72px);font-weight:800;line-height:1}
+.mon{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(28px,5vw,84px);margin-top:34px;min-height:250px;align-items:start}.mon .bub{color:var(--navy);font-size:clamp(21px,1.9vw,28px);line-height:1.35;padding:26px 30px;border-radius:22px 22px 22px 4px}.mon .bub b{font-size:16px;color:var(--mute)}
+.mon h3 i{display:inline-block;width:16px;height:16px;border-radius:3px;margin-right:10px}.mon p{font-size:20px;margin:4px 0 20px 26px}.mon>*{animation:pop .4s cubic-bezier(.2,.9,.3,1.1) both}
+
+/* нововведения и примеры */
+.nv button{grid-template-columns:44px 1fr;padding:6px 14px}.nv button i{font-size:32px}
+.np{border-radius:14px;overflow:hidden;background:#fff;position:sticky;top:92px}.bn{display:grid;grid-template-columns:1fr 1fr}.bn>div{padding:22px 26px;font-size:18px;line-height:1.36;color:var(--mute)}.bn b{display:block;font-size:16px;margin-bottom:4px}.bn>div+div{background:var(--blue);color:#fff}
+.res{padding:24px 26px 26px}.res h4{font-size:16px;color:var(--mute);font-weight:600}.res p{font-size:20px;line-height:1.4;margin-top:6px}.res>*{animation:sw .35s both}
+.cmp{display:grid;grid-template-columns:auto 1fr auto;gap:8px 14px;align-items:center;margin-top:18px;font-size:16.5px}.cmp u{display:block;height:26px;text-decoration:none}.cmp u i{display:block;height:100%;border-radius:3px;background:#C6D2F7;animation:gr .7s cubic-bezier(.2,.7,.2,1) both;transform-origin:left}.cmp u:nth-of-type(2) i{background:var(--blue)}@keyframes gr{from{transform:scaleX(0)}}
+.out{display:flex;align-items:center;gap:22px;margin-top:20px;background:var(--yel);border-radius:10px;padding:16px 22px 18px}.out .big{font-size:clamp(50px,5vw,84px);white-space:nowrap}.out span+span{font-size:18.5px;font-weight:600;line-height:1.25}
+.ex{display:grid;grid-template-columns:1.5fr 1fr;margin-top:32px;background:var(--yel);color:var(--navy);border-radius:14px;max-width:1180px}.ex>*{padding:20px 26px}.ex p{font-size:18.5px;line-height:1.4}.ex p b{display:block;font-size:16px}.ex div{display:flex;align-items:center;gap:18px;font-weight:600;font-size:17px;line-height:1.25}.ex .big{font-size:clamp(46px,4.2vw,72px);white-space:nowrap}
+.exi{background:var(--yel);border-radius:10px;padding:14px 18px 16px;margin-top:16px;font-size:18.5px;line-height:1.38}.exi b{display:block;font-size:16px}
+.slide{position:relative;border-radius:30px 30px 0 0;margin-top:-30px;padding-bottom:118px}.slide:last-child{padding-bottom:92px}
+.asks{grid-template-columns:repeat(4,1fr)}
+
 /* появление: каждая анимация показывает смысл слайда */
 .js .vs .s{clip-path:inset(0 100% 0 0)}.js .seen .vs .s{clip-path:inset(0 0 0 0);transition:clip-path .7s cubic-bezier(.6,0,.2,1) calc(var(--i)*.16s + .3s)}
 .js .day u{opacity:0;transform:translateY(-120px)}.js .seen .day u{opacity:1;transform:none;transition:transform .55s cubic-bezier(.3,0,.3,1) calc(var(--i)*.035s),opacity .2s calc(var(--i)*.035s)}
@@ -241,6 +267,10 @@ input[type=range]{width:100%;height:26px;margin:4px 0 0;accent-color:var(--blue)
   .say .lead{font-size:16.5px;margin-top:12px;line-height:1.38}.say .src{display:none}.key{margin-top:14px;font-size:14.5px;gap:6px 14px}
   .hd{grid-template-columns:1fr}.hd .lead{margin:0}
   .rl{grid-template-columns:1fr 1fr;gap:26px 14px}.rl .fr{max-height:none}
+  .two,.qa,.mon,.ex,.asks{grid-template-columns:1fr}.chs a{font-size:11.5px}.slide{border-radius:20px 20px 0 0;margin-top:-20px}
+  .cab{font-size:10.5px;padding:8px;gap:2px;grid-template-columns:1.3fr repeat(7,1fr)}.cab span{padding:5px 2px;text-align:center;overflow:hidden}.cab .h{font-size:9.5px;padding:5px 0}.say4 button[aria-pressed=true]{transform:none}
+  .ex>*{padding:16px 20px}.ex>div{padding-top:0}.made{padding:20px}.thr{height:270px}.mon{min-height:430px;align-content:start}.mon .bub{padding:18px 20px;font-size:20px}
+  .np{position:static;margin:4px 0 10px}.bn{grid-template-columns:1fr}.bn>div,.res{padding:16px 18px}.out{padding:14px 18px;gap:14px}.il.nv button{grid-template-columns:34px 1fr;padding:10px}
   .run,.gain,.art{grid-template-columns:1fr}.case .then{min-height:0}.clk{font-size:112px}.run>div:first-child{display:grid;grid-template-columns:auto 1fr;gap:0 20px;align-items:end}.run .clk{grid-column:1/-1}.go{margin:14px 0 0;justify-self:end}.log button{grid-template-columns:56px 1fr;font-size:16.5px;padding:8px}.gain canvas{height:300px}.gain>div:first-child{order:2}.art dl{grid-template-columns:112px 1fr}.ph{min-height:610px}.fs{display:none!important}
   .c2,.c3,.c4,.dayp,.pan,.sim,.calc,.ide,.rts,.start,.asks,.camp{grid-template-columns:1fr}
   .c4.fuse{grid-template-columns:1fr 1fr}
@@ -266,11 +296,12 @@ input[type=range]{width:100%;height:26px;margin:4px 0 0;accent-color:var(--blue)
 <header class="bar" id="bar">
   <strong>AI-таргетолог 2.0</strong>
   <nav class="chs" id="chs" aria-label="Главы">
-    <a href="#s0" data-c="0"><i><u></u></i>Где теряем</a>
-    <a href="#diff" data-c="1"><i><u></u></i>Агент</a>
-    <a href="#biz" data-c="2"><i><u></u></i>Продажи</a>
-    <a href="#rights" data-c="3"><i><u></u></i>Контроль</a>
-    <a href="#road" data-c="4"><i><u></u></i>План</a>
+    <a href="#s0" data-c="0"><i><u></u></i>Потери</a>
+    <a href="#plain" data-c="1"><i><u></u></i>Подписка</a>
+    <a href="#diff" data-c="2"><i><u></u></i>Агент</a>
+    <a href="#biz" data-c="3"><i><u></u></i>Продажи</a>
+    <a href="#rights" data-c="4"><i><u></u></i>Контроль</a>
+    <a href="#road" data-c="5"><i><u></u></i>План</a>
   </nav>
   <div class="ctl"><button id="prev" aria-label="Назад"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span id="num"></span><button id="next" aria-label="Дальше"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><button class="fs" id="fs" aria-label="На весь экран" title="На весь экран, клавиша F"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></div>
 </header>
@@ -280,8 +311,8 @@ input[type=range]{width:100%;height:26px;margin:4px 0 0;accent-color:var(--blue)
   <div class="stage" id="stg">
     <canvas id="cv" aria-hidden="true"></canvas>
     <div class="say on">
-      <h1>Неделя без&nbsp;вас.<br>Кабинет работает сам.</h1>
-      <p class="lead">Агент каждый день разбирает заявки, судит ролики по цене оплаты и двигает бюджет в разрешённых пределах.</p>
+      <h1>Ведите рекламу, не&nbsp;разбираясь в&nbsp;рекламе</h1>
+      <p class="lead">Подписка на агента, который сам запускает, проверяет и выключает объявления в Facebook и Instagram. Вы отвечаете на один вопрос в неделю.</p>
       <div class="key"><span><i style="background:#fff"></i>заявки за неделю</span><span><i style="background:var(--yel)"></i>ваше участие: одно сообщение</span></div>
     </div>
     <div class="say">
@@ -318,37 +349,68 @@ input[type=range]{width:100%;height:26px;margin:4px 0 0;accent-color:var(--blue)
   <div id="spacers"></div>
 </section>
 
-<section class="slide w" id="diff" data-ch="1">
-  <h2>Что изменится в новой версии</h2>
-  <div class="body vs">
-    <div class="h"></div><div class="h">Сейчас</div><div class="h">Версия 2</div>
-    <div class="t">Кто решает</div><div class="o">Вы просите, под просьбу пишется разовый скрипт. Их уже 61</div><div class="s">Агент сам сверяет кабинет с правилами раз в сутки</div>
-    <div class="t">Как судим ролик</div><div class="o">По цене заявки</div><div class="s">По цене оплаты и доле мусора</div>
-    <div class="t">Когда выключаем</div><div class="o">Каждый раз решаем заново</div><div class="s">По порогам, заданным до запуска</div>
-    <div class="t">Помогло ли</div><div class="o">Никто не проверяет</div><div class="s">Проверка через 3 и 7 дней, с откатом</div>
-    <div class="t">Ваше время</div><div class="o">Просьбы почти каждый день</div><div class="s">Одно сообщение в неделю</div>
+<section class="slide w" id="plain" data-ch="1">
+  <div class="hd"><h2>В кабинете 56 чисел. Вам нужны четыре строки</h2><p class="lead">Агент читает таблицу за вас и пишет итог обычными словами. Нажмите на строку, чтобы увидеть, откуда она взялась.</p></div>
+  <div class="body two">
+    <div class="cab" id="cab" aria-hidden="true"><span class="h"></span><span class="h">Расход</span><span class="h">Показы</span><span class="h">CPM</span><span class="h">CTR</span><span class="h">Частота</span><span class="h">Заявки</span><span class="h">Оплаты</span><span class="h">Ролик 1</span><span data-k="0">$9</span><span>3 100</span><span>$2,90</span><span>1,9%</span><span>1,2</span><span data-k="1">10</span><span data-k="2">1</span><span class="h">Ролик 2</span><span data-k="0">$7</span><span>2 600</span><span>$2,69</span><span>1,4%</span><span>1,3</span><span data-k="1">8</span><span data-k="2">0</span><span class="h">Ролик 3</span><span data-k="0">$6</span><span>1 900</span><span>$3,16</span><span>2,2%</span><span>1,1</span><span data-k="1">6</span><span data-k="2">1</span><span class="h">Ролик 4</span><span data-k="0">$5</span><span>1 800</span><span>$2,78</span><span>1,1%</span><span>1,6</span><span data-k="1">5</span><span data-k="2">0</span><span class="h">Ролик 5</span><span data-k="0">$4</span><span>1 500</span><span>$2,67</span><span>0,9%</span><span>1,4</span><span data-k="1">3</span><span data-k="2">0</span><span class="h">Ролик 6</span><span data-k="0">$3</span><span>900</span><span>$3,33</span><span>1,7%</span><span>1,0</span><span data-k="1">2</span><span data-k="2">0</span><span class="h">Ролик 7</span><span data-k="0">$2</span><span>700</span><span>$2,86</span><span>1,2%</span><span>1,1</span><span data-k="1">1</span><span data-k="2">0</span><span class="h">Ролик 8</span><span data-k="0">$2</span><span>800</span><span>$2,50</span><span>0,8%</span><span>1,2</span><span data-k="1">1</span><span data-k="2">0</span></div>
+    <div class="say4" id="say4" role="group" aria-label="Сообщение агента">
+      <button>Вчера потратили <b>$38</b>.</button>
+      <button>Пришли <b>36 заявок</b>, примерно по доллару.</button>
+      <button>Заплатили <b>двое</b>.</button>
+      <button>Ролик 8 пока не трогаю: данных мало. <b>От вас ничего не нужно.</b></button>
+    </div>
   </div>
-  <details class="more"><summary>Все 13 отличий</summary><div class="in wrap"><table class="tbl">
-    <thead><tr><th>Задача</th><th>Версия 1, сейчас</th><th>Версия 2</th></tr></thead>
-    <tbody>
-      <tr><td><b>Кто решает</b></td><td class="was">Вы пишете просьбу, под неё пишется разовый скрипт. Таких скриптов 61</td><td class="now">Агент раз в сутки сам сверяет кабинет с правилами</td></tr>
-      <tr><td><b>По чему судим</b></td><td class="was">Утренний отчёт о цене лида, хотя она у всех адсетов одинаковая</td><td class="now">Цена оплаты и доля мусора по каждому ролику</td></tr>
-      <tr><td><b>Тест ролика</b></td><td class="was">Правил выхода нет, решение каждый раз заново</td><td class="now">Стадии с порогами, заданными до запуска</td></tr>
-      <tr><td><b>Что известно о ролике</b></td><td class="was">Имя файла</td><td class="now">Паспорт: лицо, хук, боль, акция и срок, стадия</td></tr>
-      <tr><td><b>Чужой ролик в кабинете</b></td><td class="was">Случилось 12.12: ушли ролики другого проекта</td><td class="now">Ролик без подтверждённого бренда не запускается</td></tr>
-      <tr><td><b>Акция</b></td><td class="was">Продлевается и выключается руками</td><td class="now">Выключается сама в день окончания, бюджет возвращается в боевую</td></tr>
-      <tr><td><b>Бюджет</b></td><td class="was">Срочные сдвиги по просьбе, шесть раз за декабрь</td><td class="now">Плановый сдвиг раз в 3–5 дней, шаг до 20%</td></tr>
-      <tr><td><b>Свежесть данных</b></td><td class="was">Не проверяется. Копия сделок на компьютере обрывалась на 29.11, и отчёт по ней был неверным</td><td class="now">Если данные старше суток, агент ничего не меняет и пишет вам</td></tr>
-      <tr><td><b>Связь с Meta</b></td><td class="was">Статусы сделок уходят, только когда скрипт запустят руками</td><td class="now">Каждый день по расписанию</td></tr>
-      <tr><td><b>Проверка результата</b></td><td class="was">Никто не возвращается к решению</td><td class="now">Через 3 и 7 дней, с предложением отката</td></tr>
-      <tr><td><b>Аварии</b></td><td class="was">Следит только за списаниями</td><td class="now">Шесть видов: списание, отклонение, остановка заявок, потеря лида, скачок цены, нет данных CRM</td></tr>
-      <tr><td><b>Версия API</b></td><td class="was">Записана в 313 местах, старая удаляется 21.01</td><td class="now">Одно место, предупреждение за 60 дней</td></tr>
-      <tr><td><b>Ваше время</b></td><td class="was">Просьбы почти каждый день</td><td class="now">Одно сообщение в неделю</td></tr>
-    </tbody>
-  </table></div><p class="src">Столбец «Версия 2» описывает проект. Он станет фактом по мере прохождения этапов. Переход на API v27 и поиск оплат по номеру уже сделаны.</p></details>
+  <details class="more"><summary>Пять слов, которые встретятся дальше</summary><div class="in cols c3">
+    <div><h3>Заявка</h3><p>Человек оставил имя и телефон. Это ещё не покупка.</p></div>
+    <div><h3>Цена оплаты</h3><p>Сколько рекламы ушло на одного человека, который заплатил.</p></div>
+    <div><h3>Мусор</h3><p>Заявки, которые нельзя продать: неверный номер, ребёнок, не берёт трубку.</p></div>
+    <div><h3>Адсет</h3><p>Группа объявлений с общим бюджетом и аудиторией.</p></div>
+    <div><h3>Хук</h3><p>Первые секунды ролика, из-за которых его досматривают.</p></div></div></details>
+  <p class="src">Пример с условными цифрами.</p>
 </section>
 
-<section class="slide w" id="cases" data-ch="1">
+<section class="slide p" id="sub" data-ch="1">
+  <div class="hd"><h2>Пять вопросов вместо настроек</h2><p class="lead">Вы рассказываете о бизнесе так, как рассказали бы знакомому. Выберите пример и посмотрите, что соберёт агент.</p></div>
+  <div class="pre" id="nP" style="margin-top:28px"></div>
+  <div class="body qa"><div class="qs" id="nQ" aria-live="polite"></div><div class="made"><h3>Агент собрал</h3><dl id="nA"></dl></div></div>
+  <p class="src">Так подключение задумано. Ответы, тексты и цифры в примерах условные.</p>
+</section>
+
+<section class="slide w" id="cost" data-ch="1">
+  <div class="hd"><h2>Сколько можно платить за клиента</h2><p class="lead">Главный вопрос новичка. Агент считает ответ от вашей прибыли и выключает всё, что дороже.</p></div>
+  <div class="body two cst">
+    <div><div class="cap"><span class="big" id="kMax"></span><p id="kT" aria-live="polite"></p></div>
+      <label>Прибыль с одной продажи <b id="kPo"></b><input type="range" id="kP" min="30" max="900" step="30" value="300"></label>
+      <label>Бюджет в день <b id="kBo"></b><input type="range" id="kB" min="5" max="100" step="5" value="25"></label></div>
+    <div class="thr" id="thr" aria-hidden="true"><div><span>Реклама</span><b></b></div><div><span>Вам</span><b></b></div><div><span>Вам</span><b></b></div></div>
+  </div>
+  <p class="src">Правило «на рекламу не больше трети прибыли с клиента» взято из нашей базы знаний. Это осторожная отправная точка, а не закон. Прибыль считайте после себестоимости.</p>
+</section>
+
+<section class="slide n" id="month" data-ch="1">
+  <div class="hd"><h2>Первый месяц без таргетолога</h2><p class="lead">Стоматология, $25 в день, рекламу раньше не запускали. Листайте по дням.</p></div>
+  <div class="body track" id="mB" role="group" aria-label="Дни месяца"></div>
+  <div class="mon" id="mP" aria-live="polite"></div>
+  <p class="src">Пример с условными цифрами, а не обещание результата.</p>
+</section>
+
+<section class="slide w" id="offer" data-ch="1">
+  <h2>Что вы получаете по подписке</h2>
+  <div class="body rts">
+    <div style="background:var(--blue);color:#fff"><h3>Берёт на себя агент</h3><p>Каждый день, без напоминаний</p><ul><li>Настраивает и запускает объявления</li><li>Проверяет ролики и выключает слабые</li><li>Переводит деньги на то, что продаёт</li><li>Пишет задание, какой ролик снять</li><li>Сообщает об аварии в тот же день</li><li>Объясняет каждое решение простыми словами</li></ul></div>
+    <div style="background:var(--yel)"><h3>Остаётся за вами</h3><p>То, что знаете только вы</p><ul><li>Снять ролик на телефон по заданию</li><li>Перезвонить людям, которые оставили заявку</li><li>Отметить, кто купил</li><li>Ответить на один вопрос в неделю</li><li>Платить за показы напрямую Meta</li></ul></div>
+    <div style="background:var(--navy);color:#fff"><h3>Честные границы</h3><p>Чего подписка не обещает</p><ul><li>Число клиентов никто не гарантирует</li><li>Слабое предложение реклама не спасёт</li><li>Без звонка заявка не станет покупкой</li><li>Первые недели уходят на проверку роликов</li></ul></div>
+  </div>
+  <p class="src">Это проект. Сейчас агента обкатывают на школе Ilm Markazi. Другим бизнесам подписка откроется, когда он четыре недели проработает там без ручных правок. Цена ещё не назначена.</p>
+</section>
+
+<section class="slide p" id="diff" data-ch="2">
+  <div class="hd"><h2>13 нововведений, и что даёт каждое</h2><p class="lead">Выберите любое. Справа видно, как было, как станет и сколько это сберегает на живом примере.</p></div>
+  <div class="ide"><div class="il nv" id="nl"></div><div class="np" id="np" aria-live="polite"></div></div>
+  <p class="src">«Как станет» описывает проект и станет фактом по мере этапов. Переход на API v27 и поиск оплат по номеру уже сделаны. Сравнение Alif 2 и Ikki построено на 11 и 15 оплатах за 19.11—18.12.2026: это мало для точного вывода.</p>
+</section>
+
+<section class="slide w" id="cases" data-ch="2">
   <div class="hd"><h2>Три случая, которые уже были</h2><p class="lead">Не теория. Каждый случай произошёл в нашем кабинете, и под каждый у агента есть правило.</p></div>
   <div class="body cols c3">
     <div class="case"><svg viewBox="0 0 340 150" aria-hidden="true"><rect x="10" y="8" width="76" height="134" rx="8" fill="#2450E6"/><rect x="20" y="20" width="44" height="14" rx="2" fill="#fff"/><rect x="104" y="8" width="76" height="134" rx="8" fill="#2450E6"/><rect x="114" y="20" width="44" height="14" rx="2" fill="#fff"/><rect x="198" y="8" width="76" height="134" rx="8" fill="#C6D2F7"/><rect x="208" y="20" width="44" height="14" rx="2" fill="#56607F"/><g class="st"><rect x="184" y="58" width="104" height="40" rx="4" fill="#D92D2A"/><text x="236" y="86" text-anchor="middle" font-family="Sofia Sans Extra Condensed" font-weight="800" font-size="28" fill="#fff">Не наш</text></g></svg>
@@ -361,19 +423,13 @@ input[type=range]{width:100%;height:26px;margin:4px 0 0;accent-color:var(--blue)
   <p class="src">Высота столбцов во втором рисунке условная. В третьем случае видна связь по времени, а не доказанная причина.</p>
 </section>
 
-<section class="slide b" id="week" data-ch="1">
+<section class="slide b" id="week" data-ch="2">
   <h2>Семь дней агента</h2>
   <div class="body week" id="days" role="group" aria-label="Дни недели"></div>
   <div class="dayp" id="dayp" aria-live="polite"></div>
 </section>
 
-<section class="slide w" id="loop" data-ch="1">
-  <div class="hd"><h2>Каждые сутки шесть шагов</h2><p class="lead">Каждый шаг остаётся в журнале. Любое действие можно объяснить и откатить.</p></div>
-  <div class="body track" id="loopB" role="group" aria-label="Шаги цикла"></div>
-  <div class="pan" id="loopP" aria-live="polite"></div>
-</section>
-
-<section class="slide n" id="dayrun" data-ch="1">
+<section class="slide n" id="dayrun" data-ch="2">
   <div class="hd"><h2>Один день, минута за минутой</h2><p class="lead">Агент нашёл слабый ролик, перепроверил себя и выключил его, пока вы спали.</p></div>
   <div class="body run">
     <div><div class="clk" id="clk" aria-hidden="true">04:30</div><div><div class="lim" id="lim"><u></u><u></u><u></u></div><span id="limT">Действий сегодня: 0 из 3</span></div><button class="go" id="goB">Проиграть ещё раз</button></div>
@@ -382,7 +438,7 @@ input[type=range]{width:100%;height:26px;margin:4px 0 0;accent-color:var(--blue)
   <p class="src">Пример дня. Время и цифры условные, пороги настоящие.</p>
 </section>
 
-<section class="slide p" id="pass" data-ch="1">
+<section class="slide p" id="pass" data-ch="2">
   <div class="hd"><h2>Агент сам смотрит ролик</h2><p class="lead">И заполняет паспорт. Нажмите на поле, чтобы увидеть, где он это нашёл.</p></div>
   <div class="body pass">
     <div class="reel" aria-hidden="true">
@@ -392,19 +448,20 @@ input[type=range]{width:100%;height:26px;margin:4px 0 0;accent-color:var(--blue)
     <div class="flds" id="flds" role="group" aria-label="Поля паспорта"></div>
     <div class="why" id="why" aria-live="polite"></div>
   </div>
+  <div class="ex"><p><b>Пример</b>Вы сняли десять роликов и забыли, где какой. Спрашиваете: «Какие ролики с вопросом в начале приводят покупателей?» Агент показывает список с ценой оплаты.</p><div><span class="big">1 вопрос</span><span>вместо просмотра всех роликов</span></div></div>
   <details class="more"><summary>Жизнь одного ролика по дням</summary><div class="in track">
     <div style="background:#fff"><em>16.12</em>Загружен, теги проставлены</div><div style="background:#fff"><em>16.12</em>Тест запущен, $30 в день</div><div style="background:#fff"><em>18.12</em>48 часов: мусор 41%</div><div style="background:#fff"><em>23.12</em>Итог по цене оплаты</div><div style="background:#fff"><em>25.12</em>Акция кончается, автопауза</div></div>
     <p class="src">Пример. Если агент не уверен в теге, он ставит пометку «проверить» и не запускает ролик без вас. Так закрывается случай 12.12, когда в кабинет ушли ролики другого проекта.</p></details>
 </section>
 
-<section class="slide p" id="reels" data-ch="1">
+<section class="slide p" id="reels" data-ch="2">
   <div class="hd"><h2>Дешёвая заявка обманывает</h2><p class="lead">Четыре наших ролика. Переключите, по чему судим, и посмотрите, как меняется порядок.</p></div>
   <div class="pre" id="rS" style="margin-top:28px"><button type="button">По цене заявки</button><button type="button">По цене оплаты</button></div>
   <div class="rl" id="rl" style="margin-top:20px"><div class="rc" data-l="1.20" data-p="41.3"><button type="button" aria-label="Target 3: включить звук"><span class="fr"><video src="v/target3.mp4" poster="v/target3.jpg" muted loop playsinline preload="none"></video></span><em>Звук</em></button><h3>Target 3, 25 оплат</h3><dl><div><dt>Заявка</dt><dd class="l">$1,20</dd></div><div><dt>Оплата</dt><dd class="p">$41</dd></div></dl></div><div class="rc" data-l="1.32" data-p="38.1"><button type="button" aria-label="Ikki: включить звук"><span class="fr"><video src="v/ikki.mp4" poster="v/ikki.jpg" muted loop playsinline preload="none"></video></span><em>Звук</em></button><h3>Ikki, 15 оплат</h3><dl><div><dt>Заявка</dt><dd class="l">$1,32</dd></div><div><dt>Оплата</dt><dd class="p">$38</dd></div></dl></div><div class="rc" data-l="0.85" data-p="53.2"><button type="button" aria-label="Alif 2: включить звук"><span class="fr"><video src="v/alif2.mp4" poster="v/alif2.jpg" muted loop playsinline preload="none"></video></span><em>Звук</em></button><h3>Alif 2, 11 оплат</h3><dl><div><dt>Заявка</dt><dd class="l">$0,85</dd></div><div><dt>Оплата</dt><dd class="p">$53</dd></div></dl></div><div class="rc" data-l="0.91" data-p="38.3"><button type="button" aria-label="Ali aka t7: включить звук"><span class="fr"><video src="v/alit7.mp4" poster="v/alit7.jpg" muted loop playsinline preload="none"></video></span><em>Звук</em></button><h3>Ali aka t7, 11 оплат</h3><dl><div><dt>Заявка</dt><dd class="l">$0,91</dd></div><div><dt>Оплата</dt><dd class="p">$38</dd></div></dl></div></div>
   <p class="src">Кабинет и amoCRM, 19.11—18.12.2026, копии одного ролика сложены. Считаем только оплаты с меткой ролика. По 11—25 оплат на ролик: этого мало для точного рейтинга, а по акционным роликам часть заявок ещё в работе.</p>
 </section>
 
-<section class="slide w" id="test" data-ch="1">
+<section class="slide w" id="test" data-ch="2">
   <div class="hd"><h2>Проверьте вердикт сами</h2><p class="lead">Правила выхода известны до запуска. Выберите случай или подвигайте цифры.</p></div>
   <div class="body track" id="pipe">
     <div>Новый<small>Паспорт заполнен, ждёт места</small></div><div>В тесте<small>Стоп на $107 без единой заявки</small></div><div>Проверка качества<small>48 часов и 100 заявок</small></div><div>Итог<small>7 дней или $215</small></div><div>Победитель<small>Перенос в боевую с лайками</small></div><div>Выключен<small>Причина записана в паспорт</small></div>
@@ -420,6 +477,7 @@ input[type=range]{width:100%;height:26px;margin:4px 0 0;accent-color:var(--blue)
     </div>
     <div class="ver" id="ver" aria-live="polite"><span id="vPill"></span><div class="v" id="vTitle"></div><p id="vWhy"></p><dl><div><dt>Цена заявки</dt><dd id="vCpl"></dd></div><div><dt>Цена оплаты</dt><dd id="vCps"></dd></div></dl><div class="act" id="vAct"></div></div>
   </div>
+  <div class="ex"><p><b>Пример</b>Из десяти новых роликов семь не дали ни одной заявки. Агент остановил каждый на $107, не дожидаясь полного лимита $215.</p><div><span class="big">$756</span><span>осталось на следующие ролики</span></div></div>
   <details class="more"><summary>Другие правила теста</summary><div class="in cols c3">
     <div><h3>Выключать ролик или адсет</h3><p>Ролик — если он провалился в нормальном адсете. Адсет — если ему не хватает результатов в неделю для выхода из обучения.</p></div>
     <div><h3>Усталость</h3><p>Ролик устал, когда его цена результата вдвое выше собственной базы. Частота показов сама по себе не причина для паузы.</p></div>
@@ -427,7 +485,7 @@ input[type=range]{width:100%;height:26px;margin:4px 0 0;accent-color:var(--blue)
     <p class="src">Пороги $107 и $215, мусор 45% и 65%, цена оплаты $50 и $100 уже записаны в правилах агента после аудита. Порог «100 заявок» и «мусор ниже 55% для победителя» предложены в этом проекте и ждут вашего согласия.</p></details>
 </section>
 
-<section class="slide b" id="struct" data-ch="1">
+<section class="slide b" id="struct" data-ch="2">
   <h2>Три кампании вместо одной</h2>
   <div class="body camp">
     <div style="background:#fff;color:var(--navy)"><h3>Боевая</h3><p>Около 85% расхода. Здесь только победители теста, бюджет на уровне кампании.</p></div>
@@ -441,19 +499,21 @@ input[type=range]{width:100%;height:26px;margin:4px 0 0;accent-color:var(--blue)
       <div class="seg" id="cSeg"><button data-price="1" aria-pressed="false">Заявка, $1</button><button data-price="5" aria-pressed="true">Квалифицированная, $5</button><button data-price="34" aria-pressed="false">Оплата, $34</button></div></div>
     <div><div class="cnt"><span class="big" id="cN"></span><span id="cTxt" aria-live="polite"></span></div><div class="bars" id="cBars"></div></div>
   </div>
+  <div class="ex"><p><b>Пример</b>Бюджет $15 в день, а хочется проверить восемь аудиторий. Агент оставит две: на восемь денег не хватит, и ни одна не наберёт данных.</p><div><span class="big">2 из 8</span><span>зато у каждой хватает заявок</span></div></div>
   <p class="src">Формула Meta: недельный бюджет делим на цену результата, умноженную на 50. Цена квалифицированной заявки $5 — оценка по аудиту, точное число появится после этапа «Зрение».</p>
 </section>
 
-<section class="slide w" id="leads" data-ch="1">
+<section class="slide w" id="leads" data-ch="2">
   <div class="hd"><h2>Дешевле заявка не станет, но станет чище</h2><p class="lead">Цена заявки уже у нижней границы, $0,94. Красным показано, сколько заявок теряем сейчас по каждой причине.</p></div>
   <div class="body lev" id="lev"></div>
+  <div class="ex"><p><b>Пример</b>Из 100 заявок у 25 неверный номер. На каждую уходит три попытки по две минуты. Код из SMS убирает такие номера ещё в форме.</p><div><span class="big">2,5 часа</span><span>менеджер тратит на живых людей</span></div></div>
   <details class="more"><summary>Как это попадает в Meta</summary><div class="in cols c2">
     <div><h3>Лестница событий</h3><p>Заявка, затем «дозвонились», затем «квалифицирован», затем «оплата». Meta требует, чтобы целевая ступень случалась у 1–40% заявок в течение 28 дней. Оплата (3,07%, половина за 2,2 дня) подходит, но оплат мало. «Квалифицирован» даёт в пять-шесть раз больше событий.</p></div>
     <div><h3>Реклама или продажи</h3><p>Перед паузой дорогого адсета агент проверяет обработку: долю недозвона и время до первого звонка. Если заявки целевые, но не обработаны, он не трогает рекламу и сообщает руководителю продаж.</p></div></div></details>
   <p class="src">Доля от всех заявок, аудит 22.05—21.08.2026. Группы пересекаются: последняя строка — весь мусор целиком.</p>
 </section>
 
-<section class="slide p" id="meta" data-ch="1">
+<section class="slide p" id="meta" data-ch="2">
   <div class="hd"><h2>Плана Meta на 2027 год не существует</h2><p class="lead">Платные гайды пересказывают то, что Meta уже опубликовала. Для нас важны три вещи.</p></div>
   <div class="body cols c3">
     <div><span class="big">Ролик</span><h3 style="margin-top:14px">и есть таргетинг</h3><p>Разные лица и идеи приводят разных людей. Аудиторию держим широкой, разнообразие делаем в роликах.</p></div>
@@ -480,14 +540,14 @@ input[type=range]{width:100%;height:26px;margin:4px 0 0;accent-color:var(--blue)
     <p class="src">«Порог похожести 60%», «Entity ID» и «обновление Andromeda в октябре 2026» встречаются только в сторонних блогах. В правила агента они не попадают. Источники: engineering.fb.com, ai.meta.com, developers.facebook.com, business.meta.com (гайд от 21.10.2026).</p></details>
 </section>
 
-<section class="slide p" id="biz" data-ch="2" style="justify-content:flex-start">
+<section class="slide p" id="biz" data-ch="3" style="justify-content:flex-start">
   <div class="hd"><h2>12 способов получить больше оплат</h2><p class="lead">Реклама приводит заявку, а деньги решаются дальше: кто позвонил, что предложил, вернулся ли к человеку.</p></div>
   <div class="fil" id="fil" role="group" aria-label="Фильтр"></div>
   <div class="ide"><div class="il" id="il"></div><div class="ip" id="ip" aria-live="polite"></div></div>
   <p class="src">Цифры из amoCRM: 19 109 заявок из форм Facebook и 279 оплат, заявки с 13.10 по 12.12.2026. Звонки за две недели, 28.11—12.12, по заявкам с 9 до 20 часов. Сравнение менеджеров за 30 дней. Это связи в данных, а не доказанные причины, поэтому каждое улучшение проверяется на части заявок.</p>
 </section>
 
-<section class="slide w" id="gain" data-ch="2">
+<section class="slide w" id="gain" data-ch="3">
   <div class="hd"><h2>Чистая заявка выгоднее дешёвой</h2><p class="lead">Бюджет один и тот же. Подвигайте и посмотрите, сколько людей заплатит.</p></div>
   <div class="body gain">
     <div>
@@ -502,7 +562,7 @@ input[type=range]{width:100%;height:26px;margin:4px 0 0;accent-color:var(--blue)
   <p class="src">Расчёт от аудита: при 60% мусора из 1 000 заявок платит 31 человек. Допущение: доля оплат среди пригодных заявок не меняется. На практике её нужно проверять тестом. «Цель агента» берёт мусор 45%, а подорожание 15% — условное.</p>
 </section>
 
-<section class="slide b" id="first" data-ch="2">
+<section class="slide b" id="first" data-ch="3">
   <h2>С чего начать</h2>
   <div class="body start">
     <div><h3>Три шага с самым быстрым эффектом</h3><ol>
@@ -513,7 +573,7 @@ input[type=range]{width:100%;height:26px;margin:4px 0 0;accent-color:var(--blue)
   </div>
 </section>
 
-<section class="slide w" id="rights" data-ch="3">
+<section class="slide w" id="rights" data-ch="4">
   <h2>Что агенту можно, а что нельзя</h2>
   <div class="body rts">
     <div style="background:var(--blue);color:#fff"><h3>Делает сам</h3><p>В пределах лимитов, с записью и откатом</p><ul>
@@ -526,12 +586,13 @@ input[type=range]{width:100%;height:26px;margin:4px 0 0;accent-color:var(--blue)
   <div class="cols c4 fuse">
     <div><b class="big">3</b><span>действия в сутки максимум</span></div><div><b class="big">72 ч</b><span>между изменениями одного адсета</span></div><div><b class="big">20%</b><span>наибольший шаг бюджета за раз</span></div><div><b class="big">/stop</b><span>агент считает, но ничего не меняет</span></div>
   </div>
+  <div class="ex"><p><b>Пример</b>Агент видит, что выгодно поднять бюджет с $400 до $460. Это выше потолка, поэтому он спрашивает. Вы заняты и не отвечаете. Бюджет остаётся прежним.</p><div><span class="big">$0</span><span>сверх потолка без вашего «да»</span></div></div>
   <details class="more"><summary>Аварии и откат</summary><div class="in cols c2">
     <div><h3>Что приходит сразу</h3><p>Списание не прошло. Объявление отклонено. Заявки не приходят два часа в рабочее время. Заявка не дошла до amoCRM. Цена заявки выросла вдвое за сутки. amoCRM не отдаёт данные.</p></div>
     <div><h3>Откат</h3><p>Перед каждым изменением агент записывает прежнее состояние. Команда «откатить» возвращает адсет к нему. Через 3 и 7 дней агент сам проверяет результат и, если стало хуже, предлагает откат.</p></div></div></details>
 </section>
 
-<section class="slide w" id="metrics" data-ch="3">
+<section class="slide w" id="metrics" data-ch="4">
   <div class="hd"><h2>Всё видно за две минуты</h2><p class="lead">Шесть чисел, один отчёт в воскресенье, не больше одного вопроса.</p></div>
   <div class="body rep">
     <div class="kpi">
@@ -548,7 +609,7 @@ input[type=range]{width:100%;height:26px;margin:4px 0 0;accent-color:var(--blue)
   <p class="src">$27 — смешанная цена по всем каналам за 18.11—18.12.2026, цель $36 — верхний предел. Сообщение — макет с условными цифрами, на кнопки можно нажать.</p>
 </section>
 
-<section class="slide p" id="learn" data-ch="3">
+<section class="slide p" id="learn" data-ch="4">
   <div class="hd"><h2>Агент учится, правила меняете вы</h2><p class="lead">Он копит доказательства и раз в месяц предлагает правку. Вы принимаете или отклоняете.</p></div>
   <div class="body cols c4"><div><h3>Журнал исходов</h3><p>К каждому действию через 3 и 7 дней дописывается результат: что стало с ценой оплаты и мусором.</p></div>
 <div><h3>Пересчёт порогов</h3><p>Раз в месяц агент проверяет, предсказывает ли мусор за 48 часов цену оплаты, и предлагает сдвинуть порог.</p></div>
@@ -561,16 +622,18 @@ input[type=range]{width:100%;height:26px;margin:4px 0 0;accent-color:var(--blue)
   <p class="src">Образцы с условными данными.</p>
 </section>
 
-<section class="slide n" id="road" data-ch="4">
-  <div class="hd"><h2>Шесть этапов</h2><p class="lead">Следующий начинается, только когда у предыдущего выполнено условие выхода.</p></div>
+<section class="slide n" id="road" data-ch="5">
+  <div class="hd"><h2>Семь этапов до подписки</h2><p class="lead">Сначала агент доказывает пользу на одной школе, потом открывается другим. Следующий этап начинается, когда выполнено условие предыдущего.</p></div>
   <div class="body track" id="tabs" role="group" aria-label="Этапы"></div>
   <div class="pan" id="stageP" aria-live="polite"></div>
   <ul class="done"><span>Уже сделано:</span><li>API v27</li><li>Этапы сделок без отправки в Meta</li><li>Поиск оплат по номеру</li><li>Экран попыток звонка для РОПа</li></ul>
 </section>
 
-<section class="slide y" id="ask" data-ch="4">
-  <h2>Шесть решений за вами</h2>
+<section class="slide y" id="ask" data-ch="5">
+  <h2>Восемь решений до запуска</h2>
   <ul class="body asks">
+    <li><h3>Цена подписки</h3><p>Сколько стоит месяц и что в него входит. Бюджет на показы клиент платит Meta отдельно.</p></li>
+    <li><h3>Первые клиенты</h3><p>Какие бизнесы зовём на обкатку. Проще всего те, кто принимает заявки и перезванивает.</p></li>
     <li><h3>Потолок бюджета</h3><p>Сумма в сутки, выше которой агент не поднимется ни при каких данных. Сейчас кабинет тратит $400 в день.</p></li>
     <li><h3>Ссылки на бота</h3><p>Где они стоят. До 133 продаж в месяц приходят без заявки из Facebook, многие через бота. Своя метка у каждой ссылки покажет, откуда эти люди.</p></li>
     <li><h3>Себестоимость обучения</h3><p>Без неё прибыль с клиента считается от допущения 60%. От этого зависит, сколько можно платить за оплату.</p></li>
@@ -615,6 +678,8 @@ const stages=[
 ];
 
 const ideas=[{"g": "Продажи", "t": "Очередь заявок по шансу на оплату", "f": "17% заявок дают 44% оплат: у этих людей уже доступна рассрочка. Они покупают в 3,7% случаев, остальные в 1%.", "a": "Каждая заявка получает балл в первую минуту: рассрочка, верный ли номер, из какого ролика пришла. Высокий балл звонит первым и сильному менеджеру. Остальные тоже обзваниваются, но позже.", "b": "Доля оплат у верхней пятой части заявок, время до их первого звонка", "c": "Рассрочка уже проверяется у каждой заявки. Нужно добавить балл в распределитель и согласие РОПа.", "n": "44%"}, {"g": "Продажи", "t": "Дозвон до России и контроль попыток", "f": "За две недели пришло 286 заявок с российскими номерами, и на 258 не было ни одного звонка. По Узбекистану порядок: без попыток закрыт 41 отказ из 787.", "a": "РОП видит попытки по каждому менеджеру и список заявок, которым не позвонили за 30 минут. Россия идёт отдельно: либо даём способ звонить туда, либо убираем эти номера из рекламы.", "b": "Доля заявок без звонка, дозвон и оплаты по России", "c": "Экран «Попытки звонка» для РОПа работает в Ilm CRM. Нужно ваше решение по России. Сообщения в WhatsApp и звонки с личных телефонов в расчёт не попали.", "n": "258 из 286"}, {"g": "Продажи", "t": "Возврат тех, кто сказал «потом»", "f": "За 60 дней 2 600 человек ответили «учиться хочу, но позже», ещё 1 997 пропали после разговора.", "a": "Менеджер ставит срок: через месяц, после зарплаты, после праздников. В этот срок человек получает личное сообщение с поводом, а менеджер задачу.", "b": "Оплаты из возвращённых сделок. Если вернётся 1%, это около 46 оплат за 60 дней, допущение для проверки", "c": "Номера и причины уже в CRM. Тексты и каждая отправка только с вашего «да».", "n": "2 600"}, {"g": "Продажи", "t": "Разбор сильных и слабых звонков", "f": "У менеджеров с 350+ заявками в оплату приходит от 0,6% до 2,8%. Разница больше чем в 4 раза.", "a": "Система сравнивает менеджеров на заявках одинакового качества, чтобы не наказать за плохие заявки. Затем находит, что лучшие говорят иначе, и даёт каждому одну вещь на неделю.", "b": "Разрыв между лучшими и средними, оценка звонка по чек-листу", "c": "Расшифровка звонков в системе есть, но по кнопке. Нужен бюджет на регулярный разбор выборки.", "n": "4 раза"}, {"g": "Аудитория", "t": "Портрет покупателя по оплатам", "f": "72% покупателей с известным возрастом от 25 до 40 лет. Возраст заполнен только у четверти заявок.", "a": "Раз в неделю система строит портрет по тем, кто заплатил: возраст, регион, уровень, цель. Показывает, кого реклама приводит, а кто платит, и где это расходится.", "b": "Заполненность полей, оплаты на 100 заявок в каждом сегменте", "c": "Менеджерам нужно заполнять возраст, регион и цель. Без этого портрет неполный.", "n": "72%"}, {"g": "Аудитория", "t": "Словарь клиента", "f": "Сейчас боли в роликах формулирует команда. Настоящие слова клиентов лежат в записях разговоров.", "a": "Из разговоров собираются цели, страхи и возражения дословно, с частотой. Каждую неделю выходит пять тем для роликов, каждая с цитатой и без имён.", "b": "Сколько тем дошло до ролика, цена оплаты таких роликов против остальных", "c": "Записи звонков есть. Доска идей для креативов в системе есть, темы попадут туда.", "n": "дословно"}, {"g": "Аудитория", "t": "Отдельный путь для чужого спроса", "f": "За 60 дней 633 заявки на детей до 14 лет и 424 с просьбой об офлайне. Их закрывают как отказ.", "a": "Сначала ролик и форма сразу говорят «онлайн, для взрослых». Остаток спроса считается отдельно. Если он держится три месяца, это довод за детский курс или партнёра.", "b": "Доля таких заявок, доход от партнёра или пробной группы", "c": "Нужно ваше решение: отсекать этот спрос или зарабатывать на нём.", "n": "633"}, {"g": "Оффер", "t": "Проверка предложений вместо скидок", "f": "«Дорого» назвали только 1,4% отказавшихся. «Предложение не подошло» говорят в пять раз чаще, 7,6%.", "a": "Проверяется одно предложение за раз: гарантия, удобное время, рассрочка в первом кадре, результат к сроку. Победитель выбирается по прибыли с заявки.", "b": "Прибыль на одну заявку, а не цена заявки", "c": "Причину «не подошло» нужно разбить на 4—5 точных. Сейчас не видно, что именно не подошло.", "n": "7,6%"}, {"g": "Оффер", "t": "Прогрев между заявкой и звонком", "f": "Сделки из Telegram-бота закрываются в 4,9% случаев, из формы в 1,5%. Часть разницы в том, что в бот приходят более тёплые люди.", "a": "После формы человек получает минуту видео от учителя, историю похожего ученика и выбор времени звонка. Менеджер звонит, когда его ждут.", "b": "Доля дозвона и оплат у тех, кто прошёл прогрев, против тех, кто нет", "c": "Бот уже встречает людей после формы. Нужны два видео и выбор времени.", "n": "4,9%"}, {"g": "Оффер", "t": "Рекомендации и отзывы в нужный момент", "f": "Отдельного учёта рекомендаций в системе не нашлось. Сколько учеников приводят друзья, не видно.", "a": "Система ловит момент успеха: высокая оценка, сданный уровень, хороший отзыв об уроке. Тогда просит историю на видео или номер друга и даёт бонус обоим.", "b": "Оплаты по рекомендации, число новых отзывов для рекламы за месяц", "c": "Оценки и отзывы об уроках уже в системе. Нужен размер бонуса.", "n": "не видно"}, {"g": "Деньги", "t": "Предельная цена клиента по сегментам", "f": "Себестоимость обучения не посчитана. Поэтому неизвестно, сколько можно платить за клиента и где реклама зарабатывает.", "a": "Для каждого тарифа считается прибыль с ученика с учётом продлений. Из неё получается потолок цены оплаты. Агент тратит больше там, где запас больше.", "b": "Прибыль с ученика к цене его привлечения, по тарифам", "c": "Нужна себестоимость от финансиста: учитель, ассистент, комиссия рассрочки.", "n": "не ясно"}, {"g": "Деньги", "t": "Советник: одно узкое место в неделю", "f": "Данных много, а решать приходится самому. Через неделю уже не видно, помогло ли решение.", "a": "Раз в неделю система называет одно место, где теряется больше всего денег: заявки, дозвон, разговор, предложение или места в группах. Даёт одно действие и сумму. Через 14 дней проверяет прошлый совет.", "b": "Сколько советов выполнено и сколько подтвердилось деньгами", "c": "Рекомендации по правилам уже есть в дашборде. Нужны выбор одного главного и проверка результата.", "n": "1 в неделю"}];
+const ideaEx=["Две заявки пришли в 10:00. Одному человеку рассрочка доступна, другому нет. Первым звоним тому, у кого шанс 3,7%, а не 1%.", "Заявка пришла в 10:00, в 10:30 звонка нет. Руководитель видит её в списке и передаёт свободному менеджеру.", "Человек сказал «после зарплаты». Пятого числа ему приходит сообщение, а менеджеру задача позвонить.", "Лучший менеджер сначала спрашивает, зачем нужен русский, и только потом называет цену. Остальные получают это как задание на неделю.", "Заявки идут от восемнадцатилетних, а платят после 25. Следующий ролик снимаем про работу, а не про учёбу.", "Клиент говорит не «языковой барьер», а «начальник говорит, а я молчу». Следующий ролик начинается с этой фразы.", "Мама ищет курс для сына девяти лет. Сейчас это отказ. Отдельный путь передаёт её партнёру или в список ожидания.", "Два ролика отличаются только обещанием: «вернём деньги» и «занятия после 21:00». Остаётся тот, где больше прибыли с заявки.", "Заявка пришла в 23:00. Пока менеджер спит, человек смотрит видео учителя и выбирает звонок на 10:15.", "Ученик сдал уровень на отлично. В тот же вечер ему предлагают позвать друга, бонус получают оба.", "Тариф даёт $120 прибыли, значит за клиента платим до $40. Ролик с ценой $53 выключаем, даже если заявки дешёвые.", "Совет недели: утренним заявкам не дозвонились, поставьте менеджера на 9:00. Через 14 дней видно, выросли ли оплаты."];
+stages.push(['Подписка','Агент открывается другим предпринимателям, которые не разбираются в рекламе.',['Подключение кабинета одним входом','Пять вопросов вместо настроек','Заявки в Telegram, если у бизнеса нет CRM','Свои данные, лимиты и журнал у каждого клиента','Оплата подписки'],'Три внешних бизнеса месяц ведут рекламу без таргетолога.','Цена подписки и бизнесы для обкатки']);
 
 /* ---------- квадраты ---------- */
 const N=1000,cv=$('#cv'),cx=cv.getContext('2d'),says=$$('.say'),stg=$('#stg');
@@ -711,10 +776,34 @@ days.forEach((x,i)=>{const b=document.createElement('button');b.className='day';
 function showDay(i){press($$('.day'),i);const x=days[i];$('#dayp').innerHTML=`<div><h3>Агент: ${x.t.toLowerCase()}</h3><ul>${x.a.map(s=>`<li class="k">${s}</li>`).join('')}${daily.map(s=>`<li>${s}</li>`).join('')}</ul></div><div class="me"><h3>Вы</h3><ul>${(x.me.length?x.me:['Ничего. Сообщение придёт только при аварии']).map(s=>`<li>${s}</li>`).join('')}</ul></div>`;}
 showDay(0);
 
-/* ---------- цикл ---------- */
-steps.forEach((s,i)=>{const b=document.createElement('button');b.innerHTML=`<em>${i+1}</em>${s[0]}`;b.onclick=()=>showStep(i);$('#loopB').append(b);});
-function showStep(i){press($$('#loopB button'),i);const s=steps[i];$('#loopP').innerHTML=`<div><h3>${s[1]}</h3><p>${s[2]}</p></div><ul>${s[3].map(x=>`<li>${x}</li>`).join('')}</ul>`;}
-showStep(0);
+/* ---------- глава «Подписка» ---------- */
+const s4=$$('#say4 button'),cb=$$('#cab span:not(.h)');
+function src4(i){press(s4,i);cb.forEach((c,j)=>c.classList.toggle('hit',i===3?j>=49:c.dataset.k===String(i)));}
+s4.forEach((x,i)=>x.onclick=()=>src4(i));src4(0);
+const niche=[["Онлайн-курс", "Курс английского, 3 месяца", "Взрослые, которым нужен язык для работы", 120, "20 человек в месяц", 15, "Взрослые 22—45, по всей стране", "Имя, телефон, возраст и зачем нужен язык", "«Вас зовут на собеседование на английском. Что скажете?»"], ["Стоматология", "Лечение и имплантация", "Жители района, которые откладывают визит", 300, "10 человек в неделю", 25, "Взрослые 25—60, рядом с клиникой", "Имя, телефон, что беспокоит и удобное время", "«Зуб поболел и перестал. Почему это плохой знак?»"], ["Мебель на заказ", "Кухни по размерам", "Семьи после ремонта или переезда", 450, "6 заказов в месяц", 30, "Взрослые 27—55, город доставки", "Имя, телефон, размер кухни и срок", "«Показываю кухню, в которую поместилось всё»"]],money=n=>'$'+String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g,' ');
+niche.forEach((x,i)=>{const e=document.createElement('button');e.textContent=x[0];e.onclick=()=>showN(i);$('#nP').append(e);});
+function showN(i){press($$('#nP button'),i);const x=niche[i];
+  $('#nQ').innerHTML=[['Что вы продаёте?',x[1]],['Кто чаще всего покупает?',x[2]],['Сколько остаётся вам с одной продажи?',money(x[3])],['Сколько клиентов можете принять?',x[4]],['Сколько готовы тратить в день?',money(x[5])]].map((q,k)=>`<div style="--i:${k}"><span>${q[0]}</span><b>${q[1]}</b></div>`).join('');
+  $('#nA').innerHTML=[['Кому показываем',x[6]],['Что спросим в форме',x[7]],['Первые слова ролика',x[8]],['Клиент выгоден до',money(x[3]/3)],['Как начнём','Два ролика на '+money(x[5])+' в день']].map((q,k)=>`<div style="--i:${k}"><dt>${q[0]}</dt><dd>${q[1]}</dd></div>`).join('');}
+showN(0);
+function cost(){const p=+$('#kP').value,d=+$('#kB').value,m=p/3,n=Math.ceil(d*30/p),o=[...$('#thr').children];
+  $('#kPo').textContent=money(p);$('#kBo').textContent=money(d);$('#kMax').textContent=money(m);
+  $('#kT').innerHTML=`за клиента, не больше. Месяц рекламы стоит ${money(d*30)} и окупается, когда придёт <b>${n} ${n%10===1&&n%100!==11?'клиент':n%10>1&&n%10<5&&(n%100<12||n%100>14)?'клиента':'клиентов'}</b>.`;
+  o.forEach(e=>e.querySelector('b').textContent=money(m));$('#thr').style.setProperty('--h',.42+.58*Math.sqrt(p/900));}
+['P','B'].forEach(k=>$('#k'+k).oninput=cost);cost();
+const month=[["День 1", "Подключение", "Входите через Facebook и отвечаете на пять вопросов", "Проверяет кабинет, собирает форму и два теста", "Всё готово: два ролика, $25 в день. Клиент выгоден до $100. Запускаю?"], ["День 2", "Первые заявки", "Перезваниваете", "Присылает каждую заявку сразу, как она пришла", "Новая заявка: беспокоит зуб, удобно после 18:00. Лучше позвонить сегодня."], ["День 5", "Первая проверка", "Ничего", "Сравнивает ролики и выключает слабый", "Второй ролик потратил $50 и не дал ни одной заявки. Выключил, деньги перевёл на первый."], ["День 8", "Неделя прошла", "Читаете отчёт, две минуты", "Считает, окупается ли реклама", "За неделю $175 и 58 заявок. Заплатили трое, клиент обошёлся в $58. Можно было до $100, всё в порядке."], ["День 15", "Один вопрос", "Нажимаете «Да»", "Предлагает рост и ждёт ответа", "Реклама окупается вторую неделю. Поднять бюджет с $25 до $30 в день?"], ["День 30", "Итог месяца", "Решаете, что дальше", "Пишет итог и задание на следующий ролик", "Потратили $830, пришли 15 клиентов, по $55. После рекламы осталось $3 670. Снимите ролик про детский приём, о нём спрашивали чаще всего."]];
+month.forEach((x,i)=>{const e=document.createElement('button');e.innerHTML=`<em>${x[0]}</em>${x[1]}`;e.onclick=()=>showM(i);$('#mB').append(e);});
+function showM(i){press($$('#mB button'),i);const x=month[i];$('#mP').innerHTML=`<div class="bub"><b>Агент пишет</b><br>${x[4]}</div><div><h3><i style="background:var(--yel)"></i>Вы</h3><p>${x[2]}</p><h3><i style="background:#fff"></i>Агент</h3><p>${x[3]}</p></div>`;}
+showM(0);
+
+/* ---------- 13 нововведений ---------- */
+const nov=[["Агент решает сам", "Вы замечаете слабый ролик и просите его выключить. Под просьбу пишется разовый скрипт, таких уже 61.", "Раз в сутки агент сам сверяет кабинет с правилами.", "Ролик перестал продавать в пятницу вечером. Заметили в понедельник, за три дня он потратил ещё $90. Агент выключил бы его в субботу утром.", "$60", "не уходит впустую за одни выходные", ["Потратит без агента", 90, "$90", "С агентом", 30, "$30"], 0], ["Судит по оплатам, а не по заявкам", "Хорошим считали ролик с дешёвой заявкой.", "Главное число — цена оплаты.", "У Alif 2 заявка стоит $0,85, у Ikki $1,32. Но каждая $1 000 приносит у Alif 2 около 19 оплат, а у Ikki 26.", "+7 оплат", "с той же $1 000", ["Alif 2", 19, "19", "Ikki", 26, "26"], 1], ["Тест с условием выхода", "Когда выключать новый ролик, решали каждый раз заново.", "Пороги записаны до запуска.", "Ролик потратил $107 и не дал ни одной заявки. Раньше ему дали бы «ещё денёк», и так до $215.", "$108", "сберегает один остановленный тест", ["Полный лимит", 215, "$215", "Стоп агента", 107, "$107"], 0], ["Паспорт ролика", "О ролике известно только имя файла.", "Лицо, первые слова, боль, акция и её срок.", "За месяц в кабинете крутились 57 роликов. Вопрос «кто в кадре продаёт лучше» раньше означал пересмотреть все.", "57", "роликов, и по каждому ответ в одном списке", null, 1], ["Защита от чужого ролика", "12 декабря в кабинет попали ролики другого проекта. Заметил человек.", "Без подтверждённого бренда ролик не запускается.", "Вы ведёте два бизнеса и перепутали файлы. Агент не находит в ролике нужного названия и спрашивает, прежде чем тратить деньги.", "1 вопрос", "вместо рекламы не того бизнеса", null, 1], ["Акция кончается сама", "Акцию выключали руками, если вспомнили.", "Ролик гаснет в последний день, деньги возвращаются в основную рекламу.", "Скидка действовала до воскресенья. Ролик с ней крутился ещё два дня по $50, а менеджеры объясняли людям, что скидки уже нет.", "$100", "не уходит на просроченное обещание", ["Без агента", 100, "$100", "С агентом", 0, "$0"], 0], ["Плавный рост бюджета", "Срочные сдвиги по просьбе, шесть раз за декабрь.", "Раз в 3—5 дней, не больше 20% за шаг.", "Ролик хорошо продаёт на $50 в день. Агент поднимает его до $60, потом $72 и $86, и после каждого шага смотрит на цену оплаты.", "$50 → $86", "за три шага, без резкого скачка", ["Было", 50, "$50", "Стало", 86, "$86"], 0], ["Проверка свежести данных", "29 ноября копия сделок оборвалась. Отчёт вышел неверным, сигнала не было.", "Данные старше суток — агент ничего не меняет и пишет вам.", "CRM не отвечает, и кажется, что продаж нет. Без проверки выключили бы хорошие ролики. Агент ждёт и сообщает причину.", "0", "решений по неверным данным", null, 1], ["Обратная связь для Meta", "Статусы сделок уходили, только когда скрипт запустят руками.", "Каждый день по расписанию.", "Meta узнаёт, кто из заявок дошёл до разговора и оплаты, и ищет похожих на них, а не тех, кто легко заполняет форму.", "+44%", "качественных заявок обещает Meta. Проверим у себя", null, 0], ["Проверка своих решений", "К решению никто не возвращался.", "Через 3 и 7 дней агент сравнивает, что было и что стало.", "Бюджет подняли, и за неделю цена оплаты выросла с $34 до $45. Агент сам предлагает вернуть как было.", "7 дней", "до исправления ошибки, а не месяц", ["До", 34, "$34", "После", 45, "$45"], 0], ["Сигнал об аварии", "Следили только за списаниями.", "Шесть видов аварий, сообщение в тот же день.", "В 11:00 форма перестала принимать заявки. Агент пишет в 13:00. Без него это заметили бы утром, когда дневной бюджет уже потрачен.", "2 часа", "до сигнала в рабочее время", ["Заметят утром", 22, "22 ч", "Напишет агент", 2, "2 ч"], 0], ["Готовность к обновлениям Meta", "Версия была записана в 313 местах кода.", "Одно место и предупреждение за 60 дней.", "Старая версия отключается 21 января. Без перехода агент в этот день перестал бы видеть кабинет. Переход уже сделан.", "60 дней", "запаса вместо внезапной поломки", null, 1], ["Ваше время", "Просьбы почти каждый день.", "Одно сообщение в неделю.", "Десять минут в день на рекламу — это пять часов в месяц. Четыре отчёта по две минуты — восемь минут.", "8 минут", "в месяц вместо пяти часов", ["Сейчас", 300, "5 ч", "С агентом", 8, "8 мин"], 0]],nl=$('#nl'),np=$('#np'),nide=np.parentNode;let npk=0;
+nov.forEach((x,i)=>{const e=document.createElement('button');e.innerHTML=`<i>${i+1}</i><b>${x[0]}</b>`;e.onclick=()=>showV(i);nl.append(e);});
+const nb=[...nl.children];
+function nplace(){innerWidth<821?nb[npk].after(np):nide.append(np);}
+function showV(i){npk=i;press(nb,i);const x=nov[i],v=x[6],mx=v?Math.max(v[1],v[4]):1;
+  np.innerHTML=`<div class="bn"><div><b>Было</b>${x[1]}</div><div><b>Станет</b>${x[2]}</div></div><div class="res"><h4>${x[7]?'Случай из нашего кабинета':'Пример с условными цифрами'}</h4><p>${x[3]}</p>${v?`<div class="cmp">${[0,3].map(k=>`<span>${v[k]}</span><u><i style="width:${Math.max(1.5,v[k+1]/mx*100)}%"></i></u><b>${v[k+2]}</b>`).join('')}</div>`:''}<div class="out"><span class="big">${x[4]}</span><span>${x[5]}</span></div></div>`;nplace();}
+showV(0);addEventListener('resize',nplace);
 
 /* ---------- паспорт: поле, значение, откуда, зачем, рамка в % ---------- */
 const fld=[
@@ -778,11 +867,11 @@ const lev=[['Сигнал отделу продаж','не поднял труб
 $('#lev').innerHTML=lev.map(l=>`<div><b>${l[0]}</b><small>Против: ${l[1]}</small></div><div class="m"><i style="width:${l[2]*1.28}%"></i>${String(l[2]).replace('.',',')}%</div><div>${l[3]}</div>`).join('');
 
 /* ---------- 12 улучшений ---------- */
-const il=$('#il'),ip=$('#ip'),ide=$('.ide');let pick=0;
+const il=$('#il'),ip=$('#ip'),ide=$('#biz .ide');let pick=0;
 ideas.forEach((d,i)=>{const b=document.createElement('button');b.innerHTML=`<i>${d.n}</i><b>${d.t}</b>`;b.onclick=()=>showI(i);il.append(b);});
 const ib=[...il.children];
 function place(){innerWidth<821?ib[pick].after(ip):ide.append(ip);}
-function showI(i){pick=i;press(ib,i);const d=ideas[i];ip.innerHTML=`<h3>${d.t}</h3><p class="f">${d.f}</p><h4>Как работает</h4><p>${d.a}</p><h4>Чем меряем</h4><p>${d.b}</p><h4>Что есть и что нужно</h4><p>${d.c}</p>`;place();}
+function showI(i){pick=i;press(ib,i);const d=ideas[i];ip.innerHTML=`<h3>${d.t}</h3><p class="f">${d.f}</p><div class="exi"><b>Пример</b>${ideaEx[i]}</div><h4>Как работает</h4><p>${d.a}</p><h4>Чем меряем</h4><p>${d.b}</p><h4>Что есть и что нужно</h4><p>${d.c}</p>`;place();}
 ['Все',...new Set(ideas.map(d=>d.g))].forEach((g,k)=>{const b=document.createElement('button');b.textContent=g;b.setAttribute('aria-pressed',!k);b.onclick=()=>{press($$('#fil button'),k);ib.forEach((x,i)=>x.hidden=k>0&&ideas[i].g!==g);if(ib[pick].hidden)showI(ib.findIndex(x=>!x.hidden));};$('#fil').append(b);});
 showI(0);addEventListener('resize',place);
 
@@ -825,7 +914,7 @@ rb.forEach((b,i)=>b.onclick=()=>{const v=rv[i],go=v.muted||v.paused;hush();if(go
 new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting){hush();rv.forEach(v=>v.pause());}else if(!calm)rv.forEach(v=>v.play().catch(()=>{}));}),{threshold:.15}).observe(rl);
 
 /* ---------- чат ---------- */
-const ph=$('#ph'),rep='<b>Неделя 21—27 декабря</b><div><span>Расход</span><b>$2 790</b></div><div><span>Оплаты</span><b>84, цена $33</b></div><div><span>Мусор</span><b>52%, было 58%</b></div><hr><b>Что я сделал</b><br>Выключил 2 ролика: мусор 71% и 68%.<br>Перенёс в боевую «Ali aka t7».<br>Сдвинул $40 в день на победителя.',ans={'Да':'Принято. В среду подниму с $400 до $460, это +15%. Проверю результат через 3 и 7 дней.','Нет':'Оставляю $400. Вернусь к вопросу через неделю, если цена оплаты не вырастет.','Почему?':'Цена оплаты $33, это ниже предела $36. Победителю «Ali aka t7» не хватает бюджета, а общий потолок без вас я не меняю.'};
+const ph=$('#ph'),rep='<b>Неделя 21—27 декабря</b><div><span>Расход</span><b>$2 790</b></div><div><span>Оплаты</span><b>84, цена $33</b></div><div><span>Мусор</span><b>52%, было 58%</b></div><hr><b>Что я сделал</b><br>Выключил 2 ролика: мусор 71% и 68%.<br>Перенёс в боевую «Ali aka t7».<br>Сдвинул $40 в день на победителя.',ans={'Да':'Принято. В среду подниму с $400 до $460, это +15%. Проверю результат через 3 и 7 дней.','Нет':'Оставляю $400. Вернусь к вопросу через неделю, если цена оплаты не вырастет.','Почему?':'Цена оплаты $33, это ниже предела $36. Победителю «Ali aka t7» не хватает бюджета, а общий потолок без вас я не меняю.'};
 const add=(c,h)=>{const d=document.createElement('div');d.className=c;d.innerHTML=h;ph.append(d);return d;};
 let ct=0;
 function ask(list){const k=add('kbd','');list.forEach(x=>{const b=document.createElement('button');b.textContent=x;b.onclick=()=>{k.remove();add('me1',x);const w=add('bub typ','<i></i><i></i><i></i>');clearTimeout(ct);ct=setTimeout(()=>{w.remove();if(ph.children.length>3)ph.children[0].hidden=true;add('bub',ans[x]);ask(x==='Почему?'?['Да','Нет']:['Сначала']);},calm?0:900);};if(x==='Сначала')b.onclick=chat;k.append(b);});}
